@@ -52,6 +52,7 @@
             "@php tests/integration/tenancy.php",
             "@php tests/integration/brand.php",
             "@php tests/integration/modules.php",
+            "@php tests/integration/catalog.php",
             "@php tests/integration/audit.php",
             "@php tests/integration/security.php",
             "@php tests/integration/access.php",
