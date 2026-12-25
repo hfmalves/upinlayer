@@ -52,9 +52,21 @@ abstract class PartsController extends RecordsController
         return static::MODULE . '/' . static::PARENT_AREA;
     }
 
+    /** Page of the owner, where the changes are made. */
+    protected function ownerPage(int $parent): string
+    {
+        return $this->parentPath() . '/' . $parent;
+    }
+
+    /** Who can change these records. */
+    protected function permission(): string
+    {
+        return static::MODULE . '.' . static::PARENT_AREA . '.update';
+    }
+
     protected function table(array $rows): array
     {
-        $can = auth_can(static::MODULE . '.' . static::PARENT_AREA . '.update');
+        $can = auth_can($this->permission());
 
         return ['can' => ['create' => $can, 'edit' => $can, 'delete' => $can]] + parent::table($rows);
     }
@@ -96,6 +108,6 @@ abstract class PartsController extends RecordsController
         }
         $this->prepare($owner);
 
-        return $action("{$list}/{$parent}" . (static::OWN_PAGE ? '/' . static::PATH : ''), [static::PARENT_COLUMN => $parent]);
+        return $action($this->ownerPage($parent) . (static::OWN_PAGE ? '/' . static::PATH : ''), [static::PARENT_COLUMN => $parent]);
     }
 }

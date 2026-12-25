@@ -19,7 +19,9 @@ $modals = array_filter([
 ]);
 $icons = array_intersect_key(['edit' => 'pencil-square', 'delete' => 'trash'], $modals);
 $columns = array_filter($fields, static fn (array $field): bool => !empty($field['list']));
-$colors = ['active' => 'success', 'draft' => 'secondary', 'suspended' => 'warning', 'archived' => 'secondary'];
+$colors = ['active' => 'success', 'draft' => 'secondary', 'suspended' => 'warning', 'archived' => 'secondary', 'approved' => 'success',
+    'accepted' => 'success', 'published' => 'success', 'registered' => 'success', 'open' => 'success', 'pending' => 'warning', 'sent' => 'primary',
+    'submitted' => 'info', 'answered' => 'info', 'review' => 'info', 'rejected' => 'danger', 'recalled' => 'danger', 'failed' => 'danger'];
 $shown = static fn (string $field, ?string $value): string => Modules\Catalog\Rules::text($fields[$field], $value);
 $title = static fn (string $field): string => $fields[$field]['title'];
 $inputs = array_filter($fields, static fn (array $field): bool => empty($field['readonly']));

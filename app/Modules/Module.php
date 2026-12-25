@@ -41,6 +41,16 @@ abstract class Module
         return [];
     }
 
+    /**
+     * What this module shows in the page of a record of another one.
+     *
+     * @return array<string, list<class-string>> "catalog.products" => controllers that extend PartsController
+     */
+    public function recordParts(): array
+    {
+        return [];
+    }
+
     public function icon(): string
     {
         return 'bi-box';

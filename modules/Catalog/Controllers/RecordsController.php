@@ -148,7 +148,14 @@ abstract class RecordsController extends BaseController
     /** @return list<class-string<PartsController>> */
     protected function parts(array $row): array
     {
-        return static::PARTS;
+        $parts = static::PARTS;
+        foreach (service('modules')->all() as $module) {
+            if (service('modules')->isEnabled($module->key())) {
+                array_push($parts, ...$module->recordParts()[static::MODULE . '.' . static::AREA] ?? []);
+            }
+        }
+
+        return $parts;
     }
 
     public function store()
