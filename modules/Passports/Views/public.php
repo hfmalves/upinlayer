@@ -9,6 +9,15 @@
         <?php if ($content['serial']): ?>· <?= esc(lang('Passports.serial')) ?>: <strong><?= esc($content['serial']) ?></strong><?php endif ?>
     </p>
 <?php endif ?>
+<?php if ($photos): ?>
+    <div class="row g-2 mb-3">
+        <?php foreach ($photos as $photo): ?>
+            <div class="col-6 col-md-3">
+                <img class="img-fluid rounded w-100" style="aspect-ratio: 1; object-fit: contain" src="<?= esc($photo, 'attr') ?>" alt="<?= esc($content['name'], 'attr') ?>">
+            </div>
+        <?php endforeach ?>
+    </div>
+<?php endif ?>
 <?php if ($withdrawn): ?>
     <div class="alert alert-danger"><?= esc(lang('Passports.withdrawn_help')) ?></div>
 <?php endif ?>

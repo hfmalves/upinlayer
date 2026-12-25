@@ -123,4 +123,11 @@ return [
     'price' => '销售价',
     'currency' => '货币',
     'variant_price_help' => '留空：使用产品价格。',
+    'photos' => '照片',
+    'add_photos' => '添加照片（JPG、PNG 或 WebP）',
+    'main_photo' => '主图',
+    'make_main' => '设为主图',
+    'choose_photos' => '请至少选择一张照片。',
+    'too_many_photos' => '最多允许 {0} 张照片。',
+    'only_photos' => '不是照片。',
 ];

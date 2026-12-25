@@ -6,6 +6,8 @@ use App\Controllers\BaseController;
 use App\Modules\PublicPage;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Config\App;
+use Modules\Catalog\Models\ProductModel;
+use Modules\Catalog\Services\Photos;
 use Modules\Passports\Models\PassportModel;
 use Modules\Passports\Models\VersionModel;
 use Modules\Passports\Services\PassportContent;
@@ -55,8 +57,22 @@ class PublicPassportController extends BaseController implements PublicPage
                 'version' => $version,
                 'versions' => $versions,
                 'withdrawn' => $withdrawn,
+                'photos' => $this->photos((int) $passport['product_id']),
             ]);
         });
+    }
+
+    /** @return list<string> Addresses of the current photos, which are not part of what was approved. */
+    private function photos(int $product): array
+    {
+        if ((model(ProductModel::class, false)->find($product)['status'] ?? 'draft') === 'draft') {
+            return [];
+        }
+
+        return array_map(
+            static fn (array $photo): string => site_url('photo/' . $photo['file_uuid']),
+            array_slice(Photos::of([$product])[$product] ?? [], 0, 4),
+        );
     }
 
     /** The language chosen in the page or, the first time, the one of the browser. */

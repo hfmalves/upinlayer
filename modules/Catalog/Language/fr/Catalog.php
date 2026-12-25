@@ -123,4 +123,11 @@ return [
     'price' => 'Prix de vente',
     'currency' => 'Devise',
     'variant_price_help' => 'Vide : utilise le prix de l’article.',
+    'photos' => 'Photos',
+    'add_photos' => 'Ajouter des photos (JPG, PNG ou WebP)',
+    'main_photo' => 'Principale',
+    'make_main' => 'Rendre principale',
+    'choose_photos' => 'Choisissez au moins une photo.',
+    'too_many_photos' => '{0} photos au maximum.',
+    'only_photos' => 'n’est pas une photo.',
 ];

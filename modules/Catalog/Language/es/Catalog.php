@@ -123,4 +123,11 @@ return [
     'price' => 'Precio de venta (PVP)',
     'currency' => 'Moneda',
     'variant_price_help' => 'Vacío: usa el precio del artículo.',
+    'photos' => 'Fotos',
+    'add_photos' => 'Añadir fotos (JPG, PNG o WebP)',
+    'main_photo' => 'Principal',
+    'make_main' => 'Hacer principal',
+    'choose_photos' => 'Elija al menos una foto.',
+    'too_many_photos' => 'Se permiten hasta {0} fotos.',
+    'only_photos' => 'no es una foto.',
 ];

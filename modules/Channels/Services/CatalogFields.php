@@ -34,6 +34,11 @@ final class CatalogFields
         foreach (['product' => $this->products, 'variant' => $this->variants] as $owner => $controller) {
             $fields = ['code' => ['title' => lang('Channels.code')]] + $controller->describe();
             unset($fields['groups']);
+            if ($owner === 'product') {
+                // Only to send: the photos are added in the page of the product.
+                $fields['photo'] = ['title' => lang('Channels.main_photo'), 'export' => true];
+                $fields['photos'] = ['title' => lang('Channels.all_photos'), 'export' => true];
+            }
             foreach ($fields as $name => $field) {
                 $this->described["{$owner}.{$name}"] = $field;
             }

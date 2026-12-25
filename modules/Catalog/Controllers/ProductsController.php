@@ -3,6 +3,7 @@
 namespace Modules\Catalog\Controllers;
 
 use Modules\Catalog\Models\CategoryModel;
+use Modules\Catalog\Models\PhotoModel;
 use Modules\Catalog\Models\ProductGroupModel;
 use Modules\Catalog\Models\ProductModel;
 use Modules\Catalog\Models\ProductOperatorModel;
@@ -10,6 +11,7 @@ use Modules\Catalog\Models\ProductValueModel;
 use Modules\Catalog\Models\StatusModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
+use Modules\Catalog\Services\Photos;
 
 class ProductsController extends RecordsController
 {
@@ -24,7 +26,11 @@ class ProductsController extends RecordsController
     protected const AREA = 'products';
     protected const PARTS = [VariantsController::class, ProductOperatorsController::class];
     protected const MODEL = ProductModel::class;
-    protected const USED_BY = [[VariantModel::class, 'product_id'], [ProductOperatorModel::class, 'product_id']];
+    protected const USED_BY = [
+        [VariantModel::class, 'product_id'],
+        [ProductOperatorModel::class, 'product_id'],
+        [PhotoModel::class, 'product_id'],
+    ];
 
     /** What is only for the company: never in a passport nor in a request to a supplier. */
     private const INTERNAL = ['groups', 'status', 'cost_price', 'price', 'currency'];
@@ -107,6 +113,16 @@ class ProductsController extends RecordsController
     {
         $this->saveGroups($id, $input['groups']);
         $this->saveAttributes($id, $input);
+    }
+
+    protected function more(array $row): string
+    {
+        return view('Modules\Catalog\Views\photos', [
+            'url' => site_url('catalog/products/' . $row['id'] . '/photos'),
+            'photos' => Photos::of([(int) $row['id']])[(int) $row['id']] ?? [],
+            'name' => $row['name'],
+            'can' => auth_can('catalog.products.update'),
+        ], ['saveData' => false]);
     }
 
     protected function parts(array $row): array

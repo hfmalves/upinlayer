@@ -78,6 +78,7 @@ class Module extends BaseModule
             'catalog_categories' => lang('Catalog.categories'),
             'catalog_category_groups' => lang('Catalog.category_groups'),
             'catalog_product_groups' => lang('Catalog.product_groups'),
+            'catalog_photos' => lang('Catalog.photos'),
             'catalog_statuses' => lang('Catalog.statuses'),
             'catalog_groups' => lang('Catalog.groups'),
             'catalog_group_attributes' => lang('Catalog.group_attributes'),

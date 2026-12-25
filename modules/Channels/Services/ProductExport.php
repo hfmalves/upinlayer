@@ -6,6 +6,7 @@ use Modules\Catalog\Models\CategoryModel;
 use Modules\Catalog\Models\ProductModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
+use Modules\Catalog\Services\Photos;
 use Modules\Channels\Models\FieldModel;
 use Modules\Channels\Models\PriceModel;
 use Modules\Channels\Models\ProductCodeModel;
@@ -55,9 +56,14 @@ final class ProductExport
             $products = $this->catalog->products->rows($rows);
             $variants = $this->variants(array_column($rows, 'id'));
             $codes = $this->codes(ProductCodeModel::class, 'product_id', array_column($rows, 'id'));
+            $wanted = isset($this->paths['product']['photo']) || isset($this->paths['product']['photos']);
+            $photos = $wanted ? Photos::of(array_map(intval(...), array_column($rows, 'id'))) : [];
             foreach ($products as $product) {
                 $last = (int) $product['id'];
                 $groups = [...explode(',', $product['groups']), ...$tree[$product['category_id']]['groups'] ?? []];
+                $links = array_map(Photos::url(...), $photos[$last] ?? []);
+                $product['photo'] = $links[0] ?? '';
+                $product['photos'] = implode(',', $links);
                 $product['code'] = $codes[$last] ?? null;
                 array_push($items, ...$this->product($product, $variants[$last] ?? [], $groups));
             }

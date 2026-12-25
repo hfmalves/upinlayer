@@ -15,6 +15,9 @@ $routes->group('catalog', ['namespace' => 'Modules\Catalog\Controllers'], static
         $routes->post($area . '/(:num)', $controller . '::update/$1', $change($area . '.update'));
         $routes->post($area . '/(:num)/delete', $controller . '::delete/$1', $change($area . '.delete'));
     }
+    $routes->get('photos/([a-f0-9-]{36})', 'PhotosController::show/$1', $can('products.view'));
+    $routes->post('products/(:num)/photos', 'PhotosController::store/$1', $change('products.update'));
+    $routes->post('products/(:num)/photos/(:num)/(first|delete)', 'PhotosController::$3/$1/$2', $change('products.update'));
     // What belongs to another record is changed by who can edit it.
     $parts = [
         'products' => ['variants' => 'VariantsController', 'operators' => 'ProductOperatorsController'],
@@ -31,3 +34,5 @@ $routes->group('catalog', ['namespace' => 'Modules\Catalog\Controllers'], static
         }
     }
 });
+// For shops and for the page of the passport, without an account.
+$routes->get('photo/([a-f0-9-]{36})', '\Modules\Catalog\Controllers\PublicPhotoController::show/$1');

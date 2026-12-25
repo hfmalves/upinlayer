@@ -84,4 +84,6 @@ return [
     'channel_id' => '渠道',
     'variant_id' => '变体',
     'price_variant_help' => '留空：适用于全部变体。',
+    'main_photo' => '主图（地址）',
+    'all_photos' => '全部照片（地址）',
 ];

@@ -43,7 +43,7 @@ final class ProductImport
         $fields = $this->catalog->all();
         $this->names = new Names((int) $channel['id']);
         foreach (model(FieldModel::class, false)->where('channel_id', $channel['id'])->findAll() as $row) {
-            if (isset($fields[$row['field']])) {
+            if (isset($fields[$row['field']]) && empty($fields[$row['field']]['export'])) {
                 [$owner, $name] = explode('.', $row['field'], 2);
                 $this->paths[$owner][$name] = $row['path'];
             }

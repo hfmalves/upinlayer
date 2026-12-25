@@ -123,4 +123,11 @@ return [
     'price' => 'Selling price',
     'currency' => 'Currency',
     'variant_price_help' => 'Empty: uses the price of the product.',
+    'photos' => 'Photos',
+    'add_photos' => 'Add photos (JPG, PNG or WebP)',
+    'main_photo' => 'Main',
+    'make_main' => 'Make main',
+    'choose_photos' => 'Choose at least one photo.',
+    'too_many_photos' => 'Up to {0} photos are allowed.',
+    'only_photos' => 'is not a photo.',
 ];

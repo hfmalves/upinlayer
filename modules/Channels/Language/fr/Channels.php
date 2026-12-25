@@ -84,4 +84,6 @@ return [
     'channel_id' => 'Canal',
     'variant_id' => 'Variante',
     'price_variant_help' => 'Vide : pour toutes les variantes.',
+    'main_photo' => 'Photo principale (adresse)',
+    'all_photos' => 'Toutes les photos (adresses)',
 ];
