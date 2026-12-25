@@ -21,5 +21,6 @@
             </div>
         </header>
         <main class="container py-4" style="max-width: 60rem"><?= $this->renderSection('content') ?></main>
+        <footer class="d-flex flex-wrap justify-content-center gap-3 small py-3"><?= $this->include('layouts/partials/legal_links') ?></footer>
     </body>
 </html>

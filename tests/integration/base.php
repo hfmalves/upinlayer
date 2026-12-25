@@ -62,6 +62,8 @@ $expected = [
     'task_runs',
     'files',
     'notifications',
+    'legal_documents',
+    'legal_acceptances',
     'migrations',
 ];
 sort($tables);

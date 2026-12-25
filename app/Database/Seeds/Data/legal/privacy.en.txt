@@ -1,0 +1,42 @@
+Privacy policy
+
+## 1. Who processes the data
+{{provider_name}}, tax number {{provider_tax_number}}, with registered office at {{provider_address}}, is responsible for the data of the accounts and of the use of {{product_name}}. Privacy contact: {{provider_email}}. [Name the data protection officer, if there is one.]
+Each client company is responsible for the data it keeps in the service. {{provider_name}} processes it on its behalf, under the data processing agreement.
+
+## 2. Which data we process
+- Account: name, email, phone, language and password, the last one kept in a form that cannot be read.
+- Security: date, IP address and device of the sign-ins, and a record of the actions made in the account.
+- Contract: company details, plan and invoices.
+- Suppliers contacted by a client: email, answers and documents sent. Here the controller is the client that made the request.
+
+## 3. Purposes and legal basis
+- Providing the service and support: performance of the contract.
+- Protecting accounts and detecting abuse: legitimate interest in security.
+- Invoicing and tax duties: legal obligation.
+We do not sell data or use it for advertising.
+
+## 4. How long it is kept
+- Account: while it exists. After the contract ends, [state the period].
+- IP addresses: up to {{ip_days}} days.
+- Record of actions: up to {{audit_days}} days.
+- Notices: up to {{notification_days}} days.
+- Backups: up to {{backup_days}} days and one per month for {{backup_months}} months. Deleted data disappears from them when those backups end.
+- Invoices: the period required by tax law.
+
+## 5. Who else receives it
+Only the suppliers needed for the service, under contract and with a duty of confidentiality:
+- [Hosting: name and country.]
+- [Email delivery: name and country.]
+[If data is transferred outside the European Economic Area, state the country and the safeguard used.]
+
+## 6. Cookies
+The service only uses the cookies needed to keep the session open, protect the forms and remember the language. Appearance preferences stay in the browser. [Before publishing, confirm that no statistics or advertising tools were added.]
+
+## 7. Your rights
+You may ask for access, correction, deletion, restriction and portability, and object to the processing, by writing to {{provider_email}}. We normally answer within one month.
+If your data was processed by a client company, please contact that company first.
+You may also complain to the Portuguese data protection authority (www.cnpd.pt).
+
+## 8. Changes
+The version and date are at the top of this page. Important changes are announced to the clients.

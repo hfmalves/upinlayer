@@ -26,6 +26,7 @@ return [
     'load_error' => 'Impossibile caricare il registro delle azioni.',
     'close' => 'Chiudi',
     'actions' => [
+        'published' => 'Ha pubblicato',
         'create' => 'Ha creato',
         'update' => 'Ha modificato',
         'delete' => 'Ha eliminato',
@@ -44,6 +45,8 @@ return [
         'exported' => 'Ha esportato i dati',
     ],
     'entities' => [
+        'legal_documents' => 'Testi legali',
+        'legal_acceptances' => 'Testi legali',
         'backups' => 'Copia di sicurezza',
         'clients' => 'Azienda',
         'plans' => 'Piano',

@@ -82,7 +82,7 @@
                 </div>
             </aside>
             <footer class="ah-auth-footer">
-                <span>&copy; <?= date('Y') ?> <?= esc($signIn['name']) ?></span><?php if (brand()->vendorName !== ''): ?><a href="<?= esc(brand()->vendorUrl, 'attr') ?>"><?= esc(brand()->vendorName) ?></a><?php endif ?>
+                <span>&copy; <?= date('Y') ?> <?= esc($signIn['name']) ?></span><?= $this->include('layouts/partials/legal_links') ?><?php if (brand()->vendorName !== ''): ?><a href="<?= esc(brand()->vendorUrl, 'attr') ?>"><?= esc(brand()->vendorName) ?></a><?php endif ?>
             </footer>
         </div>
         <div

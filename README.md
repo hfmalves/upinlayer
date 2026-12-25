@@ -137,6 +137,17 @@ php spark key:generate   # uma vez, se o .env ainda não tiver encryption.key
 - Em desenvolvimento, `php spark jobs:work --once` corre o que estiver em espera e termina.
 - Tarefa nova: uma classe que implemente `App\Jobs\Job`, pedida com `service('jobs')->dispatch(MinhaTarefa::class, [...])`. Corre no contexto da empresa que a pediu. Para correr todos os dias, um módulo indica-a em `dailyJobs()`.
 
+## Textos legais
+
+Em `/admin/legal` escrevem-se os termos, a política de privacidade e o acordo de tratamento de dados. Há rascunhos em português e inglês para um advogado rever: enquanto houver pontos entre `[ ]` não é possível publicar. Quando um texto é publicado aparece no rodapé, e o titular de cada empresa é convidado a aceitar os termos e o acordo. Fica guardado quem aceitou, quando e a versão.
+
+```ini
+legal.name = 'Empresa, Lda.'
+legal.taxNumber = '500000000'
+legal.address = 'Rua, código postal, cidade'
+legal.email = 'privacidade@exemplo.pt'
+```
+
 ## Cópias de segurança
 
 O comando `jobs:work` faz uma cópia por dia, com a base de dados e os documentos de todas as empresas, e verifica-a antes de a guardar. Ficam as dos últimos 14 dias e a primeira de cada mês durante 6 meses. Veem-se em `/admin/backups`; se uma falhar, os administradores da plataforma recebem um email.

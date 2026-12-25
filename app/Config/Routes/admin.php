@@ -128,6 +128,8 @@ $routes->group('account', ['namespace' => 'App\Controllers\Account', 'filter' =>
     $routes->post('two-factor/off', 'AccountController::disableTwoFactor', $write);
 });
 $routes->get('files/(:segment)', '\App\Controllers\Files\FilesController::download/$1', ['filter' => 'auth']);
+$routes->get('legal/(terms|privacy|dpa)', '\App\Controllers\Legal\LegalController::show/$1');
+$routes->post('legal/(terms|privacy|dpa)/accept', '\App\Controllers\Legal\LegalController::accept/$1', ['filter' => ['auth', 'csrf']]);
 $routes->get('domains/allowed', '\App\Controllers\Platform\DomainsController::allowed');
 $routes->get('logout', 'Auth\AuthController::logout');
 
@@ -155,6 +157,9 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Platform'], static func
         $routes->get('backups', 'BackupsController::index');
         $routes->post('backups', 'BackupsController::store', $write);
         $routes->post('backups/([a-z0-9.\-]+)', 'BackupsController::download/$1', $write);
+        $routes->get('legal', 'LegalController::index');
+        $routes->get('legal/(terms|privacy|dpa)', 'LegalController::index/$1');
+        $routes->post('legal/(terms|privacy|dpa)', 'LegalController::save/$1', $write);
         $routes->get('jobs', 'JobsController::index');
         $routes->post('jobs/(:num)/retry', 'JobsController::retry/$1', $write);
         $routes->post('jobs/(:num)/discard', 'JobsController::discard/$1', $write);

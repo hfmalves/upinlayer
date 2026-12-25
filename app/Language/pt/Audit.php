@@ -26,6 +26,7 @@ return [
     'load_error' => 'Não foi possível carregar o registo de ações.',
     'close' => 'Fechar',
     'actions' => [
+        'published' => 'Publicou',
         'create' => 'Criou',
         'update' => 'Alterou',
         'delete' => 'Eliminou',
@@ -44,6 +45,8 @@ return [
         'exported' => 'Exportou os dados',
     ],
     'entities' => [
+        'legal_documents' => 'Textos legais',
+        'legal_acceptances' => 'Textos legais',
         'backups' => 'Cópia de segurança',
         'clients' => 'Empresa',
         'plans' => 'Plano',

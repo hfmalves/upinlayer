@@ -1,0 +1,51 @@
+Terms of use
+
+## 1. Who we are
+These terms govern the use of {{product_name}}, a service of {{provider_name}}, tax number {{provider_tax_number}}, with registered office at {{provider_address}}. Contact: {{provider_email}}.
+The service is meant for companies and professionals. The company that subscribes to it is called the Client.
+
+## 2. What the service does
+{{product_name}} helps to organise products, materials, batches, suppliers and documents, to exchange data with other systems, and to prepare and publish digital product passports.
+Functions and limits depend on the plan.
+
+## 3. Account and access
+- The Client chooses who can sign in and with which permissions, and is responsible for the use made of those accounts.
+- Passwords and access keys are personal and secret. Suspected misuse must be reported as soon as possible.
+- The links sent to suppliers give access to anyone who has them. The Client must send them only to those who need them.
+
+## 4. Client data
+The data entered in the service belongs to the Client. {{provider_name}} uses it only to provide the service.
+The Client guarantees that it may use that data and that it is true, including product composition, certificates and supplier information.
+
+## 5. Digital product passport
+- The service helps to gather and publish information. It does not certify products and does not, by itself, guarantee compliance with the law.
+- The Client decides what is published and is responsible for the content of each passport towards consumers and authorities.
+- Published passports are public pages. [State for how long they stay available after the contract ends.]
+- [State whether there is a connection to an official registry. While the connection is simulated, say clearly that no passport is officially registered through the service.]
+
+## 6. Acceptable use
+The service may not be used for illegal purposes, to try to reach the data of other clients, to harm its operation or to work around its limits.
+
+## 7. Price and payment
+Prices are those of the chosen plan, plus VAT at the legal rate. [State the billing period, payment term, renewal and notice of price changes.]
+When a plan ends without renewal there are {{grace_days}} extra days. After that the Client can only consult the data until it renews or ends the contract.
+
+## 8. Availability and support
+{{provider_name}} takes reasonable care to keep the service available and safe, but may interrupt it for maintenance. [State the support hours and, if there is one, the guaranteed service level.]
+To give support, {{provider_name}} may see the account of the Client, only for consultation and for a limited time. Each access is recorded with its reason.
+
+## 9. Intellectual property
+The software, brand and documentation belong to {{provider_name}} or to its licensors. The Client may use them while the contract lasts.
+
+## 10. Liability
+[To be reviewed by a lawyer: limit of liability, exclusions and maximum amount. The law does not allow the exclusion of liability for intent or gross negligence.]
+
+## 11. Duration and end
+The contract lasts while there is an active plan. [State how each party may end it and with how much notice.]
+Before the end, the Client may ask for an export of its data. The processing and deletion of personal data are in the data processing agreement.
+
+## 12. Changes
+Changes to these terms are announced to the Client reasonably in advance. [State the period.] The version and date are at the top of this page.
+
+## 13. Law and court
+Portuguese law applies. [State the competent court.]

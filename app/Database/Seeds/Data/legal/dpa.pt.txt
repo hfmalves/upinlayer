@@ -1,0 +1,54 @@
+Acordo de tratamento de dados
+
+## 1. Partes e objeto
+Este acordo aplica-se quando {{provider_name}} (Subcontratante) trata dados pessoais por conta da empresa cliente (Responsável) ao prestar o serviço {{product_name}}. Completa os termos de utilização e cumpre o artigo 28.º do Regulamento (UE) 2016/679 (RGPD).
+
+## 2. O tratamento
+- Finalidade: prestar, manter e apoiar o serviço.
+- Duração: a do contrato, mais o tempo necessário para devolver e apagar os dados.
+- Operações: recolha, conservação, consulta, envio de emails, cópia de segurança e eliminação.
+- Pessoas: utilizadores do cliente e contactos dos seus fornecedores e parceiros.
+- Dados: nome, email, telefone, função, registos de acesso e o que o cliente escrever ou anexar.
+- Não se destina a categorias especiais de dados, como saúde ou religião. O cliente não os deve introduzir.
+
+## 3. Instruções
+O Subcontratante trata os dados só segundo as instruções documentadas do Responsável, que são este acordo, os termos e o uso das funções do serviço, salvo obrigação legal. Avisa o Responsável se entender que uma instrução viola a lei.
+
+## 4. Confidencialidade
+Quem tem acesso aos dados está obrigado a guardar sigilo e só acede ao que precisa.
+
+## 5. Segurança
+O Subcontratante aplica as medidas do Anexo A e revê-as regularmente. Pode melhorá-las, mas não reduzir a proteção.
+
+## 6. Outros subcontratantes
+O Responsável autoriza os do Anexo B. Novos subcontratantes são comunicados com [indicar o prazo] de antecedência, e o Responsável pode opor-se por motivos justificados. Ficam sujeitos aos mesmos deveres, e o Subcontratante responde por eles.
+
+## 7. Transferências
+Os dados não saem do Espaço Económico Europeu sem uma garantia prevista no RGPD e indicada no Anexo B.
+
+## 8. Direitos das pessoas
+O Subcontratante ajuda o Responsável a responder aos pedidos das pessoas. Se receber um pedido diretamente, encaminha-o sem demora.
+
+## 9. Violações de dados
+O Subcontratante avisa o Responsável sem demora injustificada, e no máximo em [indicar horas, por exemplo 48], depois de conhecer uma violação que afete os seus dados. Indica o que aconteceu, os dados afetados, as consequências prováveis e as medidas tomadas.
+
+## 10. Apoio e auditorias
+O Subcontratante dá a informação necessária para demonstrar o cumprimento deste acordo e colabora em avaliações de impacto. Permite auditorias com aviso prévio de [indicar o prazo], sem pôr em causa a confidencialidade de outros clientes.
+
+## 11. Fim do contrato
+Os dados são devolvidos, se o Responsável o pedir, e apagados no prazo de [indicar o prazo], salvo se a lei obrigar a guardá-los. Nas cópias de segurança desaparecem à medida que estas terminam, no máximo {{backup_months}} meses depois.
+Os passaportes que tenham de continuar públicos por lei são tratados segundo [indicar o que foi acordado].
+
+## 12. Anexo A: medidas de segurança
+- Dados de cada empresa separados e filtrados em cada pedido.
+- Permissões por área e por ação, e perfis de acesso.
+- Senhas guardadas de forma irreversível, bloqueio após tentativas falhadas e verificação em dois passos por email.
+- Chaves de ligação a outros sistemas guardadas cifradas.
+- Registo de ações, com quem fez, o quê e quando.
+- Acesso de apoio só para consulta, com motivo, tempo limitado e registo.
+- Cópias de segurança diárias e verificadas. [Confirmar que têm senha e uma segunda localização.]
+- [Ligação cifrada (HTTPS) em todas as páginas: confirmar no servidor.]
+
+## 13. Anexo B: outros subcontratantes
+- [Alojamento: nome, país e função.]
+- [Envio de email: nome, país e função.]

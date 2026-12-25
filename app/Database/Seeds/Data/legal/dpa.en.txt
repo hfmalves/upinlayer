@@ -1,0 +1,54 @@
+Data processing agreement
+
+## 1. Parties and subject
+This agreement applies when {{provider_name}} (Processor) processes personal data on behalf of the client company (Controller) while providing the service {{product_name}}. It completes the terms of use and meets article 28 of Regulation (EU) 2016/679 (GDPR).
+
+## 2. The processing
+- Purpose: to provide, maintain and support the service.
+- Duration: that of the contract, plus the time needed to return and delete the data.
+- Operations: collection, storage, consultation, sending emails, backup and deletion.
+- People: users of the client and contacts of its suppliers and partners.
+- Data: name, email, phone, role, access records and whatever the client writes or attaches.
+- It is not meant for special categories of data, such as health or religion. The client must not enter them.
+
+## 3. Instructions
+The Processor processes the data only on the documented instructions of the Controller, which are this agreement, the terms and the use of the functions of the service, unless the law requires otherwise. It tells the Controller if it believes that an instruction breaks the law.
+
+## 4. Confidentiality
+Those with access to the data are bound to secrecy and only reach what they need.
+
+## 5. Security
+The Processor applies the measures of Annex A and reviews them regularly. It may improve them but not reduce the protection.
+
+## 6. Other processors
+The Controller authorises those of Annex B. New processors are announced [state the period] in advance, and the Controller may object on justified grounds. They are bound by the same duties, and the Processor answers for them.
+
+## 7. Transfers
+Data does not leave the European Economic Area without a safeguard provided by the GDPR and stated in Annex B.
+
+## 8. Rights of individuals
+The Processor helps the Controller to answer the requests of individuals. If it receives one directly, it forwards it without delay.
+
+## 9. Data breaches
+The Processor tells the Controller without undue delay, and at most [state the hours, for example 48] after becoming aware of a breach that affects its data. It states what happened, the data affected, the likely consequences and the measures taken.
+
+## 10. Support and audits
+The Processor gives the information needed to show compliance with this agreement and helps with impact assessments. It allows audits with [state the period] notice, without harming the confidentiality of other clients.
+
+## 11. End of the contract
+The data is returned, if the Controller asks for it, and deleted within [state the period], unless the law requires it to be kept. It disappears from the backups as these end, at most {{backup_months}} months later.
+Passports that must stay public by law are handled as follows: [state what was agreed].
+
+## 12. Annex A: security measures
+- Data of each company kept apart and filtered in every request.
+- Permissions by area and action, and access profiles.
+- Passwords stored irreversibly, blocking after failed attempts and two-step verification by email.
+- Keys of connections to other systems stored encrypted.
+- Record of actions, with who did what and when.
+- Support access only for consultation, with a reason, a time limit and a record.
+- Daily, verified backups. [Confirm that they have a password and a second location.]
+- [Encrypted connection (HTTPS) on every page: confirm on the server.]
+
+## 13. Annex B: other processors
+- [Hosting: name, country and role.]
+- [Email delivery: name, country and role.]

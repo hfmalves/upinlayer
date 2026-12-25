@@ -25,6 +25,7 @@
                 <div class="ah-page-content">
                     <?= $this->include('layouts/partials/support_notice') ?>
                     <?= $this->include('layouts/partials/plan_notice') ?>
+                    <?= $this->include('layouts/partials/legal_notice') ?>
                     <?= $this->renderSection('content') ?>
                 </div>
                 <?= $this->include('layouts/partials/footer') ?>

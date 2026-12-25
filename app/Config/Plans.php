@@ -14,5 +14,5 @@ class Plans extends BaseConfig
     public int $graceDays = 7;
 
     /** Requests that keep working while the company can only read. */
-    public array $allowedInReadOnly = ['notifications', 'account', 'account/*'];
+    public array $allowedInReadOnly = ['notifications', 'account', 'account/*', 'legal/*'];
 }

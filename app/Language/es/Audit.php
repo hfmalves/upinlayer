@@ -26,6 +26,7 @@ return [
     'load_error' => 'No se pudo cargar el registro de acciones.',
     'close' => 'Cerrar',
     'actions' => [
+        'published' => 'Publicó',
         'create' => 'Creó',
         'update' => 'Modificó',
         'delete' => 'Eliminó',
@@ -44,6 +45,8 @@ return [
         'exported' => 'Exportó los datos',
     ],
     'entities' => [
+        'legal_documents' => 'Textos legales',
+        'legal_acceptances' => 'Textos legales',
         'backups' => 'Copia de seguridad',
         'clients' => 'Empresa',
         'plans' => 'Plan',

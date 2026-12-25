@@ -26,6 +26,7 @@ return [
     'load_error' => 'The action log could not be loaded.',
     'close' => 'Close',
     'actions' => [
+        'published' => 'Published',
         'create' => 'Created',
         'update' => 'Updated',
         'delete' => 'Deleted',
@@ -44,6 +45,8 @@ return [
         'exported' => 'Exported the data',
     ],
     'entities' => [
+        'legal_documents' => 'Legal texts',
+        'legal_acceptances' => 'Legal texts',
         'backups' => 'Backup',
         'clients' => 'Company',
         'plans' => 'Plan',

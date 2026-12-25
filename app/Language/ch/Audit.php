@@ -26,6 +26,7 @@ return [
     'load_error' => '无法加载操作记录。',
     'close' => '关闭',
     'actions' => [
+        'published' => '已发布',
         'create' => '创建',
         'update' => '更新',
         'delete' => '删除',
@@ -44,6 +45,8 @@ return [
         'exported' => '导出了数据',
     ],
     'entities' => [
+        'legal_documents' => '法律文本',
+        'legal_acceptances' => '法律文本',
         'backups' => '备份',
         'clients' => '公司',
         'plans' => '套餐',

@@ -30,6 +30,7 @@
             </nav>
         </header>
         <main class="dash-portal"><?= $this->renderSection('content') ?></main>
+        <footer class="d-flex flex-wrap justify-content-center gap-3 small py-3"><?= $this->include('layouts/partials/legal_links') ?></footer>
         <?= $this->renderSection('scripts') ?>
     </body>
 </html>

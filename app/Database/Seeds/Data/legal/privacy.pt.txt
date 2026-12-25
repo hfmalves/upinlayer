@@ -1,0 +1,42 @@
+Política de privacidade
+
+## 1. Quem trata os dados
+{{provider_name}}, com o NIF {{provider_tax_number}} e sede em {{provider_address}}, é responsável pelos dados das contas e do uso de {{product_name}}. Contacto para privacidade: {{provider_email}}. [Indicar o encarregado da proteção de dados, se existir.]
+Os dados que cada empresa cliente guarda no serviço são da responsabilidade dessa empresa. {{provider_name}} trata-os por conta dela, segundo o acordo de tratamento de dados.
+
+## 2. Que dados tratamos
+- Conta: nome, email, telefone, idioma e senha, esta última guardada de forma que não pode ser lida.
+- Segurança: data, endereço IP e dispositivo das entradas, e registo das ações feitas na conta.
+- Contrato: dados da empresa, plano e faturas.
+- Fornecedores contactados por um cliente: email, respostas e documentos enviados. Aqui o responsável é o cliente que fez o pedido.
+
+## 3. Para quê e com que fundamento
+- Prestar o serviço e dar apoio: execução do contrato.
+- Proteger as contas e detetar abusos: interesse legítimo na segurança.
+- Faturar e cumprir deveres fiscais: obrigação legal.
+Não vendemos dados nem os usamos para publicidade.
+
+## 4. Quanto tempo ficam
+- Conta: enquanto existir. Depois do fim do contrato, [indicar o prazo].
+- Endereços IP: até {{ip_days}} dias.
+- Registo de ações: até {{audit_days}} dias.
+- Avisos: até {{notification_days}} dias.
+- Cópias de segurança: até {{backup_days}} dias e uma por mês durante {{backup_months}} meses. Os dados apagados desaparecem delas quando essas cópias terminam.
+- Faturas: o prazo que a lei fiscal exigir.
+
+## 5. Quem mais os recebe
+Só os fornecedores necessários ao serviço, com contrato e deveres de confidencialidade:
+- [Alojamento: nome e país.]
+- [Envio de email: nome e país.]
+[Se houver transferências para fora do Espaço Económico Europeu, indicar o país e a garantia usada.]
+
+## 6. Cookies
+O serviço usa apenas cookies necessários para manter a sessão aberta, proteger os formulários e guardar o idioma. As preferências de aspeto ficam no navegador. [Confirmar antes de publicar que não foram acrescentadas ferramentas de estatística ou publicidade.]
+
+## 7. Os seus direitos
+Pode pedir acesso, correção, eliminação, limitação, portabilidade e opor-se ao tratamento, escrevendo para {{provider_email}}. Respondemos em regra no prazo de um mês.
+Se os seus dados foram tratados por uma empresa cliente, contacte primeiro essa empresa.
+Também pode apresentar queixa à Comissão Nacional de Proteção de Dados (www.cnpd.pt).
+
+## 8. Alterações
+A versão e a data estão no início desta página. As alterações importantes são comunicadas aos clientes.

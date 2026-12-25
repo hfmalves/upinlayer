@@ -26,6 +26,7 @@ return [
     'load_error' => 'Impossible de charger le journal des actions.',
     'close' => 'Fermer',
     'actions' => [
+        'published' => 'A publié',
         'create' => 'A créé',
         'update' => 'A modifié',
         'delete' => 'A supprimé',
@@ -44,6 +45,8 @@ return [
         'exported' => 'A exporté les données',
     ],
     'entities' => [
+        'legal_documents' => 'Textes juridiques',
+        'legal_acceptances' => 'Textes juridiques',
         'backups' => 'Sauvegarde',
         'clients' => 'Entreprise',
         'plans' => 'Plan',

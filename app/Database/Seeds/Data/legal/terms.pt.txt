@@ -1,0 +1,51 @@
+Termos de utilização
+
+## 1. Quem somos
+Estes termos regulam o uso de {{product_name}}, um serviço de {{provider_name}}, com o NIF {{provider_tax_number}} e sede em {{provider_address}}. Contacto: {{provider_email}}.
+O serviço destina-se a empresas e profissionais. A empresa que o subscreve é aqui chamada Cliente.
+
+## 2. O que o serviço faz
+{{product_name}} permite organizar artigos, materiais, lotes, fornecedores e documentos, trocar dados com outros sistemas e preparar e publicar passaportes digitais de produto.
+As funções e os limites dependem do plano subscrito.
+
+## 3. Conta e acessos
+- O Cliente indica quem pode entrar e com que permissões, e responde pelo uso feito com essas contas.
+- As senhas e as chaves de acesso são pessoais e secretas. Uma suspeita de uso indevido deve ser comunicada logo que possível.
+- Os links enviados a fornecedores dão acesso a quem os tiver. O Cliente deve enviá-los só a quem precisa.
+
+## 4. Dados do Cliente
+Os dados introduzidos no serviço pertencem ao Cliente. {{provider_name}} usa-os apenas para prestar o serviço.
+O Cliente garante que pode usar esses dados e que são verdadeiros, incluindo a composição dos artigos, os certificados e as informações dos fornecedores.
+
+## 5. Passaporte digital de produto
+- O serviço ajuda a reunir e publicar informação. Não certifica produtos e não garante, por si só, o cumprimento da lei.
+- O Cliente decide o que publica e responde pelo conteúdo de cada passaporte perante consumidores e autoridades.
+- Os passaportes publicados são páginas públicas. [Indicar durante quanto tempo ficam disponíveis depois do fim do contrato.]
+- [Indicar se existe ligação a um registo oficial. Enquanto a ligação for simulada, dizer claramente que nenhum passaporte é registado oficialmente através do serviço.]
+
+## 6. Uso aceitável
+Não é permitido usar o serviço para fins ilegais, tentar entrar em dados de outros clientes, prejudicar o seu funcionamento ou contornar os seus limites.
+
+## 7. Preço e pagamento
+Os preços são os do plano escolhido, a que acresce o IVA à taxa legal. [Indicar periodicidade, prazo de pagamento, renovação e aviso prévio de alteração de preços.]
+Terminado o plano sem renovação, há {{grace_days}} dias de tolerância. Depois disso o Cliente só pode consultar os dados até renovar ou terminar o contrato.
+
+## 8. Disponibilidade e apoio
+{{provider_name}} emprega cuidados razoáveis para manter o serviço disponível e seguro, mas pode interrompê-lo para manutenção. [Indicar o horário de apoio e, se existir, o nível de serviço garantido.]
+Para dar apoio, {{provider_name}} pode ver a conta do Cliente, só para consulta e por tempo limitado. Cada acesso fica registado com o seu motivo.
+
+## 9. Propriedade intelectual
+O software, a marca e a documentação pertencem a {{provider_name}} ou a quem lhe deu licença. O Cliente recebe o direito de os usar enquanto durar o contrato.
+
+## 10. Responsabilidade
+[A rever por advogado: limite de responsabilidade, exclusões e valor máximo. A lei não permite excluir a responsabilidade por dolo ou culpa grave.]
+
+## 11. Duração e fim
+O contrato dura enquanto houver plano ativo. [Indicar como cada parte o pode terminar e com que antecedência.]
+Antes do fim, o Cliente pode pedir a exportação dos seus dados. O tratamento e a eliminação dos dados pessoais estão no acordo de tratamento de dados.
+
+## 12. Alterações
+As alterações a estes termos são comunicadas ao Cliente com antecedência razoável. [Indicar o prazo.] A versão e a data estão no início desta página.
+
+## 13. Lei e tribunal
+Aplica-se a lei portuguesa. [Indicar o tribunal competente.]
