@@ -3,6 +3,7 @@
 namespace Modules\Passports;
 
 use App\Modules\Module as BaseModule;
+use Modules\Passports\Jobs\ReconcileRegistry;
 use Modules\Passports\Jobs\RefreshScores;
 
 /** Digital product passports: what the law asks, what is missing and what is published. */
@@ -60,7 +61,7 @@ class Module extends BaseModule
 
     public function dailyJobs(): array
     {
-        return [RefreshScores::class];
+        return [RefreshScores::class, ReconcileRegistry::class];
     }
 
     public function entities(): array
@@ -68,6 +69,7 @@ class Module extends BaseModule
         return [
             'passports' => lang('Passports.passports'),
             'passport_versions' => lang('Passports.versions'),
+            'registry_submissions' => lang('Passports.registry'),
             'passport_schemas' => lang('Passports.schemas'),
             'passport_schema_fields' => lang('Passports.schema_fields'),
         ];

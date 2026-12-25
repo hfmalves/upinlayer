@@ -7,9 +7,11 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 use Modules\Catalog\Controllers\RecordsController;
 use Modules\Catalog\Models\ProductModel;
 use Modules\Passports\Models\PassportModel;
+use Modules\Passports\Models\SubmissionModel;
 use Modules\Passports\Models\VersionModel;
 use Modules\Passports\Services\PassportContent;
 use Modules\Passports\Services\QrCode;
+use Modules\Passports\Services\Registry\Submissions;
 use Modules\Traceability\Models\BatchModel;
 use Modules\Traceability\Models\ItemModel;
 
@@ -152,7 +154,7 @@ class PassportsController extends RecordsController
             'without_schema' => $content['schema'] === null,
             'changed' => $published !== [] && $content['checksum'] !== $published[0]['checksum'],
             'qr' => (new QrCode($row['upi']))->svg(),
-        ], ['saveData' => false]);
+        ], ['saveData' => false]) . ($row['current_version'] === null ? '' : $this->registry($row, $url));
     }
 
     public function submit(int $id)
@@ -195,8 +197,25 @@ class PassportsController extends RecordsController
             'withdraw' => $this->move($passport, 'withdrawn'),
         };
         $db->transComplete();
+        if ($problem === null && in_array($step, ['publish', 'withdraw'], true)) {
+            // After the publication is safe, so the registry can never stop it.
+            (new Submissions())->queue(model(PassportModel::class, false)->find($id));
+        }
 
         return $problem === null ? $this->done($page, lang('Catalog.saved')) : $this->refuse($page, $problem);
+    }
+
+    /** Sends again what the registry refused or did not answer. */
+    public function resend(int $id, int $submissionId)
+    {
+        $page = 'passports/passports/' . $id;
+        $submission = model(SubmissionModel::class, false)->where('passport_id', $id)->find($submissionId);
+        if (!$submission) {
+            return $this->refuse($page, lang('Catalog.not_found'));
+        }
+        $status = (new Submissions())->send($submission);
+
+        return $this->done($page, $this->text('registry_' . $status), $status !== 'accepted');
     }
 
     /** Image for the label. */
@@ -215,6 +234,16 @@ class PassportsController extends RecordsController
         }
 
         return parent::delete($id);
+    }
+
+    private function registry(array $passport, string $url): string
+    {
+        return view('Modules\Passports\Views\registry', [
+            'url' => $url,
+            'submissions' => model(SubmissionModel::class, false)->where('passport_id', $passport['id'])->orderBy('id', 'DESC')->findAll(20),
+            'simulated' => (new Submissions())->isSimulated(),
+            'can' => auth_can('passports.approvals.update'),
+        ], ['saveData' => false]);
     }
 
     private function approve(array $passport): ?string

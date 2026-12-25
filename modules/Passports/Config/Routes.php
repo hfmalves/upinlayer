@@ -21,6 +21,7 @@ $routes->group('passports', ['namespace' => 'Modules\Passports\Controllers'], st
     $routes->post('passports/(:num)/delete', 'PassportsController::delete/$1', $change('passports.delete'));
     $routes->post('passports/(:num)/submit', 'PassportsController::submit/$1', $change('passports.update'));
     $routes->post('passports/(:num)/(approve|reject|publish|withdraw)', 'PassportsController::decide/$1/$2', $change('approvals.update'));
+    $routes->post('passports/(:num)/registry/(:num)', 'PassportsController::resend/$1/$2', $change('approvals.update'));
     $routes->get('passports/(:num)/qr.(svg|png)', 'PassportsController::qr/$1/$2', $can('passports.view'));
 
     $routes->get('schemas', 'SchemasController::index', $can('schemas.view'));
