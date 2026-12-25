@@ -3,6 +3,7 @@
 namespace Modules\Channels;
 
 use App\Modules\Module as BaseModule;
+use Modules\Channels\Controllers\PricesController;
 
 /** Where the products come from and go to: files and APIs of suppliers, shops and marketplaces. */
 class Module extends BaseModule
@@ -49,12 +50,18 @@ class Module extends BaseModule
         ];
     }
 
+    public function recordParts(): array
+    {
+        return ['catalog.products' => [PricesController::class]];
+    }
+
     public function entities(): array
     {
         return [
             'channels' => lang('Channels.channels'),
             'channel_fields' => lang('Channels.fields'),
             'channel_names' => lang('Channels.names'),
+            'channel_prices' => lang('Channels.prices'),
             'channel_products' => lang('Channels.product_codes'),
             'channel_variants' => lang('Channels.variant_codes'),
         ];

@@ -15,6 +15,8 @@ class VariantModel extends TenantModel
         'gtin',
         'rfid',
         'weight_kg',
+        'cost_price',
+        'price',
     ];
     protected $useTimestamps = true;
 }

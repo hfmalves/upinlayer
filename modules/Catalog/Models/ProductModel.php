@@ -24,6 +24,9 @@ class ProductModel extends TenantModel
         'description',
         'status',
         'status_id',
+        'cost_price',
+        'price',
+        'currency',
     ];
     protected $useTimestamps = true;
 

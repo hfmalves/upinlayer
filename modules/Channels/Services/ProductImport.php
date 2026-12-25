@@ -8,6 +8,7 @@ use Modules\Catalog\Models\ProductModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
 use Modules\Channels\Models\FieldModel;
+use Modules\Channels\Models\PriceModel;
 use Modules\Channels\Models\ProductCodeModel;
 use Modules\Channels\Models\VariantCodeModel;
 
@@ -28,6 +29,9 @@ final class ProductImport
     /** @var array<string, array<string, int>> Owner => SKU or code in lower case => id. */
     private array $skus = [];
     private array $codes = [];
+
+    /** @var array<int, true> Products with a price only for this channel. */
+    private array $priced = [];
 
     /** @var array<int, string> Items of the same product, one per variant, repeat its data. */
     private array $seen = [];
@@ -50,6 +54,8 @@ final class ProductImport
         if ($this->paths['variant'] !== [] && !isset($this->paths['variant']['sku']) && !isset($this->paths['variant']['code'])) {
             throw new ChannelException(lang('Channels.needs_variant_code'));
         }
+        $priced = model(PriceModel::class, false)->select('product_id')->where('channel_id', $channel['id'])->findAll();
+        $this->priced = array_fill_keys(array_map(intval(...), array_column($priced, 'product_id')), true);
         $this->remember('product', ProductModel::class, ProductCodeModel::class);
         $this->remember('variant', VariantModel::class, VariantCodeModel::class);
     }
@@ -142,6 +148,10 @@ final class ProductImport
     {
         $code = $data['code'] ?? '';
         unset($data['code']);
+        // What comes back is the price of this channel, which is not the normal one.
+        if (isset($this->priced[$product ? (int) $product['id'] : $id])) {
+            unset($data['price']);
+        }
         $controller = $owner === 'product' ? $this->catalog->products : $this->catalog->variants->of($product);
         $parent = $product ? ['product_id' => (int) $product['id']] : [];
         if ($id === null) {

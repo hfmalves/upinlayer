@@ -119,4 +119,8 @@ return [
     'color_warning' => 'Amarillo',
     'color_danger' => 'Rojo',
     'color_info' => 'Azul claro',
+    'cost_price' => 'Precio de coste',
+    'price' => 'Precio de venta (PVP)',
+    'currency' => 'Moneda',
+    'variant_price_help' => 'Vacío: usa el precio del artículo.',
 ];

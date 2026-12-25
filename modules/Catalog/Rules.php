@@ -14,6 +14,10 @@ final class Rules
         'help' => 'rfid_help',
     ];
 
+    public const PRICE = ['max' => 15, 'decimal' => true, 'rules' => ['regex_match[/\A\d{1,10}(\.\d{1,4})?\z/]']];
+
+    public const CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF', 'CNY', 'JPY', 'BRL', 'PLN', 'SEK', 'DKK', 'NOK', 'CZK', 'RON', 'HUF', 'TRY', 'MAD', 'AOA', 'MZN'];
+
     private const NOT_COUNTRIES = ['AC', 'CP', 'CQ', 'DG', 'EA', 'EU', 'EZ', 'IC', 'QO', 'TA', 'UN', 'XA', 'XB', 'ZZ'];
 
     /** GTIN and GLN end with a digit calculated from the others (GS1). */

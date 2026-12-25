@@ -7,6 +7,7 @@ use Modules\Catalog\Models\ProductModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
 use Modules\Channels\Models\FieldModel;
+use Modules\Channels\Models\PriceModel;
 use Modules\Channels\Models\ProductCodeModel;
 use Modules\Channels\Models\VariantCodeModel;
 
@@ -18,6 +19,9 @@ final class ProductExport
     private CatalogFields $catalog;
     private Names $names;
 
+    /** @var array<int, array<int, string>> Product => variant, or 0 for all of them => price in this channel. */
+    private array $prices = [];
+
     /** @var array<string, array<string, string>> Owner => field => path. */
     private array $paths = ['product' => [], 'variant' => []];
 
@@ -26,6 +30,9 @@ final class ProductExport
         $this->catalog = new CatalogFields();
         $fields = $this->catalog->all();
         $this->names = new Names((int) $channel['id']);
+        foreach (model(PriceModel::class, false)->where('channel_id', $channel['id'])->findAll() as $row) {
+            $this->prices[(int) $row['product_id']][(int) $row['variant_id']] = $row['price'];
+        }
         foreach (model(FieldModel::class, false)->where('channel_id', $channel['id'])->orderBy('id')->findAll() as $row) {
             if (isset($fields[$row['field']])) {
                 [$owner, $name] = explode('.', $row['field'], 2);
@@ -66,6 +73,9 @@ final class ProductExport
     private function product(array $product, array $variants, array $groups): array
     {
         $base = [];
+        $own = $this->prices[(int) $product['id']] ?? [];
+        $normal = $product['price'];
+        $product['price'] = $own[0] ?? $normal;
         $this->fill($base, 'product', $product, $groups);
         if ($this->paths['variant'] === [] || $variants === []) {
             return [$base];
@@ -73,6 +83,7 @@ final class ProductExport
         $nested = (string) $this->channel['variant_path'];
         $items = [];
         foreach ($variants as $variant) {
+            $variant['price'] = $own[(int) $variant['id']] ?? $own[0] ?? $variant['price'] ?? $normal;
             $item = $nested === '' ? $base : [];
             $this->fill($item, 'variant', $variant, $groups);
             $items[] = $item;

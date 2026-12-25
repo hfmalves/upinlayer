@@ -16,6 +16,11 @@ $routes->group('channels', ['namespace' => 'Modules\Channels\Controllers'], stat
     // They also need the permissions of the products, checked in the controller.
     $routes->post('(:num)/import', 'TransfersController::import/$1', $change('update'));
     $routes->post('(:num)/export', 'TransfersController::export/$1', $change('update'));
+    // Prices are in the page of the product, so they follow its permission.
+    $prices = ['filter' => ['authpermission:catalog.products.update', 'csrf']];
+    $routes->post('products/(:num)/prices', 'PricesController::storeIn/$1', $prices);
+    $routes->post('products/(:num)/prices/(:num)', 'PricesController::updateIn/$1/$2', $prices);
+    $routes->post('products/(:num)/prices/(:num)/delete', 'PricesController::deleteIn/$1/$2', $prices);
     $parts = [
         'fields' => 'FieldsController',
         'names' => 'NamesController',

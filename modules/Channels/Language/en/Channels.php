@@ -79,4 +79,9 @@ return [
     'run_queued' => 'Waiting',
     'run_running' => 'Running',
     'see_progress' => 'Refresh',
+    'prices' => 'Prices by channel',
+    'price' => 'Selling price in this channel',
+    'channel_id' => 'Channel',
+    'variant_id' => 'Variant',
+    'price_variant_help' => 'Empty: for all the variants.',
 ];

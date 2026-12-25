@@ -119,4 +119,8 @@ return [
     'color_warning' => 'Jaune',
     'color_danger' => 'Rouge',
     'color_info' => 'Bleu clair',
+    'cost_price' => 'Prix de revient',
+    'price' => 'Prix de vente',
+    'currency' => 'Devise',
+    'variant_price_help' => 'Vide : utilise le prix de l’article.',
 ];

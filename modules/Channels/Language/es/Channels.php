@@ -79,4 +79,9 @@ return [
     'run_queued' => 'En espera',
     'run_running' => 'En curso',
     'see_progress' => 'Actualizar',
+    'prices' => 'Precios por canal',
+    'price' => 'Precio de venta en este canal',
+    'channel_id' => 'Canal',
+    'variant_id' => 'Variante',
+    'price_variant_help' => 'Vacío: vale para todas las variantes.',
 ];

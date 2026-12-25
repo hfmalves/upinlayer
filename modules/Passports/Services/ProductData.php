@@ -147,6 +147,6 @@ final class ProductData
 
     private function described(): array
     {
-        return $this->described ??= array_diff_key($this->form->describe(), ['groups' => 1, 'status' => 1]);
+        return $this->described ??= $this->form->facts();
     }
 }

@@ -119,4 +119,8 @@ return [
     'color_warning' => 'Giallo',
     'color_danger' => 'Rosso',
     'color_info' => 'Azzurro',
+    'cost_price' => 'Prezzo di costo',
+    'price' => 'Prezzo di vendita',
+    'currency' => 'Valuta',
+    'variant_price_help' => 'Vuoto: usa il prezzo dell’articolo.',
 ];

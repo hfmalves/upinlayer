@@ -29,6 +29,8 @@ class VariantsController extends PartsController
             'gtin' => ['max' => 14, 'unique' => true, 'check' => Rules::gtin(...), 'list' => true],
             'rfid' => Rules::RFID + ['list' => true],
             'weight_kg' => ['max' => 13, 'decimal' => true, 'rules' => ['regex_match[/\A\d{1,6}(\.\d{1,6})?\z/]'], 'list' => true],
+            'cost_price' => Rules::PRICE,
+            'price' => Rules::PRICE + ['list' => true, 'note' => 'variant_price_help'],
             ...$this->attributes(),
         ];
     }

@@ -55,10 +55,8 @@ final class Targets
         $products = new ProductsController();
         $products->initController(service('request'), service('response'), service('logger'));
         $fields = [];
-        foreach ($products->describe() as $name => $field) {
-            if (!in_array($name, ['groups', 'status'], true)) {
-                $fields['product.' . $name] = $field['title'];
-            }
+        foreach ($products->facts() as $name => $field) {
+            $fields['product.' . $name] = $field['title'];
         }
 
         return $fields + ['trace.composition' => lang('Traceability.components')];

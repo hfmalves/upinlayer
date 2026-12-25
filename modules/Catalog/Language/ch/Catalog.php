@@ -119,4 +119,8 @@ return [
     'color_warning' => '黄色',
     'color_danger' => '红色',
     'color_info' => '浅蓝色',
+    'cost_price' => '成本价',
+    'price' => '销售价',
+    'currency' => '货币',
+    'variant_price_help' => '留空：使用产品价格。',
 ];

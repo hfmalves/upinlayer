@@ -119,4 +119,8 @@ return [
     'color_warning' => 'Yellow',
     'color_danger' => 'Red',
     'color_info' => 'Light blue',
+    'cost_price' => 'Cost price',
+    'price' => 'Selling price',
+    'currency' => 'Currency',
+    'variant_price_help' => 'Empty: uses the price of the product.',
 ];

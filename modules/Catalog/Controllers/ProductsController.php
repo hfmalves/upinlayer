@@ -26,8 +26,17 @@ class ProductsController extends RecordsController
     protected const MODEL = ProductModel::class;
     protected const USED_BY = [[VariantModel::class, 'product_id'], [ProductOperatorModel::class, 'product_id']];
 
+    /** What is only for the company: never in a passport nor in a request to a supplier. */
+    private const INTERNAL = ['groups', 'status', 'cost_price', 'price', 'currency'];
+
     private ?array $categories = null;
     private ?array $statuses = null;
+
+    /** Fields that describe the product to other people. @return array<string, array<string, mixed>> */
+    public function facts(): array
+    {
+        return array_diff_key($this->describe(), array_flip(self::INTERNAL));
+    }
 
     /** @return list<array> Steps made by the company; without any, there are only the three of the system. */
     private function statuses(): array
@@ -68,6 +77,7 @@ class ProductsController extends RecordsController
 
     protected function row(array $row, array $input, ?int $id): array
     {
+        $row['currency'] ??= 'EUR';
         $stages = array_column($this->statuses(), 'stage', 'id');
 
         return isset($stages[$input['status']])
@@ -139,6 +149,9 @@ class ProductsController extends RecordsController
             'brand' => ['max' => 120, 'list' => true],
             'model_identifier' => ['max' => 150, 'list' => true],
             'status' => $this->statusField(),
+            'cost_price' => Rules::PRICE,
+            'price' => Rules::PRICE + ['list' => true],
+            'currency' => ['type' => 'select', 'options' => array_combine(Rules::CURRENCIES, Rules::CURRENCIES), 'default' => 'EUR'],
             'espr_category' => ['max' => 80],
             'pefcr_category' => ['max' => 80],
             'hs_code' => ['max' => 6, 'rules' => ['regex_match[/\A\d{6}\z/]']],

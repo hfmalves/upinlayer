@@ -9,14 +9,14 @@ use Modules\Catalog\Models\ProductModel;
 final class Questions
 {
     /** What identifies the product here is never decided by the supplier. */
-    private const OURS = ['sku', 'status', 'groups', 'category_id'];
+    private const OURS = ['sku', 'category_id'];
 
     private ?array $fields = null;
 
     /** @return array<string, array<string, mixed>> */
     public function fields(): array
     {
-        return $this->fields ??= array_diff_key($this->form()->describe(), array_flip(self::OURS));
+        return $this->fields ??= array_diff_key($this->form()->facts(), array_flip(self::OURS));
     }
 
     /** @return array<string, string> */

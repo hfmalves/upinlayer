@@ -79,4 +79,9 @@ return [
     'run_queued' => '等待中',
     'run_running' => '进行中',
     'see_progress' => '刷新',
+    'prices' => '各渠道价格',
+    'price' => '该渠道销售价',
+    'channel_id' => '渠道',
+    'variant_id' => '变体',
+    'price_variant_help' => '留空：适用于全部变体。',
 ];
