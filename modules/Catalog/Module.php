@@ -1,0 +1,87 @@
+<?php
+
+namespace Modules\Catalog;
+
+use App\Modules\Module as BaseModule;
+
+class Module extends BaseModule
+{
+    public function key(): string
+    {
+        return 'catalog';
+    }
+
+    public function name(): string
+    {
+        return lang('Catalog.module_name');
+    }
+
+    public function description(): string
+    {
+        return lang('Catalog.module_description');
+    }
+
+    public function icon(): string
+    {
+        return 'bi-tags';
+    }
+
+    /** Variants and the operators of a product follow the permissions of the products. */
+    public function areas(): array
+    {
+        return [
+            'products' => lang('Catalog.products'),
+            'categories' => lang('Catalog.categories'),
+            'groups' => lang('Catalog.groups'),
+            'attributes' => lang('Catalog.attributes'),
+            'suppliers' => lang('Catalog.suppliers'),
+            'operators' => lang('Catalog.operators'),
+            'facilities' => lang('Catalog.facilities'),
+        ];
+    }
+
+    public function menu(): array
+    {
+        $icons = [
+            'products' => 'bi-tag',
+            'suppliers' => 'bi-truck',
+            'operators' => 'bi-building',
+            'facilities' => 'bi-geo-alt',
+            'categories' => 'bi-diagram-3',
+            'groups' => 'bi-collection',
+            'attributes' => 'bi-sliders',
+        ];
+        $links = [];
+        foreach ($this->areas() as $area => $label) {
+            $links[] = [
+                'path' => 'catalog/' . $area,
+                'label' => $label,
+                'permission' => "catalog.{$area}.view",
+                'icon' => $icons[$area],
+            ];
+        }
+
+        return $links;
+    }
+
+    public function entities(): array
+    {
+        return [
+            'catalog_products' => lang('Catalog.products'),
+            'catalog_variants' => lang('Catalog.variants'),
+            'catalog_product_operators' => lang('Catalog.product_operators'),
+            'catalog_suppliers' => lang('Catalog.suppliers'),
+            'catalog_operators' => lang('Catalog.operators'),
+            'catalog_facilities' => lang('Catalog.facilities'),
+            'catalog_categories' => lang('Catalog.categories'),
+            'catalog_category_groups' => lang('Catalog.category_groups'),
+            'catalog_product_groups' => lang('Catalog.product_groups'),
+            'catalog_groups' => lang('Catalog.groups'),
+            'catalog_group_attributes' => lang('Catalog.group_attributes'),
+            'catalog_attributes' => lang('Catalog.attributes'),
+            'catalog_attribute_options' => lang('Catalog.options'),
+            'catalog_product_values' => lang('Catalog.product_values'),
+            'catalog_variant_values' => lang('Catalog.variant_values'),
+        ];
+    }
+}
