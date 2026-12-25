@@ -181,4 +181,5 @@ return [
     'setup_schema_help' => '设定必填项和可见范围，最后启用规则。',
     'setup_passport' => '发布第一个护照',
     'setup_passport_help' => '发布后打印带二维码的标签。',
+    'status' => '状态',
 ];

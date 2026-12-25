@@ -181,4 +181,5 @@ return [
     'setup_schema_help' => 'Ce qui est obligatoire et qui voit chaque champ. Activez les règles à la fin.',
     'setup_passport' => 'Publier le premier passeport',
     'setup_passport_help' => 'Une fois publié, imprimez l’étiquette avec le code QR.',
+    'status' => 'État',
 ];
