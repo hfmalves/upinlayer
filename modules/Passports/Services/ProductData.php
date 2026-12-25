@@ -9,6 +9,7 @@ use Modules\Catalog\Models\OperatorModel;
 use Modules\Catalog\Models\ProductOperatorModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
+use Modules\Catalog\Services\Translations;
 use Modules\Traceability\Models\BatchModel;
 use Modules\Traceability\Models\ComponentModel;
 use Modules\Traceability\Models\MaterialModel;
@@ -58,9 +59,13 @@ final class ProductData
             return [];
         }
         $data = array_fill_keys($ids, []);
-        foreach ($this->form->rows($products) as $row) {
+        $locale = Translations::locale();
+        foreach ($this->form->full($products) as $row) {
             foreach ($this->described() as $name => $field) {
                 $value = $row[$name] ?? null;
+                if ($locale !== null && !empty($field['translate'])) {
+                    $value = $row["{$name}_{$locale}"] ?? $value;
+                }
                 // Dates and numbers stay as they are; what is chosen becomes a name.
                 $data[(int) $row['id']]['product.' . $name] = Rules::text($field, $value === null ? null : (string) $value);
             }

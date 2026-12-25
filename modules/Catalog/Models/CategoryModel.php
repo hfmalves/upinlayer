@@ -3,6 +3,7 @@
 namespace Modules\Catalog\Models;
 
 use App\Models\TenantModel;
+use Modules\Catalog\Services\Translations;
 
 /** Tree made by each company, with its own names and levels: Women > Knitwear > Jackets... */
 class CategoryModel extends TenantModel
@@ -26,7 +27,7 @@ class CategoryModel extends TenantModel
      */
     public function tree(): array
     {
-        $rows = array_column($this->findAll(), null, 'id');
+        $rows = array_column(Translations::show($this->findAll(), self::class), null, 'id');
         $groups = [];
         foreach (model(CategoryGroupModel::class, false)->findAll() as $link) {
             $groups[$link['category_id']][] = (int) $link['group_id'];

@@ -5,6 +5,7 @@ namespace Modules\Passports\Services;
 use Config\App;
 use Modules\Catalog\Models\ProductModel;
 use Modules\Catalog\Models\VariantModel;
+use Modules\Catalog\Services\Translations;
 use Modules\Traceability\Models\BatchModel;
 use Modules\Traceability\Models\ItemModel;
 
@@ -16,7 +17,7 @@ final class PassportContent
     {
         $readiness = new Readiness();
         $product = model(ProductModel::class, false)->find($passport['product_id']);
-        $result = $readiness->of([$product])[(int) $product['id']];
+        $result = Translations::in(null, static fn (): array => (new Readiness())->of([$product]))[(int) $product['id']];
         if (!$result['schema']) {
             return ['blocking' => $result['blocking'], 'schema' => null, 'payload' => null, 'checksum' => null];
         }
@@ -33,6 +34,7 @@ final class PassportContent
         }
         $gaps = array_column($result['gaps'], 'reason', 'field');
         $titles = self::titles();
+        $others = self::translated($product);
         $fields = [];
         foreach ($readiness->fields($result['schema']) as $field) {
             $value = $data[$field['field']] ?? '';
@@ -44,6 +46,11 @@ final class PassportContent
                 'titles' => $titles[$field['field']] ?? [],
                 'access' => $field['access'],
                 'value' => $value,
+                // Only simple texts change with the language.
+                'translations' => is_string($value) ? array_filter(
+                    array_map(static fn (array $data): string => (string) ($data[$field['field']] ?? ''), $others),
+                    static fn (string $text): bool => $text !== '' && $text !== $value,
+                ) : [],
                 'proved' => $field['needs_evidence'] && !isset($gaps[$field['field']]),
             ];
         }
@@ -52,6 +59,7 @@ final class PassportContent
             'upi' => $passport['upi'],
             'granularity' => $passport['granularity'],
             'name' => $product['name'],
+            'names' => array_map(static fn (array $data): string => $data['product.name'], $others),
             'batch' => $batch['code'] ?? null,
             'serial' => $item['serial'] ?? null,
             'schema' => [
@@ -84,13 +92,34 @@ final class PassportContent
                 $fields[] = [
                     'key' => $field['key'],
                     'title' => $field['titles'][$locale] ?? $field['key'],
-                    'value' => $field['value'],
+                    'value' => $field['translations'][$locale] ?? $field['value'],
                     'proved' => $field['proved'],
                 ];
             }
         }
 
-        return ['fields' => $fields] + $payload;
+        $name = $payload['names'][$locale] ?? $payload['name'];
+        unset($payload['names']);
+
+        return ['fields' => $fields, 'name' => $name] + $payload;
+    }
+
+    /** Texts of the product in the other languages of the company. @return array<string, array<string, mixed>> */
+    private static function translated(array $product): array
+    {
+        $language = service('language');
+        $current = $language->getLocale();
+        $data = [];
+        try {
+            foreach (array_slice(Translations::languages(), 1) as $locale) {
+                $language->setLocale($locale);
+                $data[$locale] = Translations::in($locale, static fn (): array => (new ProductData())->of([$product]))[(int) $product['id']];
+            }
+        } finally {
+            $language->setLocale($current);
+        }
+
+        return $data;
     }
 
     /** Names of the fields in every language, because they can change later. @return array<string, array<string, string>> */

@@ -21,7 +21,7 @@ class OptionsController extends PartsController
     protected function fields(): array
     {
         return [
-            'name' => ['max' => 150, 'required' => true, 'list' => true],
+            'name' => ['max' => 150, 'required' => true, 'list' => true, 'translate' => true],
             'position' => ['max' => 4, 'required' => true, 'rules' => ['is_natural'], 'default' => '0', 'list' => true],
         ];
     }

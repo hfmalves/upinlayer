@@ -16,7 +16,7 @@ class StatusesController extends RecordsController
     protected function fields(): array
     {
         return [
-            'name' => ['max' => 100, 'required' => true, 'unique' => true, 'list' => true],
+            'name' => ['max' => 100, 'required' => true, 'unique' => true, 'list' => true, 'translate' => true],
             'stage' => [
                 'type' => 'select',
                 'options' => $this->labels('stage', ['draft', 'active', 'archived']),

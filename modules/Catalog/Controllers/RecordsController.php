@@ -8,6 +8,7 @@ use App\Models\TenantModel;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Modules\Catalog\Rules;
+use Modules\Catalog\Services\Translations;
 
 /**
  * List with modals to create, edit and delete. Each area only describes its fields.
@@ -17,7 +18,8 @@ use Modules\Catalog\Rules;
  * select or checks, whose value is a list of ids like "1,2"), options (value => label), default, model (the value is the
  * id of one of its records), check (function that receives the value), unique, upper, decimal (accepts a comma), wide,
  * title (text of the label), help, note, separate (kept in another table by saveSeparate), groups (the field only
- * exists in these groups of attributes), when (only shown for some values of another field) and readonly (only in lists).
+ * exists in these groups of attributes), when (only shown for some values of another field), readonly (only in lists) and translate (it has one more
+ * field for each of the other languages of the company, such as name_es).
  *
  * Other modules can extend it: MODULE gives the permissions and the language file, which only needs its own texts.
  */
@@ -102,10 +104,61 @@ abstract class RecordsController extends BaseController
         return $text === $own ? lang('Catalog.' . $key, $values) : $text;
     }
 
+    private ?array $languages = null;
+
+    /** The fields and, after them, the ones of the translations. */
+    private function everything(): array
+    {
+        $fields = $this->fields();
+        if (!isset(Translations::TYPES[static::MODEL]) || array_filter(array_column($fields, 'translate')) === []) {
+            return $fields;
+        }
+        $this->languages ??= array_slice(Translations::languages(), 1);
+        $translated = array_filter($fields, static fn (array $field): bool => !empty($field['translate']));
+        foreach ($this->languages as $locale) {
+            foreach ($translated as $name => $field) {
+                $fields["{$name}_{$locale}"] = [
+                    'title' => ($field['title'] ?? $this->text($name)) . ' (' . lang('auth.languages.' . $locale) . ')',
+                    'separate' => true,
+                    'translation' => [$name, $locale],
+                ] + array_intersect_key($field, ['type' => 1, 'max' => 1, 'wide' => 1, 'groups' => 1]);
+            }
+        }
+
+        return $fields;
+    }
+
+    /** Records with everything that belongs to them, including the translations. */
+    public function full(array $rows): array
+    {
+        $rows = $this->rows($rows);
+        $names = array_filter(array_column($this->everything(), 'translation'));
+        if ($rows === [] || $names === []) {
+            return $rows;
+        }
+        $empty = array_fill_keys(array_map(static fn (array $name): string => implode('_', $name), $names), null);
+        $texts = Translations::load(Translations::TYPES[static::MODEL], array_column($rows, 'id'));
+
+        return array_map(static fn (array $row): array => $row + ($texts[(int) $row['id']] ?? []) + $empty, $rows);
+    }
+
+    private function saveTranslations(int $id, array $input): void
+    {
+        $values = [];
+        foreach ($this->everything() as $name => $field) {
+            if (isset($field['translation'])) {
+                $values[$name] = [...$field['translation'], $input[$name]];
+            }
+        }
+        if ($values !== []) {
+            Translations::save(Translations::TYPES[static::MODEL], $id, $values);
+        }
+    }
+
     /** The fields with their texts. */
     public function describe(): array
     {
-        $fields = $this->fields();
+        $fields = $this->everything();
         foreach ($fields as $name => $field) {
             $fields[$name]['title'] = $field['title'] ?? $this->text($name);
             foreach (['help', 'note'] as $key) {
@@ -183,7 +236,7 @@ abstract class RecordsController extends BaseController
             'heading' => $this->text(static::AREA),
             'url' => site_url($this->path()),
             'fields' => $this->describe(),
-            'rows' => $this->rows($rows),
+            'rows' => $this->full($rows),
             'label' => static::LABEL,
             'open' => static::PARTS ? site_url($this->path()) : null,
             'can' => [
@@ -223,7 +276,7 @@ abstract class RecordsController extends BaseController
         if ($errors !== []) {
             return ['id' => $id, 'input' => $input, 'errors' => $errors];
         }
-        $separate = array_filter($this->fields(), static fn (array $field): bool => !empty($field['separate']));
+        $separate = array_filter($this->everything(), static fn (array $field): bool => !empty($field['separate']));
         $row = array_diff_key($input, $separate);
         $row = array_map(static fn (string $value): ?string => $value === '' ? null : $value, $row) + $parent;
         $row = $this->row($row, $input, $id);
@@ -235,6 +288,7 @@ abstract class RecordsController extends BaseController
             if ($saved) {
                 $id ??= (int) $saved;
                 $this->saveSeparate($id, $input);
+                $this->saveTranslations($id, $input);
             }
             $db->transComplete();
         } catch (DatabaseException $error) {
@@ -250,9 +304,9 @@ abstract class RecordsController extends BaseController
     /** What write() needs to save a record again without changing it. */
     public function dataOf(array $row): array
     {
-        $row = $this->rows([$row])[0];
+        $row = $this->full([$row])[0];
         $data = [];
-        foreach ($this->fields() as $name => $field) {
+        foreach ($this->everything() as $name => $field) {
             $value = (string) ($row[$name] ?? '');
             $data[$name] = ($field['type'] ?? '') === 'checks' ? array_filter(explode(',', $value)) : $value;
         }
@@ -304,6 +358,10 @@ abstract class RecordsController extends BaseController
             return $this->refuse($page, lang('Catalog.in_use'));
         }
 
+        if ($deleted && isset(Translations::TYPES[static::MODEL])) {
+            Translations::remove(Translations::TYPES[static::MODEL], $id);
+        }
+
         return $deleted
             ? $this->done($page, lang('Catalog.deleted'))
             : $this->refuse($page, lang('Catalog.save_error'));
@@ -312,7 +370,12 @@ abstract class RecordsController extends BaseController
     /** @return array<string, string> Names of the records that a field can point to. */
     protected function choices(string $model, string $label): array
     {
-        return array_column(model($model, false)->select("id, {$label}")->orderBy($label)->findAll(), $label, 'id');
+        $rows = model($model, false)->select("id, {$label}")->orderBy($label)->findAll();
+        if ($label === 'name' && isset(Translations::TYPES[$model])) {
+            $rows = Translations::show($rows, $model);
+        }
+
+        return array_column($rows, $label, 'id');
     }
 
     /** @return array<string, string> */

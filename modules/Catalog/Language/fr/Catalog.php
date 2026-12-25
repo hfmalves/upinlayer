@@ -130,4 +130,11 @@ return [
     'choose_photos' => 'Choisissez au moins une photo.',
     'too_many_photos' => '{0} photos au maximum.',
     'only_photos' => 'n’est pas une photo.',
+    'languages' => 'Langues des articles',
+    'translations' => 'Traductions',
+    'translation_in' => 'Traduction : {0}',
+    'locale' => 'Langue',
+    'is_main' => 'Principale',
+    'languages_help' => 'Sans choix, les articles ont les six langues.',
+    'main_language_help' => 'La langue du nom et de la description habituels. La changer ne traduit pas ce qui est déjà écrit.',
 ];

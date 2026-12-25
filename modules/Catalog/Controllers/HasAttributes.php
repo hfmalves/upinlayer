@@ -5,6 +5,7 @@ namespace Modules\Catalog\Controllers;
 use Modules\Catalog\Models\AttributeModel;
 use Modules\Catalog\Models\OptionModel;
 use Modules\Catalog\Models\GroupAttributeModel;
+use Modules\Catalog\Services\Translations;
 
 /**
  * Adds the attributes of the company to the fields of an area. The class defines APPLIES_TO (product or variant),
@@ -39,13 +40,15 @@ trait HasAttributes
             ->orderBy('position')
             ->orderBy('name')
             ->findAll();
+        $rows = Translations::show($rows, AttributeModel::class);
         $options = $groups = [];
         if ($rows !== []) {
             foreach (model(GroupAttributeModel::class, false)->whereIn('attribute_id', array_column($rows, 'id'))->findAll() as $link) {
                 $groups[$link['attribute_id']][] = (int) $link['group_id'];
             }
             $found = model(OptionModel::class, false)->whereIn('attribute_id', array_column($rows, 'id'));
-            foreach ($found->orderBy('position')->orderBy('name')->findAll() as $option) {
+            $found = Translations::show($found->orderBy('position')->orderBy('name')->findAll(), OptionModel::class);
+            foreach ($found as $option) {
                 $options[$option['attribute_id']][$option['id']] = $option['name'];
             }
         }
@@ -66,7 +69,7 @@ trait HasAttributes
                 'date' => ['type' => 'date', 'rules' => ['valid_date[Y-m-d]']],
                 'list' => ['type' => 'select', 'options' => $options[$row['id']] ?? [], 'choice' => true],
                 'yes_no' => ['type' => 'select', 'options' => ['1' => lang('Catalog.yes'), '0' => lang('Catalog.no')]],
-                default => ['max' => 255],
+                default => ['max' => 255, 'translate' => true],
             };
         }
 

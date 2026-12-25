@@ -130,4 +130,11 @@ return [
     'choose_photos' => 'Elija al menos una foto.',
     'too_many_photos' => 'Se permiten hasta {0} fotos.',
     'only_photos' => 'no es una foto.',
+    'languages' => 'Idiomas de los artículos',
+    'translations' => 'Traducciones',
+    'translation_in' => 'Traducción: {0}',
+    'locale' => 'Idioma',
+    'is_main' => 'Principal',
+    'languages_help' => 'Sin ninguno elegido, los artículos tienen los seis idiomas.',
+    'main_language_help' => 'Es el idioma en que escribe el nombre y la descripción normales. Cambiarlo no traduce lo ya escrito.',
 ];

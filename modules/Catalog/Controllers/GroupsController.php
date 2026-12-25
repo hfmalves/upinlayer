@@ -16,8 +16,8 @@ class GroupsController extends RecordsController
     protected function fields(): array
     {
         return [
-            'name' => ['max' => 150, 'required' => true, 'unique' => true, 'list' => true],
-            'description' => ['type' => 'textarea', 'max' => 1000, 'wide' => true, 'list' => true],
+            'name' => ['max' => 150, 'required' => true, 'unique' => true, 'list' => true, 'translate' => true],
+            'description' => ['type' => 'textarea', 'max' => 1000, 'wide' => true, 'list' => true, 'translate' => true],
         ];
     }
 }

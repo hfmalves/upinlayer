@@ -22,7 +22,7 @@ class AttributesController extends RecordsController
     protected function fields(): array
     {
         return [
-            'name' => ['max' => 100, 'required' => true, 'list' => true],
+            'name' => ['max' => 100, 'required' => true, 'list' => true, 'translate' => true],
             'applies_to' => [
                 'type' => 'select',
                 'options' => $this->labels('applies', ['product', 'variant']),

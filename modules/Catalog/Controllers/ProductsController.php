@@ -12,6 +12,7 @@ use Modules\Catalog\Models\StatusModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
 use Modules\Catalog\Services\Photos;
+use Modules\Catalog\Services\Translations;
 
 class ProductsController extends RecordsController
 {
@@ -41,13 +42,18 @@ class ProductsController extends RecordsController
     /** Fields that describe the product to other people. @return array<string, array<string, mixed>> */
     public function facts(): array
     {
-        return array_diff_key($this->describe(), array_flip(self::INTERNAL));
+        $fields = array_diff_key($this->describe(), array_flip(self::INTERNAL));
+
+        return array_filter($fields, static fn (array $field): bool => !isset($field['translation']));
     }
 
     /** @return list<array> Steps made by the company; without any, there are only the three of the system. */
     private function statuses(): array
     {
-        return $this->statuses ??= model(StatusModel::class, false)->orderBy('position')->orderBy('name')->findAll();
+        return $this->statuses ??= Translations::show(
+            model(StatusModel::class, false)->orderBy('position')->orderBy('name')->findAll(),
+            StatusModel::class,
+        );
     }
 
     /** First step of the company that means this. */
@@ -153,7 +159,7 @@ class ProductsController extends RecordsController
     {
         return [
             'sku' => ['max' => 100, 'required' => true, 'unique' => true, 'list' => true],
-            'name' => ['max' => 255, 'required' => true, 'list' => true],
+            'name' => ['max' => 255, 'required' => true, 'list' => true, 'translate' => true],
             'category_id' => [
                 'type' => 'select',
                 'model' => CategoryModel::class,
@@ -173,7 +179,7 @@ class ProductsController extends RecordsController
             'hs_code' => ['max' => 6, 'rules' => ['regex_match[/\A\d{6}\z/]']],
             'cn_code' => ['max' => 8, 'rules' => ['regex_match[/\A\d{8}\z/]'], 'help' => 'cn_help'],
             'taric_code' => ['max' => 10, 'rules' => ['regex_match[/\A\d{10}\z/]']],
-            'description' => ['type' => 'textarea', 'max' => 5000, 'wide' => true],
+            'description' => ['type' => 'textarea', 'max' => 5000, 'wide' => true, 'translate' => true],
             ...$this->groupsField('product_groups_help'),
             ...$this->attributes(),
         ];

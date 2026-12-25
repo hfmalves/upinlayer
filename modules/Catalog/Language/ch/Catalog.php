@@ -130,4 +130,11 @@ return [
     'choose_photos' => '请至少选择一张照片。',
     'too_many_photos' => '最多允许 {0} 张照片。',
     'only_photos' => '不是照片。',
+    'languages' => '产品语言',
+    'translations' => '翻译',
+    'translation_in' => '翻译：{0}',
+    'locale' => '语言',
+    'is_main' => '主要语言',
+    'languages_help' => '若未选择，产品将使用全部六种语言。',
+    'main_language_help' => '正常名称和描述所用的语言。更改后不会翻译已有内容。',
 ];

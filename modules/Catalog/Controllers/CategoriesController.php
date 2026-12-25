@@ -21,7 +21,7 @@ class CategoriesController extends RecordsController
     protected function fields(): array
     {
         return [
-            'name' => ['max' => 150, 'required' => true, 'list' => true],
+            'name' => ['max' => 150, 'required' => true, 'list' => true, 'translate' => true],
             'parent_id' => [
                 'type' => 'select',
                 'model' => CategoryModel::class,

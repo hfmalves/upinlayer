@@ -141,7 +141,12 @@ $inputs = array_filter($fields, static fn (array $field): bool => empty($field['
                         <p class="mb-0"><?= esc(lang('Catalog.delete_help')) ?></p>
                     <?php else: ?>
                         <div class="row g-3">
-                            <?php foreach ($inputs as $field => $options): ?>
+                            <?php $language = null; foreach ($inputs as $field => $options): ?>
+                                <?php if (isset($options['translation']) && $options['translation'][1] !== $language): ?>
+                                    <?= $language === null ? '' : '</div></details>' ?>
+                                    <?php $language = $options['translation'][1]; ?>
+                                    <details class="col-12 border rounded p-2"><summary class="fw-semibold"><?= esc(lang('Catalog.translation_in', [lang('auth.languages.' . $language)])) ?></summary><div class="row g-3 mt-0">
+                                <?php endif ?>
                                 <?php
                                 $type = $options['type'] ?? 'text';
                                 $required = !empty($options['required']);
@@ -184,6 +189,7 @@ $inputs = array_filter($fields, static fn (array $field): bool => empty($field['
                                     <?php endif ?>
                                 </div>
                             <?php endforeach ?>
+                            <?= $language === null ? '' : '</div></details>' ?>
                         </div>
                     <?php endif ?>
                 </div>

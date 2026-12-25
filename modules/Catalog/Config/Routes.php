@@ -8,7 +8,7 @@
 $routes->group('catalog', ['namespace' => 'Modules\Catalog\Controllers'], static function ($routes) {
     $can = static fn (string $permission): array => ['filter' => "authpermission:catalog.{$permission}"];
     $change = static fn (string $permission): array => ['filter' => ["authpermission:catalog.{$permission}", 'csrf']];
-    foreach (['products', 'categories', 'groups', 'attributes', 'statuses', 'suppliers', 'operators', 'facilities'] as $area) {
+    foreach (['products', 'categories', 'groups', 'attributes', 'statuses', 'languages', 'suppliers', 'operators', 'facilities'] as $area) {
         $controller = ucfirst($area) . 'Controller';
         $routes->get($area, $controller . '::index', $can($area . '.view'));
         $routes->post($area, $controller . '::store', $change($area . '.create'));

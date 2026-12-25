@@ -35,6 +35,7 @@ class Module extends BaseModule
             'groups' => lang('Catalog.groups'),
             'attributes' => lang('Catalog.attributes'),
             'statuses' => lang('Catalog.statuses'),
+            'languages' => lang('Catalog.languages'),
             'suppliers' => lang('Catalog.suppliers'),
             'operators' => lang('Catalog.operators'),
             'facilities' => lang('Catalog.facilities'),
@@ -52,6 +53,7 @@ class Module extends BaseModule
             'groups' => 'bi-collection',
             'attributes' => 'bi-sliders',
             'statuses' => 'bi-signpost-split',
+            'languages' => 'bi-translate',
         ];
         $links = [];
         foreach ($this->areas() as $area => $label) {
@@ -79,6 +81,8 @@ class Module extends BaseModule
             'catalog_category_groups' => lang('Catalog.category_groups'),
             'catalog_product_groups' => lang('Catalog.product_groups'),
             'catalog_photos' => lang('Catalog.photos'),
+            'catalog_languages' => lang('Catalog.languages'),
+            'catalog_translations' => lang('Catalog.translations'),
             'catalog_statuses' => lang('Catalog.statuses'),
             'catalog_groups' => lang('Catalog.groups'),
             'catalog_group_attributes' => lang('Catalog.group_attributes'),

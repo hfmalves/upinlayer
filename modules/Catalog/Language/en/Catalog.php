@@ -130,4 +130,11 @@ return [
     'choose_photos' => 'Choose at least one photo.',
     'too_many_photos' => 'Up to {0} photos are allowed.',
     'only_photos' => 'is not a photo.',
+    'languages' => 'Product languages',
+    'translations' => 'Translations',
+    'translation_in' => 'Translation: {0}',
+    'locale' => 'Language',
+    'is_main' => 'Main',
+    'languages_help' => 'Without any chosen, products have all six languages.',
+    'main_language_help' => 'The language of the normal name and description. Changing it does not translate what is already written.',
 ];
