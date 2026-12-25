@@ -38,7 +38,7 @@ return [
         'steps' => [
             'Dans [[Admin/SettingsNavigation.plan_title]], [[Billing.current_usage]] montre chaque limite : utilisateurs, espace, articles, passeports et autres.',
             'La barre devient jaune près de la limite et rouge une fois atteinte.',
-            'Pour en avoir plus, cliquez sur [[Billing.change_plan]].',
+            'Pour en avoir plus, cliquez sur [[Billing.change_plan]] et envoyez la demande. L’offre change une fois approuvée, et nous vous prévenons par e-mail.',
         ],
         'tips' => [
             'À la limite, vous ne pouvez plus créer, mais rien n’est supprimé.',

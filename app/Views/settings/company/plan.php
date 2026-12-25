@@ -8,7 +8,25 @@
 <?= $this->endSection() ?>
 <?= $this->section('content') ?>
 <?= view('layouts/partials/page_heading', ['heading' => lang('Admin/SettingsNavigation.plan_title')], ['saveData' => false]) ?>
+<?php $waiting = ($planRequest['status'] ?? '') === 'pending'; ?>
 <div class="ah-stack w-100" id="company-billing">
+    <?php if ($waiting): ?>
+        <div class="alert alert-info d-flex flex-wrap align-items-center gap-2 mb-0" role="status">
+            <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+            <span class="flex-grow-1"><?= esc(lang('Billing.request_waiting', [$planRequest['plan_name'], platform_date($planRequest['created_at'])])) ?></span>
+            <?php if (auth_can('settings.company.update')): ?>
+                <form method="post" action="<?= site_url('settings/company/plan/cancel') ?>">
+                    <?= csrf_field() ?>
+                    <button class="btn btn-outline-secondary"><?= esc(lang('Billing.request_cancel')) ?></button>
+                </form>
+            <?php endif ?>
+        </div>
+    <?php elseif (($planRequest['status'] ?? '') === 'refused'): ?>
+        <div class="alert alert-warning mb-0" role="status">
+            <?= esc(lang('Billing.request_refused', [$planRequest['plan_name'], platform_date($planRequest['decided_at'])])) ?>
+            <?php if ($planRequest['answer']): ?><p class="mb-0 mt-1"><?= nl2br(esc($planRequest['answer'])) ?></p><?php endif ?>
+        </div>
+    <?php endif ?>
     <div class="ah-billing-grid">
         <section class="card ah-card">
             <div class="card-header ah-card-heading">
@@ -61,7 +79,7 @@
                         class="btn btn-primary flex-grow-1"
                         style="flex-basis: 90%; min-width: 0"
                         data-bs-toggle="modal"
-                        data-bs-target="#change-membership"<?= !auth_can('settings.company.update') ? ' disabled' : '' ?>
+                        data-bs-target="#change-membership"<?= $waiting || !auth_can('settings.company.update') ? ' disabled' : '' ?>
                     >
                         <i class="bi bi-arrow-up-circle me-1" aria-hidden="true"></i><?= esc(lang('Billing.change_plan')) ?>
                     </button>

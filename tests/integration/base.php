@@ -64,6 +64,7 @@ $expected = [
     'notifications',
     'legal_documents',
     'legal_acceptances',
+    'plan_requests',
     'migrations',
 ];
 sort($tables);

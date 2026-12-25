@@ -10,4 +10,6 @@ return [
     'state_grace' => 'En periodo de gracia',
     'state_read_only' => 'Solo consulta',
     'end_help' => 'Tras el fin del plan hay {0} días de gracia y después la empresa solo puede consultar. Sin fecha de fin no hay límite.',
+    'request_approved' => 'Se aprobó la solicitud. La empresa ya tiene el plan {0}.',
+    'request_refused' => 'Se rechazó la solicitud del plan {0}.',
 ];

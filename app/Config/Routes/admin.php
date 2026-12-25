@@ -49,6 +49,9 @@ $routes->group('settings', ['filter' => 'auth'], function ($routes) {
         $routes->post('plan/upgrade', 'CompanyController::upgradePlan', [
             'filter' => ['authpermission:settings.company.update', 'csrf'],
         ]);
+        $routes->post('plan/cancel', 'CompanyController::cancelPlanRequest', [
+            'filter' => ['authpermission:settings.company.update', 'csrf'],
+        ]);
         $routes->get('billing/(:num)/(:segment)', 'BillingHistoryController::download/$1/$2', [
             'filter' => 'authpermission:settings.company.view',
         ]);
@@ -176,6 +179,9 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Platform'], static func
         $routes->post('plans', 'PlansController::update', $write);
         $routes->get('plans/(:num)', 'PlansController::edit/$1');
         $routes->post('plans/(:num)', 'PlansController::save/$1', $write);
+        $routes->get('plan-requests', 'PlanRequestsController::index');
+        $routes->post('plan-requests/(:num)/approve', 'PlanRequestsController::approve/$1', $write);
+        $routes->post('plan-requests/(:num)/refuse', 'PlanRequestsController::refuseRequest/$1', $write);
         $routes->get('companies/(:num)', 'CompaniesController::show/$1');
         $routes->post('companies/(:num)/update', 'CompaniesController::update/$1', $write);
         $routes->post('companies/(:num)/status', 'CompaniesController::status/$1', $write);

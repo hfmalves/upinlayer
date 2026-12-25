@@ -10,4 +10,6 @@ return [
     'state_grace' => 'Periodo di tolleranza',
     'state_read_only' => 'Sola lettura',
     'end_help' => 'Dopo la fine del piano ci sono {0} giorni di tolleranza, poi l’azienda può solo consultare. Senza data di fine non c’è limite.',
+    'request_approved' => 'La richiesta è stata approvata. L’azienda ha ora il piano {0}.',
+    'request_refused' => 'La richiesta per il piano {0} è stata rifiutata.',
 ];

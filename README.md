@@ -160,6 +160,8 @@ O módulo **API** funciona nos dois sentidos: os outros sistemas leem os artigos
 
 Em `/admin/plans` mudam-se preços, módulos e limites de cada plano: utilizadores, espaço, artigos, passaportes (QR codes), fotos, fornecedores e canais. Com 0 não há limite. Ao chegar ao máximo não se cria mais, nem pela API ou pelas importações, mas nada é apagado. Um módulo novo junta os seus limites em `Module::limits()`.
 
+A empresa não muda de plano sozinha: envia um pedido, os administradores da plataforma recebem um email e aprovam ou recusam em `/admin/plan-requests`. O plano só muda com a aprovação.
+
 ## Manual de ajuda
 
 Em `/help`, com ligação no fundo do menu, que abre no tema da página onde se está. Os textos estão em `Help.php` e em `{Módulo}Help.php`, nos seis idiomas. `[[Ficheiro.chave]]` escreve o nome de um botão a partir da sua tradução. Um módulo novo junta os seus temas em `Module::help()`.

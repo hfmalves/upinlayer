@@ -10,4 +10,6 @@ return [
     'state_grace' => 'Grace period',
     'state_read_only' => 'Read only',
     'end_help' => 'After the end of the plan there are {0} extra days, then the company can only view its data. Without an end date there is no limit.',
+    'request_approved' => 'The request was approved. The company now has the {0} plan.',
+    'request_refused' => 'The request for the {0} plan was refused.',
 ];

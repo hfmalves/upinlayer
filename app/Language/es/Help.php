@@ -38,7 +38,7 @@ return [
         'steps' => [
             'En [[Admin/SettingsNavigation.plan_title]] vea en [[Billing.current_usage]] cada límite: usuarios, espacio, artículos, pasaportes y otros.',
             'La barra se pone amarilla cerca del límite y roja al alcanzarlo.',
-            'Para tener más, pulse [[Billing.change_plan]].',
+            'Para tener más, pulse [[Billing.change_plan]] y envíe la solicitud. El plan cambia cuando se apruebe, y avisamos por correo.',
         ],
         'tips' => [
             'Al alcanzar un límite no puede crear más, pero no se borra nada.',

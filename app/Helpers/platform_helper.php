@@ -31,6 +31,7 @@ if (!function_exists('platform_links')) {
 
         return [
             ['admin', 'bi-buildings', lang('Platform.companies'), $path === 'admin' || str_starts_with($path, 'admin/companies')],
+            ['admin/plan-requests', 'bi-arrow-left-right', lang('Platform.plan_requests'), $path === 'admin/plan-requests'],
             ['admin/plans', 'bi-boxes', lang('Platform.plans'), str_starts_with($path, 'admin/plans')],
             ['admin/admins', 'bi-person-gear', lang('Admins.title'), $path === 'admin/admins'],
             ['admin/backups', 'bi-cloud-check', lang('Backups.title'), $path === 'admin/backups'],

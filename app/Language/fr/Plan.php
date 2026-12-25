@@ -10,4 +10,6 @@ return [
     'state_grace' => 'Période de grâce',
     'state_read_only' => 'Lecture seule',
     'end_help' => 'Après la fin, {0} jours de grâce sont accordés, puis l’entreprise passe en lecture seule. Sans date de fin, aucune limite.',
+    'request_approved' => 'La demande a été approuvée. L’entreprise a désormais l’offre {0}.',
+    'request_refused' => 'La demande pour l’offre {0} a été refusée.',
 ];

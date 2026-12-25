@@ -11,6 +11,7 @@ use App\Services\Platform\CompanyDetails;
 use App\Services\Platform\CompanyOwners;
 use App\Services\Platform\TenantData;
 use App\Services\Platform\TenantProvisioner;
+use App\Services\Plans\PlanRequests;
 use App\Services\UserInvitationService;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
@@ -186,6 +187,9 @@ class CompaniesController extends PlatformController
         }
         if (isset($changes['plan_id'])) {
             $changes['plan_id'] = [$company['plan_name'], $this->planName((int) $input['plan_id'])];
+        }
+        if ($saved && isset($changes['plan_id'])) {
+            (new PlanRequests())->settle($id, (int) $input['plan_id'], (string) session('platform_admin.name'));
         }
         if ($saved && $changes) {
             service('audit')->record('update', 'clients', $id, $changes, $input['name'], $id);

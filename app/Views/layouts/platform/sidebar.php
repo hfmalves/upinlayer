@@ -1,4 +1,7 @@
-<?php $links = platform_links(); ?>
+<?php
+$links = platform_links();
+$waiting = model(\App\Models\Plans\PlanRequestsModel::class, false)->acrossTenants()->where('status', 'pending')->countAllResults();
+?>
 <aside class="ah-sidebar" id="site-menu" aria-label="<?= esc(lang('Shell.navigation'), 'attr') ?>">
     <div class="ah-sidebar-heading">
         <a class="ah-brand" href="<?= site_url('admin') ?>"><img class="ah-brand-emblem" src="<?= base_url(brand()->logo) ?>" width="32" height="32" alt=""><span><?= esc(brand()->name) ?></span></a>
@@ -15,7 +18,7 @@
         <nav class="ah-navigation" aria-label="<?= esc(lang('Shell.main_navigation'), 'attr') ?>">
             <div class="ah-nav-section"><?= esc(lang('Platform.area')) ?></div>
             <?php foreach ($links as [$url, $icon, $label, $active]): ?>
-                <a class="ah-menu-link" href="<?= site_url($url) ?>"<?= $active ? ' aria-current="page"' : '' ?>><i class="bi <?= $icon ?>" aria-hidden="true"></i><span class="ah-menu-link-label flex-grow-1"><?= esc($label) ?></span></a>
+                <a class="ah-menu-link" href="<?= site_url($url) ?>"<?= $active ? ' aria-current="page"' : '' ?>><i class="bi <?= $icon ?>" aria-hidden="true"></i><span class="ah-menu-link-label flex-grow-1"><?= esc($label) ?></span><?php if ($url === 'admin/plan-requests'): ?><span data-page-part="plan-requests"><?php if ($waiting): ?><span class="badge rounded-pill bg-danger"><?= $waiting ?></span><?php endif ?></span><?php endif ?></a>
             <?php endforeach ?>
         </nav>
     </div>

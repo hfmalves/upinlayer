@@ -59,6 +59,19 @@ class DemoSeeder extends DemoData
         foreach ($users as $user) {
             $this->user($id, $user);
         }
+        // Already answered, so that it does not wait in the platform area.
+        $plan = $this->db->table('plans')->where('slug', 'enterprise')->get()->getRowArray();
+        $this->once('plan_requests', ['client_id' => $id], [
+            'from_plan' => 'Pro',
+            'plan_id' => $plan['id'],
+            'plan_name' => $plan['name'],
+            'status' => 'cancelled',
+            'user_id' => $users[0]['id'],
+            'user_name' => $users[0]['name'],
+            'decided_by' => $users[0]['name'],
+            'decided_at' => date('Y-m-d H:i:s'),
+            'created_at' => date('Y-m-d H:i:s', strtotime('-1 day')),
+        ]);
         $this->file('notas-de-demonstracao.txt', "Documento de demonstração.\nPode ser apagado.\n");
         $this->file('fornecedores-exemplo.csv', "codigo;nome;pais\nF001;Fornecedor exemplo;PT\nF002;Outro fornecedor;ES\n");
     }

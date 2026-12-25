@@ -53,7 +53,7 @@ $this->setData(['isPlatform' => true, 'vanillaUser' => $admin, 'vanillaInitials'
             aria-atomic="false"
         ></div>
         <?= $this->include('layouts/partials/app_scripts') ?>
-        <script src="<?= base_url('assets/base/js/background-forms.js') ?>?v=4"></script>
+        <script src="<?= base_url('assets/base/js/background-forms.js') ?>?v=5"></script>
         <?= $this->renderSection('scripts') ?>
     </body>
 </html>

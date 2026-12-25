@@ -401,6 +401,27 @@ class BaseSeeder extends Seeder
                 ['user_name', 'error', 'link'],
             ),
             $this->emailTemplate(
+                'Pedido de mudança de plano',
+                'platform.plan_requested',
+                '{{company_name}} pede o plano {{plan_name}}',
+                '<h2>Olá {{user_name}}</h2><p>{{requested_by}}, de {{company_name}}, pede para mudar do plano {{current_plan}} para o plano <strong>{{plan_name}}</strong>.</p><p>O plano só muda depois da sua aprovação.</p><p><a href="{{link}}">Ver pedido</a></p>',
+                ['user_name', 'company_name', 'requested_by', 'current_plan', 'plan_name', 'link'],
+            ),
+            $this->emailTemplate(
+                'Mudança de plano aprovada',
+                'plan.approved',
+                'O plano {{plan_name}} já está ativo',
+                '<h2>Olá {{user_name}}</h2><p>O pedido de {{company_name}} foi aprovado. O plano <strong>{{plan_name}}</strong> já está ativo.</p><p>{{message}}</p><p><a href="{{link}}">Ver plano</a></p>',
+                ['user_name', 'company_name', 'plan_name', 'message', 'link'],
+            ),
+            $this->emailTemplate(
+                'Mudança de plano recusada',
+                'plan.refused',
+                'O pedido para o plano {{plan_name}} não foi aprovado',
+                '<h2>Olá {{user_name}}</h2><p>O pedido de {{company_name}} para o plano <strong>{{plan_name}}</strong> não foi aprovado. O plano atual mantém-se.</p><p>{{message}}</p><p><a href="{{link}}">Ver plano</a></p>',
+                ['user_name', 'company_name', 'plan_name', 'message', 'link'],
+            ),
+            $this->emailTemplate(
                 'Convite de Administrador',
                 'auth.invite_admin',
                 'Convite para administrar a plataforma',

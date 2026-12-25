@@ -48,7 +48,7 @@
     }
 
     async function send(form, submitter) {
-        const response = await fetch(form.getAttribute('action'), {
+        const response = await fetch(submitter?.getAttribute('formaction') || form.getAttribute('action'), {
             method: 'POST',
             credentials: 'same-origin',
             headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
@@ -140,7 +140,7 @@
             }
             answer = await answer;
             if (answer.status === 403 && !answer.result?.csrfName && (await renewToken(form))) {
-                answer = await send(form);
+                answer = await send(form, submitter);
             }
             if (answer.redirected) {
                 // The session ended.

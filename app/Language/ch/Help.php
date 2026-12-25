@@ -38,7 +38,7 @@ return [
         'steps' => [
             '在 [[Admin/SettingsNavigation.plan_title]] 的 [[Billing.current_usage]] 中查看各项限制：用户、空间、产品、护照等。',
             '接近限制时进度条变黄，达到时变红。',
-            '如需更多，点击 [[Billing.change_plan]]。',
+            '如需更多，点击 [[Billing.change_plan]] 并发送申请。批准后套餐才会更改，我们会通过邮件通知您。',
         ],
         'tips' => [
             '达到限制后不能再创建，但不会删除任何内容。',

@@ -38,7 +38,7 @@ return [
         'steps' => [
             'In [[Admin/SettingsNavigation.plan_title]], [[Billing.current_usage]] shows each limit: users, storage, products, passports and others.',
             'The bar turns yellow near the limit and red when you reach it.',
-            'To get more, click [[Billing.change_plan]].',
+            'To get more, click [[Billing.change_plan]] and send the request. The plan changes once it is approved, and we tell you by email.',
         ],
         'tips' => [
             'At the limit you cannot create more, but nothing is deleted.',

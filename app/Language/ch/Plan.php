@@ -10,4 +10,6 @@ return [
     'state_grace' => '宽限期',
     'state_read_only' => '只读',
     'end_help' => '套餐到期后有 {0} 天宽限期，之后企业只能查看数据。未设置到期日则无限制。',
+    'request_approved' => '申请已批准。公司现已使用 {0} 套餐。',
+    'request_refused' => '{0} 套餐的申请已被拒绝。',
 ];

@@ -208,16 +208,28 @@ class CompanyController extends BaseController
             return $this->jsonReply(['success' => false, 'message' => lang('Billing.invalid_upgrade')], 422);
         }
         try {
-            (new \App\Services\PlanUpgradeService())->upgrade($this->tenantId, (int) $input['plan_id']);
+            // Only a request: the plan changes when the platform approves it.
+            (new \App\Services\Plans\PlanRequests())->ask($this->tenantId, (int) $input['plan_id'], session('auth.user'));
 
-            return $this->jsonReply(['success' => true, 'message' => lang('Billing.plan_updated')]);
+            return $this->jsonReply(['success' => true, 'message' => lang('Billing.request_sent')]);
         } catch (\InvalidArgumentException $error) {
             return $this->jsonReply(['success' => false, 'message' => lang('Billing.' . $error->getMessage())], 422);
         } catch (\Throwable $error) {
-            log_message('error', 'Plan upgrade failed: {message}', ['message' => $error->getMessage()]);
+            log_message('error', 'Plan request failed: {message}', ['message' => $error->getMessage()]);
 
             return $this->jsonReply(['success' => false, 'message' => lang('Billing.upgrade_error')], 409);
         }
+    }
+
+    public function cancelPlanRequest()
+    {
+        try {
+            (new \App\Services\Plans\PlanRequests())->cancel($this->tenantId, (string) session('auth.user.name'));
+        } catch (\InvalidArgumentException $error) {
+            return redirect()->to(site_url('settings/company/plan'))->with('error', lang('Billing.' . $error->getMessage()));
+        }
+
+        return redirect()->to(site_url('settings/company/plan'))->with('success', lang('Billing.request_cancelled'));
     }
 
     public function plan()
@@ -244,6 +256,7 @@ class CompanyController extends BaseController
                 service('modules')->byPlan(),
             ),
             'upgradePlans' => (new \App\Services\PlanUpgradeService())->available($plan ?: null),
+            'planRequest' => model(\App\Models\Plans\PlanRequestsModel::class)->last(),
             'billingHistory' => $billingHistory,
         ]);
     }
