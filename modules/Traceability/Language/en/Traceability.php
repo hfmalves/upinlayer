@@ -39,4 +39,7 @@ return [
     'generate_total' => 'How many pieces',
     'generate_limit' => 'Enter a number from 1 to {0}.',
     'generated' => 'Pieces created: {0}.',
+    'dash_batches' => '{0} batches',
+    'dash_recalled' => 'Recalled batches',
+    'dash_life' => 'The life of the pieces',
 ];

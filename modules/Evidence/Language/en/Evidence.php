@@ -35,4 +35,11 @@ return [
     'field_only_product' => 'Only products have fields.',
     'notice_soon' => '"{0}" expires on {1}.',
     'notice_expired' => '"{0}" expired on {1}.',
+    'dash_valid' => 'Valid documents',
+    'dash_expired_note' => '{0} expired',
+    'dash_expired' => 'Expired documents',
+    'dash_soon' => 'Documents ending within 30 days',
+    'dash_pending' => 'Documents to approve',
+    'dash_calendar' => 'When documents expire',
+    'dash_calendar_help' => 'Approved documents that end in each month.',
 ];

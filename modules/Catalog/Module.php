@@ -3,6 +3,7 @@
 namespace Modules\Catalog;
 
 use App\Modules\Module as BaseModule;
+use Modules\Catalog\Services\Dashboard;
 
 class Module extends BaseModule
 {
@@ -19,6 +20,11 @@ class Module extends BaseModule
     public function description(): string
     {
         return lang('Catalog.module_description');
+    }
+
+    public function dashboard(): ?string
+    {
+        return Dashboard::class;
     }
 
     public function icon(): string

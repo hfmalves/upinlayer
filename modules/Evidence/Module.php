@@ -4,6 +4,7 @@ namespace Modules\Evidence;
 
 use App\Modules\Module as BaseModule;
 use Modules\Evidence\Jobs\NotifyExpiring;
+use Modules\Evidence\Services\Dashboard;
 
 /** Certificates, declarations and tests that prove what is said about a product. */
 class Module extends BaseModule
@@ -21,6 +22,11 @@ class Module extends BaseModule
     public function description(): string
     {
         return lang('Evidence.module_description');
+    }
+
+    public function dashboard(): ?string
+    {
+        return Dashboard::class;
     }
 
     public function icon(): string

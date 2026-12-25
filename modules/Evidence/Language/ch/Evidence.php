@@ -35,4 +35,11 @@ return [
     'field_only_product' => '只有产品才有字段。',
     'notice_soon' => '“{0}”将于 {1} 到期。',
     'notice_expired' => '“{0}”已于 {1} 过期。',
+    'dash_valid' => '有效证明',
+    'dash_expired_note' => '{0} 份已过期',
+    'dash_expired' => '已过期的证明',
+    'dash_soon' => '30 天内到期的证明',
+    'dash_pending' => '待批准的证明',
+    'dash_calendar' => '证明到期时间',
+    'dash_calendar_help' => '每月到期的已批准证明。',
 ];

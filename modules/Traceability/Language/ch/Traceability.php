@@ -39,4 +39,7 @@ return [
     'generate_total' => '单件数量',
     'generate_limit' => '请输入 1 到 {0} 的数字。',
     'generated' => '已创建单件：{0}。',
+    'dash_batches' => '{0} 个批次',
+    'dash_recalled' => '已召回批次',
+    'dash_life' => '单品生命周期',
 ];

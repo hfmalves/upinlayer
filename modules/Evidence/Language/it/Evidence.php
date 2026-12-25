@@ -35,4 +35,11 @@ return [
     'field_only_product' => 'Solo i prodotti hanno campi.',
     'notice_soon' => '"{0}" scade il {1}.',
     'notice_expired' => '"{0}" è scaduto il {1}.',
+    'dash_valid' => 'Prove valide',
+    'dash_expired_note' => '{0} scadute',
+    'dash_expired' => 'Prove scadute',
+    'dash_soon' => 'Prove in scadenza entro 30 giorni',
+    'dash_pending' => 'Prove da approvare',
+    'dash_calendar' => 'Quando scadono le prove',
+    'dash_calendar_help' => 'Prove approvate in scadenza ogni mese.',
 ];

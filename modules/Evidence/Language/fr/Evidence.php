@@ -35,4 +35,11 @@ return [
     'field_only_product' => 'Seuls les produits ont des champs.',
     'notice_soon' => '« {0} » expire le {1}.',
     'notice_expired' => '« {0} » a expiré le {1}.',
+    'dash_valid' => 'Preuves valides',
+    'dash_expired_note' => '{0} expirées',
+    'dash_expired' => 'Preuves expirées',
+    'dash_soon' => 'Preuves expirant sous 30 jours',
+    'dash_pending' => 'Preuves à approuver',
+    'dash_calendar' => 'Quand les preuves expirent',
+    'dash_calendar_help' => 'Preuves approuvées expirant chaque mois.',
 ];

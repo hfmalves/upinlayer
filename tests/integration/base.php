@@ -191,7 +191,15 @@ $db->table('settings_user_groups')->insert($membership);
 service('request')->setLocale('pt');
 // Dashboard shell retains the original theme controls and contains no demo widgets.
 service('request')->getUri()->setPath('/dashboard');
-$dashboardHtml = view('dashboard/index', ['title' => lang('Admin/Dashboard.page_title')]);
+$dashboardHtml = view('dashboard/index', [
+    'title' => lang('Admin/Dashboard.page_title'),
+    'name' => 'Ana <b>',
+    'health' => null,
+    'actions' => [],
+    'kpis' => [],
+    'pending' => 0,
+    'cards' => [],
+]);
 check(str_contains($dashboardHtml, 'dist/css/admin.css'), 'Original Vanilla stylesheet missing.');
 check(!str_contains($dashboardHtml, 'assets/css/app.min.css'), 'Old theme stylesheet still loaded.');
 check(!str_contains($dashboardHtml, 'Alex Morgan'), 'Demo identity replaced the authenticated user.');
@@ -207,8 +215,8 @@ libxml_use_internal_errors($previousXmlErrors);
 $dashboardXPath = new DOMXPath($dashboardDocument);
 check($dashboardXPath->query('//*[@data-appearance-key="layout"]')->length === 8, 'Theme layout choices missing.');
 check(
-    $dashboardXPath->query('//*[@id="main-content"]/*[contains(@class,"ah-page-content")]/*')->length === 0,
-    'Dashboard has demo widgets.',
+    str_contains($dashboardHtml, 'Ana &lt;b&gt;') && $dashboardXPath->query('//*[contains(@class,"ah-metric-card")]')->length === 0,
+    'Dashboard has demo widgets or an unescaped name.',
 );
 check(
     $dashboardXPath->query('//*[@id="header-apps"]')->length === 1 &&

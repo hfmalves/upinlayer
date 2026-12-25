@@ -88,4 +88,13 @@ return [
     'all_photos' => 'Todas las fotos (direcciones)',
     'locale' => 'Idioma del canal',
     'locale_help' => 'Los textos salen y entran en este idioma. Vacío: el idioma principal.',
+    'dash_exchange' => 'Importar o exportar',
+    'dash_runs' => '14 días: {0} importaciones, {1} exportaciones',
+    'dash_names' => 'Nombres por vincular en los canales',
+    'dash_failed' => 'Canales con el último intercambio fallido',
+    'dash_created' => 'Creados',
+    'dash_updated' => 'Actualizados',
+    'dash_failed_rows' => 'Fallidos',
+    'dash_imports' => 'Artículos importados',
+    'dash_imports_help' => 'En los últimos {0} días.',
 ];

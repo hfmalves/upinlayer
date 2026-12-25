@@ -3,6 +3,7 @@
 namespace Modules\Channels;
 
 use App\Modules\Module as BaseModule;
+use Modules\Channels\Services\Dashboard;
 use Modules\Channels\Controllers\PricesController;
 
 /** Where the products come from and go to: files and APIs of suppliers, shops and marketplaces. */
@@ -21,6 +22,11 @@ class Module extends BaseModule
     public function description(): string
     {
         return lang('Channels.module_description');
+    }
+
+    public function dashboard(): ?string
+    {
+        return Dashboard::class;
     }
 
     public function icon(): string

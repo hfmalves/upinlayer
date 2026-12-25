@@ -4,6 +4,7 @@ namespace Modules\Traceability;
 
 use App\Modules\Module as BaseModule;
 use Modules\Traceability\Controllers\ComponentsController;
+use Modules\Traceability\Services\Dashboard;
 
 /** What each product is made of, and each batch and piece that was produced. */
 class Module extends BaseModule
@@ -21,6 +22,11 @@ class Module extends BaseModule
     public function description(): string
     {
         return lang('Traceability.module_description');
+    }
+
+    public function dashboard(): ?string
+    {
+        return Dashboard::class;
     }
 
     public function icon(): string

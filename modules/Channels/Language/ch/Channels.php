@@ -88,4 +88,13 @@ return [
     'all_photos' => '全部照片（地址）',
     'locale' => '渠道语言',
     'locale_help' => '文本以此语言发送和接收。留空：主要语言。',
+    'dash_exchange' => '导入或导出',
+    'dash_runs' => '14 天：{0} 次导入，{1} 次导出',
+    'dash_names' => '待匹配的渠道名称',
+    'dash_failed' => '上次交换失败的渠道',
+    'dash_created' => '已创建',
+    'dash_updated' => '已更新',
+    'dash_failed_rows' => '失败',
+    'dash_imports' => '已导入产品',
+    'dash_imports_help' => '最近 {0} 天。',
 ];

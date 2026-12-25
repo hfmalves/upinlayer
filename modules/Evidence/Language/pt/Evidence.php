@@ -35,4 +35,11 @@ return [
     'field_only_product' => 'Só os produtos têm campos.',
     'notice_soon' => '"{0}" deixa de ser válido a {1}.',
     'notice_expired' => '"{0}" deixou de ser válido a {1}.',
+    'dash_valid' => 'Provas válidas',
+    'dash_expired_note' => '{0} fora de prazo',
+    'dash_expired' => 'Provas fora de prazo',
+    'dash_soon' => 'Provas que acabam em 30 dias',
+    'dash_pending' => 'Provas por aprovar',
+    'dash_calendar' => 'Quando acabam as provas',
+    'dash_calendar_help' => 'Provas aprovadas que terminam em cada mês.',
 ];

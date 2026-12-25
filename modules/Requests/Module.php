@@ -4,6 +4,7 @@ namespace Modules\Requests;
 
 use App\Modules\Module as BaseModule;
 use Modules\Requests\Jobs\RemindSuppliers;
+use Modules\Requests\Services\Dashboard;
 
 /** Asks the suppliers for data and documents, through a link that needs no account. */
 class Module extends BaseModule
@@ -21,6 +22,11 @@ class Module extends BaseModule
     public function description(): string
     {
         return lang('Requests.module_description');
+    }
+
+    public function dashboard(): ?string
+    {
+        return Dashboard::class;
     }
 
     public function icon(): string

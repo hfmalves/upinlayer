@@ -51,6 +51,12 @@ abstract class Module
         return [];
     }
 
+    /** @return class-string<DashboardPart>|null What it shows in the dashboard. */
+    public function dashboard(): ?string
+    {
+        return null;
+    }
+
     public function icon(): string
     {
         return 'bi-box';

@@ -39,4 +39,7 @@ return [
     'generate_total' => 'Cuántas piezas',
     'generate_limit' => 'Indique un número de 1 a {0}.',
     'generated' => 'Piezas creadas: {0}.',
+    'dash_batches' => '{0} lotes',
+    'dash_recalled' => 'Lotes retirados',
+    'dash_life' => 'La vida de las piezas',
 ];

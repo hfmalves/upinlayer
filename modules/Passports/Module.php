@@ -5,6 +5,7 @@ namespace Modules\Passports;
 use App\Modules\Module as BaseModule;
 use Modules\Passports\Jobs\ReconcileRegistry;
 use Modules\Passports\Jobs\RefreshScores;
+use Modules\Passports\Services\Dashboard;
 
 /** Digital product passports: what the law asks, what is missing and what is published. */
 class Module extends BaseModule
@@ -22,6 +23,11 @@ class Module extends BaseModule
     public function description(): string
     {
         return lang('Passports.module_description');
+    }
+
+    public function dashboard(): ?string
+    {
+        return Dashboard::class;
     }
 
     public function icon(): string

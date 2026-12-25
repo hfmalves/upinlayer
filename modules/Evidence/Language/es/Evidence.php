@@ -35,4 +35,11 @@ return [
     'field_only_product' => 'Solo los productos tienen campos.',
     'notice_soon' => '"{0}" deja de ser válido el {1}.',
     'notice_expired' => '"{0}" dejó de ser válido el {1}.',
+    'dash_valid' => 'Pruebas válidas',
+    'dash_expired_note' => '{0} caducadas',
+    'dash_expired' => 'Pruebas caducadas',
+    'dash_soon' => 'Pruebas que caducan en 30 días',
+    'dash_pending' => 'Pruebas por aprobar',
+    'dash_calendar' => 'Cuándo caducan las pruebas',
+    'dash_calendar_help' => 'Pruebas aprobadas que caducan cada mes.',
 ];
