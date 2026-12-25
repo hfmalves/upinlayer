@@ -7,6 +7,8 @@ use App\Controllers\Concerns\AnswersForms;
 use App\Models\TenantModel;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\Exceptions\PageNotFoundException;
+use CodeIgniter\HTTP\IncomingRequest;
+use Config\App;
 use Modules\Catalog\Rules;
 use Modules\Catalog\Services\Translations;
 
@@ -45,6 +47,23 @@ abstract class RecordsController extends BaseController
 
     /** @var list<class-string<PartsController>> What is managed in the page of each record. */
     protected const PARTS = [];
+
+    /** The form of an area for other code, in the language in use. It also works in the jobs, which have no web request. */
+    public static function make(): static
+    {
+        $request = service('request');
+        $request = $request instanceof IncomingRequest ? $request : service('incomingrequest', config(App::class), false);
+        $language = service('language');
+        $locale = $language->getLocale();
+        $asked = $request->getLocale();
+        $form = new static();
+        $form->initController($request, service('response'), service('logger'));
+        // initController() goes back to the language of the session.
+        $request->setLocale($asked);
+        $language->setLocale($locale);
+
+        return $form;
+    }
 
     /** @return array<string, array<string, mixed>> */
     abstract protected function fields(): array;

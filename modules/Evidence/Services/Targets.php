@@ -52,10 +52,8 @@ final class Targets
     /** @return array<string, string> Fields of a product that can have their own proof. */
     public static function fields(): array
     {
-        $products = new ProductsController();
-        $products->initController(service('request'), service('response'), service('logger'));
         $fields = [];
-        foreach ($products->facts() as $name => $field) {
+        foreach (ProductsController::make()->facts() as $name => $field) {
             $fields['product.' . $name] = $field['title'];
         }
 

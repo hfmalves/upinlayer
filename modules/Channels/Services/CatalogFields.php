@@ -17,11 +17,8 @@ final class CatalogFields
 
     public function __construct()
     {
-        $this->products = new ProductsController();
-        $this->variants = new VariantsController();
-        foreach ([$this->products, $this->variants] as $controller) {
-            $controller->initController(service('request'), service('response'), service('logger'));
-        }
+        $this->products = ProductsController::make();
+        $this->variants = VariantsController::make();
     }
 
     /** @return array<string, array<string, mixed>> Fields by key, such as "product.sku" or "variant.attribute_5". */

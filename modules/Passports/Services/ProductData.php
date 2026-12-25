@@ -28,8 +28,7 @@ final class ProductData
 
     public function __construct()
     {
-        $this->form = new ProductsController();
-        $this->form->initController(service('request'), service('response'), service('logger'));
+        $this->form = ProductsController::make();
     }
 
     /** @return array<string, string> Key => name of every field that a schema can ask for. */

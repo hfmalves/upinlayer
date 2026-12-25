@@ -52,9 +52,6 @@ final class Questions
 
     private function form(): ProductsController
     {
-        $form = new ProductsController();
-        $form->initController(service('request'), service('response'), service('logger'));
-
-        return $form;
+        return ProductsController::make();
     }
 }

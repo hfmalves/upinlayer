@@ -61,7 +61,7 @@ final class Rules
     /** @return array<string, string> ISO code => name in the language of the user, in alphabetical order. */
     public static function countries(): array
     {
-        $locale = service('request')->getLocale();
+        $locale = service('language')->getLocale();
         // The application uses "ch" for Chinese.
         $locale = $locale === 'ch' ? 'zh' : $locale;
         $countries = [];
