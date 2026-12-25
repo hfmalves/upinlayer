@@ -41,7 +41,9 @@ abstract class BaseController extends Controller
         // Caution: Do not edit this line.
         parent::initController($request, $response, $logger);
 
-        $locale = (string) (session('locale') ?? config(\Config\App::class)->defaultLocale);
+        // The jobs run in the console, where there is no session to open.
+        $chosen = is_cli() && headers_sent() ? null : session('locale');
+        $locale = (string) ($chosen ?? config(\Config\App::class)->defaultLocale);
         if (!in_array($locale, config(\Config\App::class)->supportedLocales, true)) {
             $locale = config(\Config\App::class)->defaultLocale;
         }

@@ -39,6 +39,9 @@ class CreatePassports extends Migration
             'published_at' => $this->date('DATETIME'),
         ], [['passport_id', 'version']], ['passport_id' => 'passports', 'schema_id' => 'passport_schemas']);
 
+        if ($this->db->DBDriver !== 'MySQLi') {
+            return;
+        }
         // The result is only a calculation, so it goes away with the product instead of keeping it.
         $table = $this->db->prefixTable('passport_scores');
         foreach ($this->db->getForeignKeyData('passport_scores') as $key) {

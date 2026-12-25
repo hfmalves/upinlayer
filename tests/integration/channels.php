@@ -316,12 +316,14 @@ foreach (['GET', 'POST'] as $verb) {
             continue;
         }
         $filters = $routes->getFiltersForRoute($route, $verb);
-        check(str_contains(implode(',', $filters), 'authpermission:channels.channels.'), 'Route without permission: ' . $route);
+        // The prices are in the page of the product and follow its permission.
+        $permission = str_contains($route, '/prices') ? 'catalog.products.update' : 'channels.channels.';
+        check(str_contains(implode(',', $filters), 'authpermission:' . $permission), 'Route without permission: ' . $route);
         check($verb === 'GET' || in_array('csrf', $filters, true), 'Route without csrf: ' . $route);
         $checked++;
     }
 }
-check($checked === 22, 'Unexpected number of routes: ' . $checked);
+check($checked === 25, 'Unexpected number of routes: ' . $checked);
 
 // Texts and removal of a company.
 $labels = array_keys(require ROOTPATH . 'modules/Channels/Language/pt/Channels.php');

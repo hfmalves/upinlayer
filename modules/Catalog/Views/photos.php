@@ -4,7 +4,7 @@
         <h2 class="h5"><?= esc(lang('Catalog.photos')) ?></h2>
         <?php if ($photos): ?>
             <div class="row g-3 mb-3">
-                <?php foreach ($photos as $position => $photo): $address = site_url('catalog/photos/' . $photo['file_uuid']); ?>
+                <?php foreach ($photos as $position => $photo): $address = site_url('catalog/products/photo/' . $photo['file_uuid']); ?>
                     <div class="col-6 col-md-4 col-xl-2">
                         <a href="<?= $address ?>" target="_blank" rel="noopener">
                             <img

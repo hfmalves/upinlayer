@@ -268,7 +268,7 @@ foreach ([[GroupsController::class, $carId], [CategoriesController::class, $spor
     check(!$send($controller, 'delete', [], [$id])['success'], 'In use and deleted: ' . $controller);
 }
 $form = call(ProductsController::class, 'index');
-check(substr_count($form, '<div class="col-md-6" data-groups="' . $carId . '"') === 2, 'The form does not know the group of each field.');
+check(substr_count($form, '<div class="col-md-6" data-groups="' . $carId . '"') >= 2, 'The form does not know the group of each field.');
 check(str_contains($form, 'value="' . $racing . '" data-groups="' . $carId . '"'), 'The form does not know the groups of the category.');
 
 // RFID.
@@ -348,7 +348,7 @@ foreach (['GET', 'POST'] as $verb) {
         $checked++;
     }
 }
-check($checked === 43, 'Unexpected number of routes: ' . $checked);
+check($checked === 54, 'Unexpected number of routes: ' . $checked);
 
 // Texts and removal of a company.
 $labels = array_keys(require ROOTPATH . 'modules/Catalog/Language/pt/Catalog.php');

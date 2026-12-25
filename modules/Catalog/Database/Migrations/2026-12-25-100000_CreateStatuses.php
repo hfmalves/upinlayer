@@ -19,6 +19,10 @@ class CreateStatuses extends Migration
             'position' => $this->number(),
         ], [['name']]);
         $this->forge->addColumn('catalog_products', ['status_id' => $this->id(true) + ['after' => 'status']]);
+        if ($this->db->DBDriver !== 'MySQLi') {
+            // SQLite, of the tests, cannot add a relation to a table that exists.
+            return;
+        }
         $this->db->query('ALTER TABLE ' . $this->db->prefixTable('catalog_products')
             . ' ADD CONSTRAINT catalog_products_status FOREIGN KEY (client_id, status_id) REFERENCES '
             . $this->db->prefixTable('catalog_statuses') . ' (client_id, id) ON UPDATE CASCADE');
@@ -26,7 +30,9 @@ class CreateStatuses extends Migration
 
     public function down()
     {
-        $this->db->query('ALTER TABLE ' . $this->db->prefixTable('catalog_products') . ' DROP FOREIGN KEY catalog_products_status');
+        if ($this->db->DBDriver === 'MySQLi') {
+            $this->db->query('ALTER TABLE ' . $this->db->prefixTable('catalog_products') . ' DROP FOREIGN KEY catalog_products_status');
+        }
         $this->forge->dropColumn('catalog_products', 'status_id');
         $this->forge->dropTable('catalog_statuses');
     }
