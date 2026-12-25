@@ -86,4 +86,6 @@ return [
     'price_variant_help' => 'Vacío: vale para todas las variantes.',
     'main_photo' => 'Foto principal (dirección)',
     'all_photos' => 'Todas las fotos (direcciones)',
+    'locale' => 'Idioma del canal',
+    'locale_help' => 'Los textos salen y entran en este idioma. Vacío: el idioma principal.',
 ];

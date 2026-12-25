@@ -86,4 +86,6 @@ return [
     'price_variant_help' => 'Vide : pour toutes les variantes.',
     'main_photo' => 'Photo principale (adresse)',
     'all_photos' => 'Toutes les photos (adresses)',
+    'locale' => 'Langue du canal',
+    'locale_help' => 'Les textes sont envoyés et reçus dans cette langue. Vide : la langue principale.',
 ];

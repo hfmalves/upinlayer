@@ -7,6 +7,7 @@ use Modules\Catalog\Models\ProductModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
 use Modules\Catalog\Services\Photos;
+use Modules\Catalog\Services\Translations;
 use Modules\Channels\Models\FieldModel;
 use Modules\Channels\Models\PriceModel;
 use Modules\Channels\Models\ProductCodeModel;
@@ -20,6 +21,9 @@ final class ProductExport
     private CatalogFields $catalog;
     private Names $names;
 
+    /** Language of the channel, when it is not the main one. */
+    private ?string $locale;
+
     /** @var array<int, array<int, string>> Product => variant, or 0 for all of them => price in this channel. */
     private array $prices = [];
 
@@ -29,6 +33,7 @@ final class ProductExport
     public function __construct(private readonly array $channel)
     {
         $this->catalog = new CatalogFields();
+        $this->locale = Translations::locale();
         $fields = $this->catalog->all();
         $this->names = new Names((int) $channel['id']);
         foreach (model(PriceModel::class, false)->where('channel_id', $channel['id'])->findAll() as $row) {
@@ -53,7 +58,7 @@ final class ProductExport
         $tree = model(CategoryModel::class, false)->tree();
         do {
             $rows = model(ProductModel::class, false)->where(['status' => 'active', 'id >' => $last])->orderBy('id')->findAll(self::BLOCK);
-            $products = $this->catalog->products->rows($rows);
+            $products = $this->catalog->products->full($rows);
             $variants = $this->variants(array_column($rows, 'id'));
             $codes = $this->codes(ProductCodeModel::class, 'product_id', array_column($rows, 'id'));
             $wanted = isset($this->paths['product']['photo']) || isset($this->paths['product']['photos']);
@@ -112,6 +117,10 @@ final class ProductExport
             $key = "{$owner}.{$name}";
             $field = $this->catalog->all()[$key];
             $value = (string) ($row[$name] ?? '');
+            if ($this->locale !== null && !empty($field['translate'])) {
+                // Without a translation, the text of the main language is better than nothing.
+                $value = (string) ($row["{$name}_{$this->locale}"] ?? $value);
+            }
             // A value left from a group that the product no longer has.
             if ($value === '' || (isset($field['groups']) && array_intersect($field['groups'], $groups) === [])) {
                 continue;
@@ -136,7 +145,7 @@ final class ProductExport
         $rows = model(VariantModel::class, false)->whereIn('product_id', $products)->orderBy('id')->findAll();
         $codes = $this->codes(VariantCodeModel::class, 'variant_id', array_column($rows, 'id'));
         $variants = [];
-        foreach ($this->catalog->variants->rows($rows) as $row) {
+        foreach ($this->catalog->variants->full($rows) as $row) {
             $variants[$row['product_id']][] = $row + ['code' => $codes[$row['id']] ?? null];
         }
 

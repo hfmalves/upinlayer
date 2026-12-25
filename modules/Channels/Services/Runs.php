@@ -2,6 +2,7 @@
 
 namespace Modules\Channels\Services;
 
+use Modules\Catalog\Services\Translations;
 use Modules\Channels\Models\RunModel;
 
 /** Does an import and keeps how it is going and how it ended in the history of the channel. */
@@ -45,11 +46,13 @@ final class Runs
             $items = Feed::read($content, $channel['connection'] === 'api_json', (string) $channel['item_path']);
         }
 
-        return (new ProductImport($channel))->run($items, static function (array $result) use ($run): void {
+        $import = static fn (): array => (new ProductImport($channel))->run($items, static function (array $result) use ($run): void {
             if ($result['total'] % self::PROGRESS === 0) {
                 model(RunModel::class, false)->update($run, array_intersect_key($result, array_flip(['total', 'created', 'updated', 'failed'])));
             }
         });
+
+        return Translations::in($channel['locale'], $import);
     }
 
     /** Keeps an uploaded file until the worker reads it. @return string Its name */

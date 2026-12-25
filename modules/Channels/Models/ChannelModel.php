@@ -21,6 +21,7 @@ class ChannelModel extends TenantModel
         'auth',
         'auth_name',
         'secret',
+        'locale',
     ];
     protected $useTimestamps = true;
 }

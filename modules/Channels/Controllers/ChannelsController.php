@@ -3,6 +3,7 @@
 namespace Modules\Channels\Controllers;
 
 use Modules\Catalog\Controllers\RecordsController;
+use Modules\Catalog\Services\Translations;
 use Modules\Channels\Models\ChannelModel;
 use Modules\Channels\Models\NameModel;
 use Modules\Channels\Models\ProductCodeModel;
@@ -29,6 +30,8 @@ class ChannelsController extends RecordsController
     {
         $url = ['max' => 1024, 'rules' => ['valid_url_strict[https]'], 'wide' => true, 'when' => self::API];
 
+        $languages = Translations::languages();
+
         return [
             'name' => ['max' => 150, 'required' => true, 'unique' => true, 'list' => true],
             'direction' => [
@@ -51,6 +54,12 @@ class ChannelsController extends RecordsController
                 'required' => true,
                 'default' => 'active',
                 'list' => true,
+            ],
+            'locale' => [
+                'type' => 'select',
+                'options' => array_combine($languages, array_map(static fn (string $code): string => lang('auth.languages.' . $code), $languages)),
+                'list' => true,
+                'note' => 'locale_help',
             ],
             'item_path' => ['max' => 255, 'rules' => [Feed::PATH], 'default' => 'products/product', 'note' => 'item_path_help', 'when' => self::PATHS],
             'variant_path' => ['max' => 255, 'rules' => [Feed::PATH], 'note' => 'variant_path_help', 'when' => self::PATHS],

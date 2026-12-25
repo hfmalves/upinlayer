@@ -86,4 +86,6 @@ return [
     'price_variant_help' => '留空：适用于全部变体。',
     'main_photo' => '主图（地址）',
     'all_photos' => '全部照片（地址）',
+    'locale' => '渠道语言',
+    'locale_help' => '文本以此语言发送和接收。留空：主要语言。',
 ];

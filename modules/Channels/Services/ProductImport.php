@@ -7,6 +7,7 @@ use CodeIgniter\Database\Exceptions\DatabaseException;
 use Modules\Catalog\Models\ProductModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
+use Modules\Catalog\Services\Translations;
 use Modules\Channels\Models\FieldModel;
 use Modules\Channels\Models\PriceModel;
 use Modules\Channels\Models\ProductCodeModel;
@@ -22,6 +23,9 @@ final class ProductImport
 
     private CatalogFields $catalog;
     private Names $names;
+
+    /** Language of the channel, when it is not the main one. */
+    private ?string $locale;
 
     /** @var array<string, array<string, string>> Owner => field => path. */
     private array $paths = ['product' => [], 'variant' => []];
@@ -40,6 +44,7 @@ final class ProductImport
     public function __construct(private readonly array $channel)
     {
         $this->catalog = new CatalogFields();
+        $this->locale = Translations::locale();
         $fields = $this->catalog->all();
         $this->names = new Names((int) $channel['id']);
         foreach (model(FieldModel::class, false)->where('channel_id', $channel['id'])->findAll() as $row) {
@@ -148,6 +153,14 @@ final class ProductImport
     {
         $code = $data['code'] ?? '';
         unset($data['code']);
+        // The texts of a channel in another language are translations; new products also need them as the main text.
+        $translated = [];
+        foreach ($this->locale === null ? [] : $data as $name => $value) {
+            if (!empty($this->catalog->all()["{$owner}.{$name}"]['translate'])) {
+                $data["{$name}_{$this->locale}"] ??= $value;
+                $translated[] = $name;
+            }
+        }
         // What comes back is the price of this channel, which is not the normal one.
         if (isset($this->priced[$product ? (int) $product['id'] : $id])) {
             unset($data['price']);
@@ -161,6 +174,11 @@ final class ProductImport
             $done = 'created';
         } else {
             $old = $controller->dataOf(model($owner === 'product' ? ProductModel::class : VariantModel::class, false)->find($id));
+            foreach ($translated as $name) {
+                if (($old[$name] ?? '') !== '') {
+                    unset($data[$name]);
+                }
+            }
             $done = $this->differs($owner, $old, $data) ? 'updated' : 'same';
             $saved = $done === 'same' ? ['id' => $id, 'errors' => []] : $controller->write($data + $old, $id, $parent);
         }

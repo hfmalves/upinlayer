@@ -4,6 +4,7 @@ namespace Modules\Channels\Controllers;
 
 use App\Controllers\BaseController;
 use App\Controllers\Concerns\AnswersForms;
+use Modules\Catalog\Services\Translations;
 use Modules\Channels\Jobs\ImportProducts;
 use Modules\Channels\Models\ChannelModel;
 use Modules\Channels\Models\RunModel;
@@ -80,7 +81,7 @@ class TransfersController extends BaseController
         }
         set_time_limit(self::MAX_SECONDS);
         try {
-            $items = (new ProductExport($channel))->items();
+            $items = Translations::in($channel['locale'], static fn (): array => (new ProductExport($channel))->items());
             $sheet = $channel['connection'] === 'sheet';
             $content = $sheet
                 ? Spreadsheet::write($items)

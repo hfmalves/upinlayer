@@ -86,4 +86,6 @@ return [
     'price_variant_help' => 'Empty: for all the variants.',
     'main_photo' => 'Main photo (address)',
     'all_photos' => 'All photos (addresses)',
+    'locale' => 'Channel language',
+    'locale_help' => 'Texts are sent and received in this language. Empty: the main language.',
 ];
