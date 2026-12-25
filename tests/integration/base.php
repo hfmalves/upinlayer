@@ -102,7 +102,11 @@ foreach ($db->table('client_billing_history')->get()->getResultArray() as $seede
     );
 }
 
-check($db->table('settings_permissions')->countAllResults() === 18, 'Unexpected base permission catalog.');
+$baseModules = App\Services\Access\PermissionCatalog::baseModules();
+check(
+    $db->table('settings_permissions')->whereIn('module', $baseModules)->countAllResults() === 18,
+    'Unexpected base permission catalog.',
+);
 $firstUser = $db->table('users')->orderBy('id')->get()->getRowArray();
 check(password_verify('Password123', $firstUser['password']), 'Demo account password cannot be verified.');
 $roles = service('roles');

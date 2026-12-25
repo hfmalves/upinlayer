@@ -121,7 +121,17 @@ foreach (
 $owner = $db->table('users')->where('client_id', $clientId)->get()->getRowArray();
 $permissions = service('roles')->permissions((int) $owner['id'], true);
 check(
-    count(array_filter($permissions)) === count(App\Services\Access\PermissionCatalog::definitions()),
+    count(array_filter($permissions)) ===
+        count(
+            array_filter(
+                App\Services\Access\PermissionCatalog::definitions(),
+                static fn (array $permission): bool => in_array(
+                    $permission['module'],
+                    service('modules')->permissionModules($clientId),
+                    true,
+                ),
+            ),
+        ),
     'Owner does not have full access.',
 );
 $invite = end($mailer->messages);

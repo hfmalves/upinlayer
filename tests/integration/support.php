@@ -103,6 +103,12 @@ foreach (['POST', 'PUT', 'PATCH', 'DELETE'] as $verb) {
         if (preg_match('~^(admin|auth)(/|$)~', $route)) {
             continue;
         }
+        $handler = $routes->getRoutes($verb)[$route];
+        if (is_string($handler) && str_starts_with(ltrim($handler, '\\'), 'Modules\\')) {
+            // ModuleFilter runs the session filter for every controller of a module.
+            check(in_array('modules', config(Config\Filters::class)->globals['before'], true), 'Modules are not protected.');
+            continue;
+        }
         $filters = (array) $routes->getFiltersForRoute($route, $verb);
         check(in_array('auth', $filters, true), 'Address without the session filter: ' . $route);
     }

@@ -21,6 +21,13 @@ function check(bool $condition, string $message): void
     }
 }
 
+// This file covers the base alone, whatever modules are installed.
+Config\Services::injectMock('modules', new class () extends App\Modules\ModuleRegistry {
+    public function all(): array
+    {
+        return [];
+    }
+});
 $db = Config\Database::connect(
     ['DBDriver' => 'SQLite3', 'database' => ':memory:', 'DBPrefix' => 'pc_', 'DBDebug' => true],
     false,

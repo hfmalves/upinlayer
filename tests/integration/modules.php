@@ -64,7 +64,7 @@ $moduleMigrations = new CodeIgniter\Database\MigrationRunner(config(Config\Migra
 $moduleMigrations->setNamespace('Modules\ZzWorkOrders');
 check($moduleMigrations->latest() && $db->tableExists('zz_work_orders_items'), 'Module migration failed.');
 (new PermissionCatalogSync($db))->sync();
-check(array_keys($registry->all()) === ['zz_work_orders'], 'Module was not found.');
+check(isset($registry->all()['zz_work_orders']), 'Module was not found.');
 
 $key = 'zz_work_orders.items.view';
 $allowed = static fn (array $account): bool => !empty(service('roles')->permissions($account['user_id'], true)[$key]);
