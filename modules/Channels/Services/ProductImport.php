@@ -55,7 +55,7 @@ final class ProductImport
     }
 
     /** @return array{total: int, created: int, updated: int, failed: int, errors: list<string>} Counted by item. */
-    public function run(array $items): array
+    public function run(array $items, ?callable $progress = null): array
     {
         foreach ($items as $position => $item) {
             $this->result['total']++;
@@ -67,6 +67,9 @@ final class ProductImport
                 $done = $this->fail('#' . ($position + 1), [lang('Catalog.save_error')]);
             }
             $this->result[$done]++;
+            if ($progress !== null) {
+                $progress($this->result);
+            }
         }
 
         return array_diff_key($this->result, ['same' => 1]);

@@ -1,7 +1,9 @@
 <?php
 /** Actions, lists and history of a channel. @var array $channel @var array $counts @var int $pending @var array $runs @var array $can */
 $url = site_url('channels/' . (int) $channel['id']);
-$colors = ['done' => 'success', 'partial' => 'warning', 'failed' => 'danger'];
+$file = in_array($channel['connection'], ['file', 'sheet'], true);
+$busy = array_intersect(array_column($runs, 'status'), ['queued', 'running']) !== [];
+$colors = ['queued' => 'secondary', 'running' => 'info', 'done' => 'success', 'partial' => 'warning', 'failed' => 'danger'];
 ?>
 <?php if ($pending > 0): ?>
     <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
@@ -22,13 +24,13 @@ $colors = ['done' => 'success', 'partial' => 'warning', 'failed' => 'danger'];
                 <div class="card-body d-flex flex-column gap-2">
                     <?= csrf_field() ?>
                     <h2 class="h5 mb-0"><?= esc(lang('Channels.direction_import')) ?></h2>
-                    <?php if ($channel['connection'] === 'file'): ?>
+                    <?php if ($file): ?>
                         <input
                             type="file"
                             class="form-control"
                             name="file"
-                            accept=".xml,application/xml,text/xml"
-                            aria-label="<?= esc(lang('Channels.connection_file'), 'attr') ?>"
+                            accept="<?= $channel['connection'] === 'sheet' ? '.csv,.xlsx' : '.xml,application/xml,text/xml' ?>"
+                            aria-label="<?= esc(lang('Channels.connection_' . $channel['connection']), 'attr') ?>"
                         >
                     <?php endif ?>
                     <p class="small ah-muted mb-0"><?= esc(lang('Channels.import_help')) ?></p>
@@ -47,7 +49,7 @@ $colors = ['done' => 'success', 'partial' => 'warning', 'failed' => 'danger'];
                 class="card ah-card h-100"
                 method="post"
                 action="<?= $url ?>/export"
-                <?= $channel['connection'] === 'file' ? 'data-download' : '' ?>
+                <?= $file ? 'data-download' : '' ?>
             >
                 <div class="card-body d-flex flex-column gap-2">
                     <?= csrf_field() ?>
@@ -56,7 +58,7 @@ $colors = ['done' => 'success', 'partial' => 'warning', 'failed' => 'danger'];
                     <div class="mt-auto">
                         <button class="btn btn-primary">
                             <i class="bi bi-box-arrow-up" aria-hidden="true"></i>
-                            <?= esc(lang($channel['connection'] === 'file' ? 'Channels.download' : 'Channels.export_now')) ?>
+                            <?= esc(lang($file ? 'Channels.download' : 'Channels.export_now')) ?>
                         </button>
                     </div>
                 </div>
@@ -75,6 +77,9 @@ $colors = ['done' => 'success', 'partial' => 'warning', 'failed' => 'danger'];
     <section class="card ah-card w-100 mb-3">
         <div class="card-body">
             <h2 class="h5"><?= esc(lang('Channels.history')) ?></h2>
+            <?php if ($busy): ?>
+                <a class="btn btn-sm btn-outline-secondary mb-2" href="<?= $url ?>"><?= esc(lang('Channels.see_progress')) ?></a>
+            <?php endif ?>
             <ul class="list-unstyled mb-0">
                 <?php foreach ($runs as $run): $errors = json_decode((string) $run['details'], true) ?: []; ?>
                     <li class="border-top py-2">

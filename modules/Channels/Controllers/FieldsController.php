@@ -4,6 +4,7 @@ namespace Modules\Channels\Controllers;
 
 use Modules\Channels\Models\FieldModel;
 use Modules\Channels\Services\Feed;
+use Modules\Channels\Services\Spreadsheet;
 
 /** Where each field of the catalogue is in the file of the channel. */
 class FieldsController extends ChannelPartsController
@@ -14,6 +15,12 @@ class FieldsController extends ChannelPartsController
     protected const LABEL = 'field';
 
     private ?array $titles = null;
+    private bool $sheet = false;
+
+    protected function prepare(array $owner): void
+    {
+        $this->sheet = $owner['connection'] === 'sheet';
+    }
 
     protected function fields(): array
     {
@@ -24,7 +31,14 @@ class FieldsController extends ChannelPartsController
                 'required' => true,
                 'list' => true,
             ],
-            'path' => ['max' => 255, 'required' => true, 'rules' => [Feed::VALUE_PATH], 'list' => true, 'note' => 'path_help'],
+            'path' => [
+                'max' => 255,
+                'required' => true,
+                // In a spreadsheet it is the title of the column, written as it is there.
+                'rules' => $this->sheet ? [] : [Feed::VALUE_PATH],
+                'list' => true,
+                'note' => $this->sheet ? 'column_help' : 'path_help',
+            ],
         ];
     }
 
@@ -33,5 +47,10 @@ class FieldsController extends ChannelPartsController
         return $this->exists(['field' => $input['field']] + $parent, $id)
             ? ['field' => lang('Catalog.repeated', [$this->text('field')])]
             : [];
+    }
+
+    protected function row(array $row, array $input, ?int $id): array
+    {
+        return ($this->sheet ? ['path' => Spreadsheet::name($input['path'])] : []) + $row;
     }
 }

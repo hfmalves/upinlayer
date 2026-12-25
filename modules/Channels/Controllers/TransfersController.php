@@ -4,13 +4,15 @@ namespace Modules\Channels\Controllers;
 
 use App\Controllers\BaseController;
 use App\Controllers\Concerns\AnswersForms;
+use Modules\Channels\Jobs\ImportProducts;
 use Modules\Channels\Models\ChannelModel;
 use Modules\Channels\Models\RunModel;
 use Modules\Channels\Services\ChannelException;
 use Modules\Channels\Services\Connection;
 use Modules\Channels\Services\Feed;
 use Modules\Channels\Services\ProductExport;
-use Modules\Channels\Services\ProductImport;
+use Modules\Channels\Services\Runs;
+use Modules\Channels\Services\Spreadsheet;
 
 /** Runs the imports and exports of a channel, and keeps the result in its history. */
 class TransfersController extends BaseController
@@ -19,6 +21,10 @@ class TransfersController extends BaseController
 
     private const MAX_SECONDS = 600;
 
+    /** Connections without an address: the file goes through the browser. */
+    private const FILES = ['file', 'sheet'];
+    private const SMALL = 200000;
+
     public function import(int $id)
     {
         $page = 'channels/' . $id;
@@ -26,17 +32,40 @@ class TransfersController extends BaseController
         if (!$channel || !auth_can('catalog.products.create') || !auth_can('catalog.products.update')) {
             return $this->refuse($page, lang('Channels.unavailable'));
         }
-        set_time_limit(self::MAX_SECONDS);
+        $running = model(RunModel::class, false)
+            ->where(['channel_id' => $id, 'direction' => 'import'])
+            ->whereIn('status', ['queued', 'running'])
+            ->where('updated_at >', date('Y-m-d H:i:s', time() - HOUR))
+            ->countAllResults();
+        if ($running > 0) {
+            return $this->refuse($page, lang('Channels.already_running'));
+        }
         try {
-            $content = $channel['connection'] === 'file' ? $this->file() : (new Connection($channel))->receive();
-            $items = Feed::read($content, $channel['connection'] === 'api_json', (string) $channel['item_path']);
-            $result = (new ProductImport($channel))->run($items);
-        } catch (ChannelException $error) {
-            $this->record($id, 'import', ['errors' => [$error->getMessage()]]);
+            $path = in_array($channel['connection'], self::FILES, true) ? $this->file() : null;
+            // Small files answer at once; the others would keep the person waiting.
+            if (($path === null || filesize($path) > self::SMALL) && service('jobs')->isReady()) {
+                $file = $path === null ? null : Runs::keep($path);
+                $run = Runs::start($id, 'import', 'queued');
+                service('jobs')->dispatch(ImportProducts::class, ['run' => $run, 'file' => $file, 'locale' => $this->request->getLocale()]);
 
+                return $this->done($page, lang('Channels.in_background'));
+            }
+        } catch (ChannelException $error) {
             return $this->refuse($page, $error->getMessage());
         }
-        $this->record($id, 'import', $result);
+        set_time_limit(self::MAX_SECONDS);
+        $run = Runs::start($id, 'import');
+        try {
+            $result = Runs::import($channel, $path, $run);
+        } catch (ChannelException $error) {
+            Runs::finish($run, ['errors' => [$error->getMessage()]]);
+
+            return $this->refuse($page, $error->getMessage());
+        } catch (\Throwable $error) {
+            Runs::finish($run, ['errors' => [lang('Catalog.save_error')]]);
+            throw $error;
+        }
+        Runs::finish($run, $result);
         $message = lang('Channels.imported', [$result['created'], $result['updated'], $result['failed']]);
 
         return $this->done($page, $message, $result['failed'] > 0);
@@ -52,23 +81,26 @@ class TransfersController extends BaseController
         set_time_limit(self::MAX_SECONDS);
         try {
             $items = (new ProductExport($channel))->items();
-            $content = Feed::write($items, $channel['connection'] === 'api_json', (string) $channel['item_path']);
-            if ($channel['connection'] !== 'file') {
+            $sheet = $channel['connection'] === 'sheet';
+            $content = $sheet
+                ? Spreadsheet::write($items)
+                : Feed::write($items, $channel['connection'] === 'api_json', (string) $channel['item_path']);
+            if (!in_array($channel['connection'], self::FILES, true)) {
                 (new Connection($channel))->deliver($content);
             }
         } catch (ChannelException $error) {
-            $this->record($id, 'export', ['errors' => [$error->getMessage()]]);
+            Runs::finish(Runs::start($id, 'export'), ['errors' => [$error->getMessage()]]);
 
             return $this->refuse($page, $error->getMessage());
         }
-        $this->record($id, 'export', ['total' => count($items)]);
-        if ($channel['connection'] !== 'file') {
+        Runs::finish(Runs::start($id, 'export'), ['total' => count($items)]);
+        if (!in_array($channel['connection'], self::FILES, true)) {
             return $this->done($page, lang('Channels.exported', [count($items)]));
         }
         helper('url');
-        $name = (url_title($channel['name'], '-', true) ?: 'channel') . '-' . date('Y-m-d') . '.xml';
+        $name = (url_title($channel['name'], '-', true) ?: 'channel') . '-' . date('Y-m-d') . ($sheet ? '.csv' : '.xml');
 
-        return $this->response->download($name, $content)->setContentType('application/xml');
+        return $this->response->download($name, $content)->setContentType($sheet ? 'text/csv' : 'application/xml');
     }
 
     private function channel(int $id, string $direction): ?array
@@ -79,6 +111,7 @@ class TransfersController extends BaseController
             ->find($id);
     }
 
+    /** @return string Path of the file that was sent. */
     private function file(): string
     {
         $file = $this->request->getFile('file');
@@ -89,23 +122,6 @@ class TransfersController extends BaseController
             throw new ChannelException(lang('Channels.too_big', [Feed::MAX_BYTES / 1048576]));
         }
 
-        return (string) file_get_contents($file->getTempName());
-    }
-
-    private function record(int $channel, string $direction, array $result): void
-    {
-        $errors = $result['errors'] ?? [];
-        $total = $result['total'] ?? 0;
-        $failed = $result['failed'] ?? 0;
-        model(RunModel::class)->insert([
-            'channel_id' => $channel,
-            'direction' => $direction,
-            'status' => $errors === [] ? 'done' : ($total > $failed ? 'partial' : 'failed'),
-            'total' => $total,
-            'created' => $result['created'] ?? 0,
-            'updated' => $result['updated'] ?? 0,
-            'failed' => $failed,
-            'details' => $errors === [] ? null : json_encode($errors, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
-        ]);
+        return $file->getTempName();
     }
 }

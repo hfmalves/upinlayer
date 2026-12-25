@@ -12,7 +12,7 @@ use DOMElement;
 final class Feed
 {
     public const MAX_BYTES = 10485760;
-    public const MAX_ITEMS = 5000;
+    public const MAX_ITEMS = 20000;
 
     /** Names that are valid in XML and in JSON. Only the prefix of Google is known. */
     private const NAME = '(g:)?[A-Za-z_][A-Za-z0-9_.\-]*';

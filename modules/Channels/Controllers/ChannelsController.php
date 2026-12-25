@@ -18,6 +18,7 @@ class ChannelsController extends RecordsController
     protected const PARTS = [FieldsController::class];
 
     private const API = ['connection', ['api_json', 'api_xml']];
+    private const PATHS = ['connection', ['file', 'api_json', 'api_xml']];
 
     protected function path(): string
     {
@@ -39,7 +40,7 @@ class ChannelsController extends RecordsController
             ],
             'connection' => [
                 'type' => 'select',
-                'options' => $this->labels('connection', ['file', 'api_json', 'api_xml']),
+                'options' => $this->labels('connection', ['file', 'sheet', 'api_json', 'api_xml']),
                 'required' => true,
                 'default' => 'file',
                 'list' => true,
@@ -51,8 +52,8 @@ class ChannelsController extends RecordsController
                 'default' => 'active',
                 'list' => true,
             ],
-            'item_path' => ['max' => 255, 'rules' => [Feed::PATH], 'default' => 'products/product', 'note' => 'item_path_help'],
-            'variant_path' => ['max' => 255, 'rules' => [Feed::PATH], 'note' => 'variant_path_help'],
+            'item_path' => ['max' => 255, 'rules' => [Feed::PATH], 'default' => 'products/product', 'note' => 'item_path_help', 'when' => self::PATHS],
+            'variant_path' => ['max' => 255, 'rules' => [Feed::PATH], 'note' => 'variant_path_help', 'when' => self::PATHS],
             'import_url' => $url,
             'export_url' => $url,
             'auth' => [
@@ -89,10 +90,10 @@ class ChannelsController extends RecordsController
     {
         $errors = [];
         $missing = fn (string $name): string => lang('Common.check_field', [$this->text($name)]);
-        if ($input['connection'] !== 'api_json' && !str_contains($input['item_path'], '/')) {
+        if (in_array($input['connection'], ['file', 'api_xml'], true) && !str_contains($input['item_path'], '/')) {
             $errors['item_path'] = $this->text('two_levels');
         }
-        if ($input['connection'] === 'file') {
+        if (in_array($input['connection'], ['file', 'sheet'], true)) {
             return $errors;
         }
         foreach (['import', 'export'] as $direction) {
@@ -113,7 +114,7 @@ class ChannelsController extends RecordsController
     protected function repeated(array $input, ?int $id, array $parent): array
     {
         $errors = parent::repeated($input, $id, $parent);
-        if ($input['auth'] === 'none' || $input['connection'] === 'file' || $input['secret'] !== '') {
+        if ($input['auth'] === 'none' || in_array($input['connection'], ['file', 'sheet'], true) || $input['secret'] !== '') {
             return $errors;
         }
         // An empty key keeps the saved one, but only for the same servers: it cannot be sent somewhere else.
@@ -131,7 +132,11 @@ class ChannelsController extends RecordsController
 
     protected function row(array $row, array $input, ?int $id): array
     {
-        if ($input['connection'] === 'file' || $input['auth'] === 'none') {
+        if ($input['connection'] === 'sheet') {
+            // Each row is one item, so there is nothing to look for inside it.
+            $row = ['item_path' => null, 'variant_path' => null] + $row;
+        }
+        if (in_array($input['connection'], ['file', 'sheet'], true) || $input['auth'] === 'none') {
             return ['auth' => 'none', 'auth_name' => null, 'secret' => null] + $row;
         }
         if ($input['secret'] === '') {
