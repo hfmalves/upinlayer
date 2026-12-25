@@ -54,6 +54,7 @@
             "@php tests/integration/modules.php",
             "@php tests/integration/catalog.php",
             "@php tests/integration/channels.php",
+            "@php tests/integration/demo.php",
             "@php tests/integration/audit.php",
             "@php tests/integration/security.php",
             "@php tests/integration/access.php",

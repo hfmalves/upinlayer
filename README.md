@@ -56,6 +56,15 @@ O `MainSeeder` cria duas empresas, seis utilizadores (três por empresa), cinco 
 | Porto | Administrador | `administrator.demo-porto@demo.mvc-sync.local` |
 | Porto | Consulta | `viewer.demo-porto@demo.mvc-sync.local` |
 
+Para ter registos de exemplo em todas as tabelas, incluindo o Catálogo e os Canais:
+
+```bash
+php spark migrate --all
+php spark db:seed DemoSeeder
+```
+
+O `DemoSeeder` cria as contas acima se faltarem, liga os módulos nos planos das empresas de demonstração e só acrescenta o que falta: pode ser repetido sem perder alterações. Um módulo novo junta os seus exemplos com uma classe `Database\Seeds\DemoSeeder` que estenda `App\Database\Seeds\DemoData`.
+
 Palavra-passe de demonstração: `Password123`. O acesso de dois fatores requer SMTP configurado.
 
 Os seeders de desenvolvimento podem repor perfis e regras dos grupos predefinidos; não os usar para gerir dados reais.
