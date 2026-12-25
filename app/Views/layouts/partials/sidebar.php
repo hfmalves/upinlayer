@@ -31,11 +31,10 @@
                 class="ah-nav-group"
                 data-navigation-group="<?= esc($module['name'], 'attr') ?>"<?= $isCurrent ? ' data-current open' : '' ?>
             ><summary><i class="bi <?= esc($module['icon'], 'attr') ?>" aria-hidden="true"></i><span><?= esc($module['name']) ?></span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
-            <div class="ah-menu-links mt-0">
+            <div class="ah-menu-links">
                 <?php foreach ($module['links'] as $link): ?>
                     <a
-                        class="ah-menu-link mt-0 py-1"
-                        style="margin-bottom: 2px"
+                        class="ah-menu-link"
                         href="<?= site_url($link['path']) ?>"<?= $vanillaModulePath === $link['path'] ? ' aria-current="page"' : '' ?>
                     ><span class="ah-menu-link-icon"><i class="bi <?= esc($link['icon'] ?? 'bi-dot', 'attr') ?>" aria-hidden="true"></i></span><span class="ah-menu-link-label flex-grow-1"><?= esc($link['label']) ?></span></a>
                 <?php endforeach ?>
@@ -46,13 +45,12 @@
                     class="ah-nav-group"
                     data-navigation-group="<?= esc(lang('Admin/Menu.settings'), 'attr') ?>"<?= $vanillaIsSettings ? ' data-current open' : '' ?>
                 ><summary><i class="bi bi-gear" aria-hidden="true"></i><span><?= esc(lang('Admin/Menu.settings')) ?></span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
-                <div class="ah-menu-links mt-0" id="settings-submenu">
+                <div class="ah-menu-links" id="settings-submenu">
                     <?php foreach ($vanillaLinks as $link): if (in_array($link['key'], ['dashboard', 'general'], true)) {
                     continue;
                     } ?>
                     <a
-                        class="ah-menu-link mt-0 py-1"
-                        style="margin-bottom: 2px"
+                        class="ah-menu-link"
                         href="<?= site_url($link['path']) ?>"<?= $vanillaActive === $link['key'] ? ' aria-current="page"' : '' ?>
                     ><span class="ah-menu-link-icon"><i class="bi <?= esc($link['icon'], 'attr') ?>" aria-hidden="true"></i></span><span class="ah-menu-link-label flex-grow-1"><?= esc($link['label']) ?></span><?php if ($link['count'] !== null): ?><span class="menu-count ms-auto order-last"><span class="badge rounded-pill bg-primary"><?= (int) $link['count'] ?></span></span><?php endif ?></a>
                 <?php endforeach ?>

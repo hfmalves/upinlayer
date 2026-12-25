@@ -8,7 +8,7 @@ $this->setData(['isPlatform' => true, 'vanillaUser' => $admin, 'vanillaInitials'
     lang="<?= esc(service('request')->getLocale(), 'attr') ?>"
     dir="ltr"
     data-bs-theme="light"
-    data-layout="full"<?= brand_attributes() ?>
+    data-layout="vertical"<?= brand_attributes() ?>
     data-rail-labels="show"
     data-rail-tooltips="show"
 >
