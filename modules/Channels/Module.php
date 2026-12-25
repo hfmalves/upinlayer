@@ -1,0 +1,62 @@
+<?php
+
+namespace Modules\Channels;
+
+use App\Modules\Module as BaseModule;
+
+/** Where the products come from and go to: files and APIs of suppliers, shops and marketplaces. */
+class Module extends BaseModule
+{
+    public function key(): string
+    {
+        return 'channels';
+    }
+
+    public function name(): string
+    {
+        return lang('Channels.channels');
+    }
+
+    public function description(): string
+    {
+        return lang('Channels.module_description');
+    }
+
+    public function icon(): string
+    {
+        return 'bi-arrow-left-right';
+    }
+
+    public function requires(): array
+    {
+        return ['catalog'];
+    }
+
+    public function areas(): array
+    {
+        return ['channels' => lang('Channels.channels')];
+    }
+
+    public function menu(): array
+    {
+        return [
+            [
+                'path' => 'channels',
+                'label' => lang('Channels.channels'),
+                'permission' => 'channels.channels.view',
+                'icon' => 'bi-arrow-left-right',
+            ],
+        ];
+    }
+
+    public function entities(): array
+    {
+        return [
+            'channels' => lang('Channels.channels'),
+            'channel_fields' => lang('Channels.fields'),
+            'channel_names' => lang('Channels.names'),
+            'channel_products' => lang('Channels.product_codes'),
+            'channel_variants' => lang('Channels.variant_codes'),
+        ];
+    }
+}

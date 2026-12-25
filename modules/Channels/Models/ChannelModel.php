@@ -1,0 +1,26 @@
+<?php
+
+namespace Modules\Channels\Models;
+
+use App\Models\TenantModel;
+
+/** A supplier, shop or marketplace. TenantModel limits every query to the current company. */
+class ChannelModel extends TenantModel
+{
+    protected $table = 'channels';
+    protected $returnType = 'array';
+    protected $allowedFields = [
+        'name',
+        'direction',
+        'connection',
+        'status',
+        'item_path',
+        'variant_path',
+        'import_url',
+        'export_url',
+        'auth',
+        'auth_name',
+        'secret',
+    ];
+    protected $useTimestamps = true;
+}
