@@ -22,6 +22,7 @@ class PlansModel extends Model
         'currency',
         'max_users',
         'max_storage_mb',
+        'limits',
         'has_custom_domain',
         'has_api_access',
         'has_automation',

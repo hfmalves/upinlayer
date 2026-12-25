@@ -132,6 +132,8 @@ class ChannelsController extends RecordsController
         if ($input['schedule'] !== '') {
             if (session('auth.logged_in') && (!auth_can('catalog.products.create') || !auth_can('catalog.products.update'))) {
                 $errors['schedule'] = $this->text('schedule_denied');
+            } elseif (!Schedule::isAllowed()) {
+                $errors['schedule'] = $this->text('schedule_plan');
             }
             foreach (['schedule_hour' => ['day', 'week'], 'schedule_day' => ['week']] as $name => $when) {
                 if (in_array($input['schedule'], $when, true) && $input[$name] === '') {

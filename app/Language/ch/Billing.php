@@ -20,6 +20,8 @@ return [
     'no_methods' => '尚未配置付款方式。',
     'no_history' => '暂无账单文件。',
     'unlimited' => '无限制',
+    'limit_refused' => '{0}：您的套餐最多允许 {1}。如需更多请更换套餐。',
+    'includes' => '包含',
     'save_contact' => '保存账单联系人',
     'company_details' => '企业资料',
     'security' => '安全',

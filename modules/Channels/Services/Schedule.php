@@ -14,6 +14,16 @@ final class Schedule
     /** Connections that the server can read alone. */
     public const CONNECTIONS = ['api_json', 'api_xml', 'mssql'];
 
+    /** Whether the plan of the company includes imports without anyone asking for them. */
+    public static function isAllowed(): bool
+    {
+        return db_connect()
+            ->table('clients c')
+            ->join('plans p', 'p.id = c.plan_id')
+            ->where(['c.id' => (int) current_tenant_id(), 'p.has_automation' => 1])
+            ->countAllResults() > 0;
+    }
+
     /** @param array $channel schedule, schedule_hour and schedule_day @return string|null In the time zone of the application */
     public static function next(array $channel, ?DateTimeImmutable $now = null): ?string
     {

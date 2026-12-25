@@ -152,4 +152,5 @@ return [
     'schedule_stopped' => 'The automatic tasks are stopped on the server. Contact support.',
     'setup_channel' => 'Connect a channel',
     'setup_channel_help' => 'Bring your products from Excel, an API or your ERP.',
+    'schedule_plan' => 'Your plan does not include automatic imports.',
 ];

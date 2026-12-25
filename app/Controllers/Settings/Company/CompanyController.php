@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\Settings\Company\SettingsCompanyModel;
 use App\Models\Clients\ClientsModel;
 use App\Models\Plans\PlansModel;
+use App\Services\Plans\PlanLimits;
 use App\Services\Platform\CompanyDetails;
 use App\Services\Files\FileException;
 
@@ -231,6 +232,17 @@ class CompanyController extends BaseController
             'usage' => (new \App\Services\PlanUsageService())->forClient($this->tenantId, $plan ?: []),
             'billingCompany' => $this->SettingsCompanyModel->where('client_id', $this->tenantId)->first() ?? [],
             'title' => lang('Admin/SettingsNavigation.plan_title'),
+            'planLimits' => array_map(
+                static fn (array $other): string => PlanLimits::text($other, service('modules')->byPlan()[(int) $other['id']] ?? []),
+                array_column((new PlansModel())->findAll(), null, 'id'),
+            ),
+            'planModules' => array_map(
+                static fn (array $keys): array => array_values(array_map(
+                    static fn (\App\Modules\Module $module): string => $module->name(),
+                    array_intersect_key(service('modules')->all(), array_flip($keys)),
+                )),
+                service('modules')->byPlan(),
+            ),
             'upgradePlans' => (new \App\Services\PlanUpgradeService())->available($plan ?: null),
             'billingHistory' => $billingHistory,
         ]);

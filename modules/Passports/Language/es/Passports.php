@@ -182,4 +182,5 @@ return [
     'setup_passport' => 'Publicar el primer pasaporte',
     'setup_passport_help' => 'Una vez publicado, imprima la etiqueta con el código QR.',
     'status' => 'Estado',
+    'limit_passports' => 'Pasaportes (códigos QR)',
 ];

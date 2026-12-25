@@ -5,6 +5,7 @@ namespace Modules\Catalog\Controllers;
 use App\Controllers\BaseController;
 use App\Controllers\Concerns\AnswersForms;
 use App\Services\Files\FileException;
+use App\Services\Plans\PlanLimits;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Modules\Catalog\Models\PhotoModel;
 use Modules\Catalog\Models\ProductModel;
@@ -38,6 +39,10 @@ class PhotosController extends BaseController
         $photos = Photos::of([$product])[$product] ?? [];
         if (count($photos) + count($files) > self::MAX) {
             return $this->refuse($page, lang('Catalog.too_many_photos', [self::MAX]));
+        }
+        $refused = PlanLimits::refuses(PhotoModel::class, count($files));
+        if ($refused !== null) {
+            return $this->refuse($page, $refused);
         }
         $position = (int) (end($photos)['position'] ?? 0);
         $wrong = [];

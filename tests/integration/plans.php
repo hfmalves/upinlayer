@@ -31,6 +31,9 @@ $mailer = new class () {
 };
 Config\Services::injectMock('emailTemplate', $mailer);
 Config\Database::seeder()->call(App\Database\Seeds\BaseSeeder::class);
+// The records of the modules are tested in limits.php.
+$db->table('plan_modules')->emptyTable();
+service('modules')->reset();
 $planId = (int) $db->table('plans')->where('slug', 'starter')->get()->getRowArray()['id'];
 $account = (new TenantProvisioner($db))->create(
     ['name' => 'First', 'plan_id' => $planId],
@@ -199,7 +202,7 @@ check(
 );
 $log = $db->table('audit_logs')->where('entity', 'plans')->orderBy('id', 'DESC')->get()->getRowArray();
 $changes = json_decode($log['changes'], true);
-check($changes['price_monthly'] === ['9.00', '12.50'] && !isset($changes['name']), 'Plan change was not recorded.');
+check($changes['price_monthly'] === ['29.00', '12.50'] && !isset($changes['name']), 'Plan change was not recorded.');
 model(UsersModel::class)->insert([
     'client_id' => $account['client_id'],
     'name' => 'Extra',

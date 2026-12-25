@@ -39,11 +39,15 @@
                     </div>
                     <div class="col-6">
                         <div class="rounded-3 bg-body-tertiary p-3 h-100">
-                            <i class="bi bi-hdd text-primary" aria-hidden="true"></i><strong class="d-block fs-5 mt-1"><?= esc($plan['max_storage_mb'] ?? '—') ?> <small>MB</small></strong><small class="ah-muted"><?= esc(lang('Admin/SettingsNavigation.limit_storage')) ?></small>
+                            <i class="bi bi-hdd text-primary" aria-hidden="true"></i><strong class="d-block fs-5 mt-1"><?= esc($plan ? platform_storage((int) $plan['max_storage_mb']) : '—') ?></strong><small class="ah-muted"><?= esc(lang('Admin/SettingsNavigation.limit_storage')) ?></small>
                         </div>
                     </div>
                 </div>
-                <?php $features = array_filter(['has_api_access'=>'api','has_automation'=>'automation','has_priority_support'=>'priority_support','has_custom_domain'=>'custom_domain'], static fn($key) => !empty($plan[$key]), ARRAY_FILTER_USE_KEY); ?>
+                <?php $includes = static fn (int $id): string => empty($planModules[$id]) ? '' : ' · ' . $planLimits[$id] . ' · ' . lang('Billing.includes') . ': ' . implode(', ', $planModules[$id]); ?>
+                <?php if (!empty($plan) && !empty($planModules[(int) $plan['id']])): ?>
+                    <p class="small mb-3"><strong><?= esc(lang('Billing.includes')) ?>:</strong> <?= esc(implode(', ', $planModules[(int) $plan['id']])) ?></p>
+                <?php endif ?>
+                <?php $features = array_filter(['has_automation'=>'automation','has_priority_support'=>'priority_support','has_custom_domain'=>'custom_domain'], static fn($key) => !empty($plan[$key]), ARRAY_FILTER_USE_KEY); ?>
                 <?php if ($features): ?>
                     <div class="d-flex flex-wrap gap-2 small mb-3">
                         <?php foreach ($features as $label): ?>
@@ -86,37 +90,39 @@
             <div class="card-body">
                 <?php
                 $decimal = service('request')->getLocale() === 'en' ? '.' : ',';
-                $usageSize = static fn(int $bytes): string => $bytes >= 1048576 || $bytes === 0
+                $usageSize = static fn(int $bytes): string => $bytes >= 1073741824 ? platform_storage(intdiv($bytes, 1048576)) : ($bytes >= 1048576 || $bytes === 0
                     ? preg_replace('~[.,]0$~', '', number_format($bytes / 1048576, 1, $decimal, '')) . ' MB'
-                    : max(1, (int) round($bytes / 1024)) . ' KB';
-                $usageItems = ['users' => [lang('Admin/SettingsNavigation.limit_users'), 'strval'], 'storage' => [lang('Admin/SettingsNavigation.limit_storage'), $usageSize]];
+                    : max(1, (int) round($bytes / 1024)) . ' KB');
+                $usageItems = [
+                    'users' => ['name' => lang('Admin/SettingsNavigation.limit_users'), 'icon' => 'bi-people'],
+                    'storage' => ['name' => lang('Admin/SettingsNavigation.limit_storage'), 'icon' => 'bi-hdd', 'format' => $usageSize],
+                ] + \App\Services\Plans\PlanLimits::kinds();
+                $usageTones = ['ok' => 'primary', 'near' => 'warning', 'reached' => 'danger'];
                 ?>
                 <div class="row g-3">
-                    <?php foreach ($usageItems as $key => [$label, $format]): $metric = $usage[$key];
+                    <?php foreach ($usage as $key => $metric): $item = $usageItems[$key];
+                    $format = $item['format'] ?? static fn (int $value): string => number_format($value, 0, '', ' ');
                     $percent = $metric['percent'];
                     $display = $percent === null ? '' : ($percent > 0 && $percent < 1 ? '<1%' : round($percent) . '%');
-                    $summary = lang('Billing.usage_of', [$format($metric['used']), $metric['limit'] > 0 ? $format($metric['limit']) : lang('Billing.unlimited')]); ?>
-                    <div class="col-sm-6 text-center">
-                        <?php if ($percent !== null): ?>
-                            <div
-                                role="img"
-                                aria-label="<?= esc($label . ': ' . $display, 'attr') ?>"
-                                style="min-height: 210px"
-                                data-usage-chart
-                                data-percent="<?= esc($percent, 'attr') ?>"
-                                data-display="<?= esc($display, 'attr') ?>"
-                                data-label="<?= esc($label, 'attr') ?>"
-                                data-state="<?= esc($metric['state'], 'attr') ?>"
-                            ></div>
-                        <?php else: ?>
-                            <p class="small ah-muted mb-1"><?= esc($label) ?></p>
-                        <?php endif ?>
-                        <strong class="d-block"><?= esc($summary) ?></strong>
-                        <?php if ($metric['state'] !== 'ok'): ?>
-                            <span
-                                class="badge rounded-pill ah-tag ah-tag-<?= $metric['state'] === 'reached' ? 'danger' : 'warning' ?> mt-2"
-                            ><?= esc(lang('Billing.limit_' . $metric['state'])) ?></span>
-                        <?php endif ?>
+                    $tone = $usageTones[$metric['state']]; ?>
+                    <div class="col-sm-6 col-xxl-4" data-usage="<?= esc($key, 'attr') ?>">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi <?= esc($item['icon'], 'attr') ?> text-<?= $tone ?>" aria-hidden="true"></i>
+                                <strong class="flex-grow-1"><?= esc($item['name']) ?></strong>
+                                <?php if ($metric['state'] !== 'ok'): ?>
+                                    <span class="badge rounded-pill ah-tag ah-tag-<?= $tone ?>"><?= esc(lang('Billing.limit_' . $metric['state'])) ?></span>
+                                <?php else: ?>
+                                    <span class="small ah-muted"><?= esc($display) ?></span>
+                                <?php endif ?>
+                            </div>
+                            <?php if ($percent !== null): ?>
+                                <div class="progress mb-2" role="progressbar" aria-label="<?= esc($item['name'], 'attr') ?>" aria-valuenow="<?= min(100, (int) round($percent)) ?>" aria-valuemin="0" aria-valuemax="100" style="height: .5rem">
+                                    <div class="progress-bar bg-<?= $tone ?>" style="width: <?= min(100, max($metric['used'] > 0 ? 1 : 0, $percent)) ?>%"></div>
+                                </div>
+                            <?php endif ?>
+                            <span class="small"><?= esc(lang('Billing.usage_of', [$format($metric['used']), $metric['limit'] > 0 ? $format($metric['limit']) : lang('Billing.unlimited')])) ?></span>
+                        </div>
                     </div>
                     <?php endforeach ?>
                 </div>
@@ -165,7 +171,7 @@
                             <span><?= esc(lang('Billing.plan')) ?></span>
                             <select class="form-select" name="plan_id">
                                 <?php if ($plan): ?>
-                                    <?php $currentQuote = number_format((float) ($plan['price_monthly'] ?? 0), 2, service('request')->getLocale() === 'en' ? '.' : ',', service('request')->getLocale() === 'en' ? ',' : '.').' '.($plan['currency'] ?? 'EUR').' '.lang('Billing.per_month').' · '.((int) ($plan['max_users'] ?? 0) > 0 ? $plan['max_users'] : lang('Billing.unlimited')).' '.lang('Admin/SettingsNavigation.limit_users').' · '.($plan['max_storage_mb'] ?? 0).' MB'; ?>
+                                    <?php $currentQuote = number_format((float) ($plan['price_monthly'] ?? 0), 2, service('request')->getLocale() === 'en' ? '.' : ',', service('request')->getLocale() === 'en' ? ',' : '.').' '.($plan['currency'] ?? 'EUR').' '.lang('Billing.per_month').' · '.((int) ($plan['max_users'] ?? 0) > 0 ? $plan['max_users'] : lang('Billing.unlimited')).' '.lang('Admin/SettingsNavigation.limit_users').' · '.platform_storage((int) $plan['max_storage_mb']).$includes((int) $plan['id']); ?>
                                     <option
                                         value="<?= (int) $plan['id'] ?>"
                                         data-current-plan
@@ -178,7 +184,7 @@
                                     <option value=""><?= esc(lang('Billing.choose_plan')) ?></option>
                                 <?php endif ?>
                                 <?php foreach ($upgradePlans as $upgrade): ?>
-                                    <?php $quote = number_format((float) $upgrade['price_monthly'], 2, service('request')->getLocale() === 'en' ? '.' : ',', service('request')->getLocale() === 'en' ? ',' : '.').' '.$upgrade['currency'].' '.lang('Billing.per_month').' · '.((int) $upgrade['max_users'] > 0 ? $upgrade['max_users'] : lang('Billing.unlimited')).' '.lang('Admin/SettingsNavigation.limit_users').' · '.$upgrade['max_storage_mb'].' MB'; ?>
+                                    <?php $quote = number_format((float) $upgrade['price_monthly'], 2, service('request')->getLocale() === 'en' ? '.' : ',', service('request')->getLocale() === 'en' ? ',' : '.').' '.$upgrade['currency'].' '.lang('Billing.per_month').' · '.((int) $upgrade['max_users'] > 0 ? $upgrade['max_users'] : lang('Billing.unlimited')).' '.lang('Admin/SettingsNavigation.limit_users').' · '.platform_storage((int) $upgrade['max_storage_mb']).$includes((int) $upgrade['id']); ?>
                                     <option value="<?= (int) $upgrade['id'] ?>" data-quote="<?= esc($quote, 'attr') ?>">
                                         <?= esc($upgrade['name']) ?>
                                     </option>
@@ -209,8 +215,6 @@
 
 <?= $this->endSection() ?>
 <?= $this->section('scripts') ?>
-<script src="<?= base_url('vendor/apexcharts/dist/apexcharts.min.js') ?>"></script>
-<script src="<?= base_url('assets/base/js/plan-usage.js') ?>?v=1"></script>
 <script src="<?= base_url('assets/base/js/billing-history.js') ?>?v=3"></script>
 <script src="<?= base_url('assets/base/js/plan-upgrade.js') ?>?v=3"></script>
 <?= $this->endSection() ?>

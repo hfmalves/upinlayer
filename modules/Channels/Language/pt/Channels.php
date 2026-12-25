@@ -152,4 +152,5 @@ return [
     'schedule_stopped' => 'As tarefas automáticas estão paradas no servidor. Fale com o suporte.',
     'setup_channel' => 'Ligar um canal',
     'setup_channel_help' => 'Traga os artigos de um Excel, de uma API ou do seu ERP.',
+    'schedule_plan' => 'O seu plano não inclui importações automáticas.',
 ];

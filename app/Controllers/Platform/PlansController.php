@@ -5,12 +5,13 @@ namespace App\Controllers\Platform;
 use App\Models\Clients\ClientsModel;
 use App\Models\Plans\PlansModel;
 use App\Services\PlanUsageService;
+use App\Services\Plans\PlanLimits;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 /** Prices, limits and modules of each plan. */
 class PlansController extends PlatformController
 {
-    private const FEATURES = ['has_custom_domain', 'has_api_access', 'has_automation', 'has_priority_support'];
+    private const FEATURES = ['has_custom_domain', 'has_automation', 'has_priority_support'];
 
     public function index()
     {
@@ -37,6 +38,8 @@ class PlansController extends PlatformController
             'title' => $plan['name'],
             'plan' => $plan,
             'features' => self::FEATURES,
+            'kinds' => PlanLimits::kinds(),
+            'limits' => PlanLimits::of($plan),
             'companies' => model(ClientsModel::class)->where('plan_id', $id)->where('deleted_at', null)->countAllResults(),
         ]);
     }
@@ -70,6 +73,20 @@ class PlansController extends PlatformController
 
             return $this->refuse($page, implode(' ', $errors), $input, $errors);
         }
+        $limits = PlanLimits::of($plan);
+        $posted = $this->request->getPost('limits');
+        $errors = [];
+        foreach (is_array($posted) ? array_intersect_key($posted, PlanLimits::kinds()) : [] as $kind => $value) {
+            if (!is_string($value) || !preg_match('/\A\d{1,8}\z/', $value)) {
+                $errors["limits[{$kind}]"] = lang('Common.check_field', [PlanLimits::kinds()[$kind]['name']]);
+                continue;
+            }
+            $limits[$kind] = (int) $value;
+        }
+        if ($errors) {
+            return $this->refuse($page, implode(' ', $errors), $input, $errors);
+        }
+        $input['limits'] = json_encode($limits);
         if (!$input['is_active'] && $this->isLastActive($id)) {
             return $this->refuse($page, lang('Platform.last_active_plan'), $input);
         }
@@ -81,7 +98,7 @@ class PlansController extends PlatformController
         if (!model(PlansModel::class)->update($id, $input)) {
             return $this->refuse($page, lang('Platform.save_error'), $input);
         }
-        $changes = service('audit')->diff($plan, $input);
+        $changes = service('audit')->diff(['limits' => PlanLimits::text($plan)] + $plan, ['limits' => PlanLimits::text($input)] + $input);
         if ($changes) {
             service('audit')->record('update', 'plans', $id, $changes, $input['name']);
         }

@@ -5,6 +5,7 @@ namespace Modules\Catalog\Controllers;
 use App\Controllers\BaseController;
 use App\Controllers\Concerns\AnswersForms;
 use App\Models\TenantModel;
+use App\Services\Plans\PlanLimits;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\IncomingRequest;
@@ -294,6 +295,11 @@ abstract class RecordsController extends BaseController
         $errors = $this->errors($input) ?: $this->repeated($input, $id, $parent);
         if ($errors !== []) {
             return ['id' => $id, 'input' => $input, 'errors' => $errors];
+        }
+        // Forms, imports and the API all pass here.
+        $refused = $id === null ? PlanLimits::refuses(static::MODEL) : null;
+        if ($refused !== null) {
+            return ['id' => null, 'input' => $input, 'errors' => ['' => $refused]];
         }
         $separate = array_filter($this->everything(), static fn (array $field): bool => !empty($field['separate']));
         $row = array_diff_key($input, $separate);

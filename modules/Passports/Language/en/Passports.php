@@ -182,4 +182,5 @@ return [
     'setup_passport' => 'Publish the first passport',
     'setup_passport_help' => 'Once published, print the label with the QR code.',
     'status' => 'Status',
+    'limit_passports' => 'Passports (QR codes)',
 ];

@@ -72,6 +72,9 @@ check($tables === $expected, 'Fresh installation has unexpected or missing table
 
 $seeder = Config\Database::seeder();
 $seeder->call(App\Database\Seeds\MainSeeder::class);
+// The base is tested without modules.
+$db->table('plan_modules')->emptyTable();
+service('modules')->reset();
 check($db->table('clients')->countAllResults() === 2, 'Expected two isolated demo companies.');
 check($db->table('users')->countAllResults() === 6, 'Expected owner, administrator and viewer for each company.');
 check(
@@ -343,7 +346,7 @@ service('request')->setLocale('pt');
 
 // Usage counts only the company's own users and files.
 check(
-    str_contains($billingOutput, 'id="plan-usage"') && substr_count($billingOutput, 'data-usage-chart') === 2,
+    str_contains($billingOutput, 'id="plan-usage"') && substr_count($billingOutput, 'data-usage=') === 2,
     'Usage charts are missing.',
 );
 $usageRoot = sys_get_temp_dir() . '/condolayer-usage-' . bin2hex(random_bytes(6));
@@ -385,10 +388,10 @@ check(
 $inactivePlan = $allUpgradePlans['enterprise'];
 $inactivePlan['is_active'] = 0;
 check(!$upgradeService->canChange($allUpgradePlans['pro'], $inactivePlan), 'Inactive plan is eligible.');
-$upgradeService->upgrade($upgradeClientId, (int) $allUpgradePlans['business']['id']);
+$upgradeService->upgrade($upgradeClientId, (int) $allUpgradePlans['pro']['id']);
 check(
     (int) $db->table('clients')->where('id', $upgradeClientId)->get()->getRowArray()['plan_id'] ===
-        (int) $allUpgradePlans['business']['id'],
+        (int) $allUpgradePlans['pro']['id'],
     'Upgrade was not persisted.',
 );
 $upgradeService->upgrade($upgradeClientId, (int) $allUpgradePlans['starter']['id']);

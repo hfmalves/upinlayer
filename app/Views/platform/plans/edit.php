@@ -101,6 +101,22 @@ $required = ' <span class="text-danger" aria-hidden="true">*</span>';
                                 </label>
                             </div>
                         <?php endforeach ?>
+                        <?php foreach ($kinds as $kind => ['name' => $name, 'icon' => $icon]): ?>
+                            <div class="col-md-6">
+                                <label class="ah-field">
+                                    <span><i class="bi <?= esc($icon, 'attr') ?>" aria-hidden="true"></i> <?= esc($name) ?></span>
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        name="limits[<?= esc($kind, 'attr') ?>]"
+                                        min="0"
+                                        max="99999999"
+                                        step="1"
+                                        value="<?= (int) $limits[$kind] ?>"
+                                    >
+                                </label>
+                            </div>
+                        <?php endforeach ?>
                         <?php foreach ($features as $field): ?>
                             <div class="col-md-6">
                                 <label class="form-check form-switch mb-0">

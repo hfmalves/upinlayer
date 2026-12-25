@@ -26,6 +26,7 @@ Config\Services::injectMock('encrypter', (new CodeIgniter\Encryption\Encryption(
 Config\Database::seeder()->call(App\Database\Seeds\BaseSeeder::class);
 $plans = array_column($db->table('plans')->get()->getResultArray(), 'id', 'slug');
 service('modules')->savePlan((int) $plans['free'], ['catalog', 'channels']);
+$db->table('plans')->update(['has_automation' => 1, 'limits' => null]);
 service('modules')->savePlan((int) $plans['starter'], ['channels']);
 $provisioner = new TenantProvisioner($db);
 $company = static fn (string $name, string $plan = 'free'): array => $provisioner->create(

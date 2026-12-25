@@ -20,6 +20,8 @@ return [
     'no_methods' => 'No payment methods configured.',
     'no_history' => 'No billing documents yet.',
     'unlimited' => 'Unlimited',
+    'limit_refused' => '{0}: your plan allows up to {1}. Change plan to create more.',
+    'includes' => 'Includes',
     'save_contact' => 'Save billing contact',
     'company_details' => 'Company details',
     'security' => 'Security',

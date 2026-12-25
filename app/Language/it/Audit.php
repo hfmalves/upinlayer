@@ -122,6 +122,7 @@ return [
         'max_storage_mb' => 'Archiviazione (MB)',
         'has_custom_domain' => 'Dominio personalizzato',
         'has_api_access' => 'Accesso API',
+        'limits' => 'Limiti',
         'has_automation' => 'Automazione',
         'has_priority_support' => 'Supporto prioritario',
         'currency' => 'Valuta',

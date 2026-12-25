@@ -15,6 +15,9 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\Files\UploadedFile;
 
 Config\Database::seeder()->call(App\Database\Seeds\BaseSeeder::class);
+// The records of the modules are tested in limits.php.
+$db->table('plan_modules')->emptyTable();
+service('modules')->reset();
 $planId = (int) $db->table('plans')->where('slug', 'starter')->get()->getRowArray()['id'];
 $create = static fn (string $name): array => (new TenantProvisioner($db))->create(
     ['name' => $name, 'plan_id' => $planId],

@@ -28,6 +28,7 @@
                             <td style="min-width: 10rem">
                                 <a class="fw-semibold" href="<?= $url ?>"><?= esc($plan['name']) ?></a>
                                 <small class="d-block ah-muted"><?= esc($plan['description'] ?? '') ?></small>
+                                <small class="d-block mt-1"><?= esc(\App\Services\Plans\PlanLimits::text($plan, $enabled[(int) $plan['id']] ?? [])) ?></small>
                             </td>
                             <td class="text-nowrap">
                                 <?= esc(platform_money($plan['price_monthly'], $plan['currency'])) ?>
@@ -35,9 +36,9 @@
                             <td class="text-nowrap">
                                 <?= esc(platform_money($plan['price_yearly'], $plan['currency'])) ?>
                             </td>
-                            <?php foreach (['max_users' => '', 'max_storage_mb' => ' MB'] as $limit => $unit): ?>
+                            <?php foreach ([(int) $plan['max_users'] ?: lang('Billing.unlimited'), platform_storage((int) $plan['max_storage_mb'])] as $limit): ?>
                                 <td class="text-nowrap">
-                                    <?= (int) $plan[$limit] > 0 ? (int) $plan[$limit] . $unit : esc(lang('Billing.unlimited')) ?>
+                                    <?= esc((string) $limit) ?>
                                 </td>
                             <?php endforeach ?>
                             <td>

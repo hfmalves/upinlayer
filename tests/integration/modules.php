@@ -46,6 +46,9 @@ foreach ($files as $file) {
 
 // Companies that existed before the module was installed.
 Config\Database::seeder()->call(App\Database\Seeds\BaseSeeder::class);
+// The base is tested without modules.
+$db->table('plan_modules')->emptyTable();
+service('modules')->reset();
 $plans = array_column($db->table('plans')->get()->getResultArray(), 'id', 'slug');
 $provisioner = new TenantProvisioner($db);
 $first = $provisioner->create(

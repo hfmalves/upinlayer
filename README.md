@@ -156,6 +156,10 @@ Um canal com API ou ERP pode importar sozinho de hora a hora, todos os dias ou t
 
 O módulo **API** funciona nos dois sentidos: os outros sistemas leem os artigos e os passaportes, e enviam artigos. Cada sistema tem a sua chave, criada em `/api/keys` e mostrada só uma vez. A explicação para programadores está em `/api/docs`, com os campos de cada empresa.
 
+## Planos e limites
+
+Em `/admin/plans` mudam-se preços, módulos e limites de cada plano: utilizadores, espaço, artigos, passaportes (QR codes), fotos, fornecedores e canais. Com 0 não há limite. Ao chegar ao máximo não se cria mais, nem pela API ou pelas importações, mas nada é apagado. Um módulo novo junta os seus limites em `Module::limits()`.
+
 ## Etiquetas
 
 Em **Passaportes → Imprimir etiquetas** escolhem-se vários passaportes, as cópias e o formato (rolo ou folha), e sai uma página pronta para a impressora. Há cinco formatos usuais e cada empresa cria os seus, em milímetros. Na impressora use escala 100% e sem margens.

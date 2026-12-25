@@ -17,8 +17,8 @@ class ImportScheduled implements Job
     public function handle(array $payload): void
     {
         ModuleCompanies::each('channels', static function (array $company): void {
-            // A company that can only read does not receive anything.
-            if (PlanStatus::of($company)->isReadOnly()) {
+            // A company that can only read does not receive anything, and the plan has to include it.
+            if (PlanStatus::of($company)->isReadOnly() || !Schedule::isAllowed()) {
                 return;
             }
             $now = date('Y-m-d H:i:s');

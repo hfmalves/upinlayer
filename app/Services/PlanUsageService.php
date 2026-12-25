@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Clients\ClientsModel;
 use App\Models\Files\FilesModel;
 use App\Models\Plans\PlansModel;
+use App\Services\Plans\PlanLimits;
 
 final class PlanUsageService
 {
@@ -28,13 +29,19 @@ final class PlanUsageService
                     ->countAllResults()
                 : 0;
 
+        $limits = PlanLimits::of($plan);
+        $records = [];
+        foreach ($clientId > 0 ? PlanLimits::used($clientId) : [] as $kind => $used) {
+            $records[$kind] = $this->metric($used, $limits[$kind]);
+        }
+
         return [
             'users' => $this->metric($users, (int) ($plan['max_users'] ?? 0)),
             'storage' => $this->metric(
                 $clientId > 0 ? $this->storageBytes($clientId) : 0,
                 (int) ($plan['max_storage_mb'] ?? 0) * 1048576,
             ),
-        ];
+        ] + $records;
     }
 
     /** Bytes that the plan still allows, or null when it has no limit. */

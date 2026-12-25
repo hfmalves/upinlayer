@@ -24,6 +24,9 @@ class BaseSeeder extends Seeder
             if ($this->db->table('plans')->where('slug', $definition['slug'])->countAllResults()) {
                 continue;
             }
+            $modules = $definition['modules'];
+            unset($definition['modules']);
+            $definition['limits'] = json_encode($definition['limits']);
             $this->db
                 ->table('plans')
                 ->insert(
@@ -35,6 +38,7 @@ class BaseSeeder extends Seeder
                         'updated_at' => $now,
                     ],
                 );
+            service('modules')->savePlan((int) $this->db->insertID(), $modules);
         }
     }
 
@@ -79,67 +83,89 @@ class BaseSeeder extends Seeder
         }
     }
 
+    /** Prices without VAT. A limit of 0 has no limit. */
     protected function planDefinitions(): array
     {
+        $passport = ['catalog', 'traceability', 'evidence', 'passports'];
+
         return [
             [
                 'name' => 'Free',
                 'slug' => 'free',
-                'has_custom_domain' => 0,
-                'description' => 'Plano gratuito para avaliação da plataforma.',
+                'description' => 'Para experimentar: artigos, materiais, provas e os primeiros passaportes.',
                 'price_monthly' => 0,
                 'price_yearly' => 0,
-                'max_users' => 3,
-                'max_storage_mb' => 500,
+                'max_users' => 2,
+                'max_storage_mb' => 250,
+                'has_custom_domain' => 0,
+                'has_automation' => 0,
+                'has_priority_support' => 0,
                 'sort_order' => 1,
+                'limits' => ['catalog.products' => 25, 'passports.passports' => 10, 'catalog.photos' => 50, 'catalog.suppliers' => 5, 'channels.channels' => 1],
+                'modules' => $passport,
             ],
             [
                 'name' => 'Starter',
                 'slug' => 'starter',
-                'has_custom_domain' => 0,
-                'description' => 'Plano inicial para pequenas equipas.',
-                'price_monthly' => 9,
-                'price_yearly' => 90,
+                'description' => 'Para marcas pequenas: importar e exportar artigos em Excel, CSV ou XML.',
+                'price_monthly' => 29,
+                'price_yearly' => 290,
                 'max_users' => 5,
-                'max_storage_mb' => 1500,
+                'max_storage_mb' => 5120,
+                'has_custom_domain' => 0,
+                'has_automation' => 0,
+                'has_priority_support' => 0,
                 'sort_order' => 2,
+                'limits' => ['catalog.products' => 250, 'passports.passports' => 250, 'catalog.photos' => 1000, 'catalog.suppliers' => 25, 'channels.channels' => 2],
+                'modules' => [...$passport, 'channels'],
             ],
             [
                 'name' => 'Pro',
                 'slug' => 'pro',
+                'description' => 'Para equipas: pedidos a fornecedores, importações automáticas e domínio próprio.',
+                'price_monthly' => 79,
+                'price_yearly' => 790,
+                'max_users' => 15,
+                'max_storage_mb' => 25600,
                 'has_custom_domain' => 1,
-                'description' => 'Plano profissional para equipas comerciais.',
-                'price_monthly' => 29,
-                'price_yearly' => 290,
-                'max_users' => 20,
-                'max_storage_mb' => 5000,
+                'has_automation' => 1,
+                'has_priority_support' => 0,
+                'is_featured' => 1,
                 'sort_order' => 3,
+                'limits' => ['catalog.products' => 2000, 'passports.passports' => 5000, 'catalog.photos' => 10000, 'catalog.suppliers' => 150, 'channels.channels' => 5],
+                'modules' => [...$passport, 'channels', 'requests'],
             ],
             [
                 'name' => 'Business',
                 'slug' => 'business',
-                'has_custom_domain' => 1,
-                'description' => 'Plano avançado para equipas.',
-                'price_monthly' => 59,
-                'price_yearly' => 590,
+                'description' => 'Para ligar outros sistemas: tudo o que está no Pro e a API.',
+                'price_monthly' => 199,
+                'price_yearly' => 1990,
                 'max_users' => 50,
-                'max_storage_mb' => 20000,
+                'max_storage_mb' => 102400,
+                'has_custom_domain' => 1,
                 'has_automation' => 1,
+                'has_priority_support' => 0,
+                'has_api_access' => 1,
                 'sort_order' => 4,
+                'limits' => ['catalog.products' => 10000, 'passports.passports' => 50000, 'catalog.photos' => 50000, 'catalog.suppliers' => 1000, 'channels.channels' => 20],
+                'modules' => [...$passport, 'channels', 'requests', 'api'],
             ],
             [
                 'name' => 'Enterprise',
                 'slug' => 'enterprise',
+                'description' => 'Tudo incluído, sem limites e com apoio prioritário.',
+                'price_monthly' => 499,
+                'price_yearly' => 4990,
+                'max_users' => 0,
+                'max_storage_mb' => 0,
                 'has_custom_domain' => 1,
-                'description' => 'Plano completo sem limites operacionais.',
-                'price_monthly' => 99,
-                'price_yearly' => 990,
-                'max_users' => 9999,
-                'max_storage_mb' => 999999,
-                'has_api_access' => 1,
                 'has_automation' => 1,
                 'has_priority_support' => 1,
+                'has_api_access' => 1,
                 'sort_order' => 5,
+                'limits' => ['catalog.products' => 0, 'passports.passports' => 0, 'catalog.photos' => 0, 'catalog.suppliers' => 0, 'channels.channels' => 0],
+                'modules' => [...$passport, 'channels', 'requests', 'api'],
             ],
         ];
     }

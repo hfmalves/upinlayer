@@ -41,13 +41,13 @@ class MainSeeder extends BaseSeeder
                 'name' => 'Empresa Lisboa',
                 'slug' => 'demo-lisboa',
                 'email' => 'lisboa@' . self::DEMO_EMAIL_DOMAIN,
-                'plan_slug' => 'pro',
+                'plan_slug' => 'business',
             ],
             [
                 'name' => 'Empresa Porto',
                 'slug' => 'demo-porto',
                 'email' => 'porto@' . self::DEMO_EMAIL_DOMAIN,
-                'plan_slug' => 'business',
+                'plan_slug' => 'enterprise',
             ],
         ];
     }

@@ -122,6 +122,7 @@ return [
         'max_storage_mb' => 'Storage (MB)',
         'has_custom_domain' => 'Custom domain',
         'has_api_access' => 'API access',
+        'limits' => 'Limits',
         'has_automation' => 'Automation',
         'has_priority_support' => 'Priority support',
         'currency' => 'Currency',

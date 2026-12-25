@@ -38,6 +38,9 @@ register_shutdown_function(static function () use ($root): void {
 });
 
 Config\Database::seeder()->call(App\Database\Seeds\BaseSeeder::class);
+// The records of the modules are tested in limits.php.
+$db->table('plan_modules')->emptyTable();
+service('modules')->reset();
 $plan = $db->table('plans')->where('slug', 'starter')->get()->getRowArray();
 $create = static fn (string $name): array => (new TenantProvisioner($db))->create(
     ['name' => $name, 'plan_id' => (int) $plan['id']],

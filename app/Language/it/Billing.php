@@ -20,6 +20,8 @@ return [
     'no_methods' => 'Nessun metodo di pagamento configurato.',
     'no_history' => 'Nessun documento di fatturazione disponibile.',
     'unlimited' => 'Illimitati',
+    'limit_refused' => '{0}: il suo piano consente fino a {1}. Cambi piano per crearne altri.',
+    'includes' => 'Include',
     'save_contact' => 'Salva contatto di fatturazione',
     'company_details' => 'Dati aziendali',
     'security' => 'Sicurezza',

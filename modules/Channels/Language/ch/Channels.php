@@ -152,4 +152,5 @@ return [
     'schedule_stopped' => '服务器自动任务已停止，请联系支持。',
     'setup_channel' => '连接渠道',
     'setup_channel_help' => '从 Excel、API 或 ERP 导入产品。',
+    'schedule_plan' => '您的套餐不包含自动导入。',
 ];

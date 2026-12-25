@@ -125,7 +125,9 @@ class DemoSeeder extends DemoData
     private function openModules(): void
     {
         $clients = $this->db->table('clients')->select('plan_id')->whereIn('slug', self::COMPANIES)->get()->getResultArray();
-        foreach (array_unique(array_column($clients, 'plan_id')) as $plan) {
+        // A plan that already has modules stays as the platform chose.
+        $plans = array_diff(array_unique(array_column($clients, 'plan_id')), array_keys(service('modules')->byPlan()));
+        foreach ($plans as $plan) {
             foreach (service('modules')->all() as $module) {
                 $this->once('plan_modules', ['plan_id' => $plan, 'module_key' => $module->key()]);
             }

@@ -122,6 +122,7 @@ return [
         'max_storage_mb' => '存储空间 (MB)',
         'has_custom_domain' => '自定义域名',
         'has_api_access' => 'API 访问',
+        'limits' => '限制',
         'has_automation' => '自动化',
         'has_priority_support' => '优先支持',
         'currency' => '货币',

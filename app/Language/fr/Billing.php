@@ -20,6 +20,8 @@ return [
     'no_methods' => 'Aucun moyen de paiement configuré.',
     'no_history' => 'Aucun document de facturation pour le moment.',
     'unlimited' => 'Illimité',
+    'limit_refused' => '{0} : votre formule permet jusqu’à {1}. Changez de formule pour en créer plus.',
+    'includes' => 'Comprend',
     'save_contact' => 'Enregistrer le contact de facturation',
     'company_details' => 'Coordonnées de l’entreprise',
     'security' => 'Sécurité',

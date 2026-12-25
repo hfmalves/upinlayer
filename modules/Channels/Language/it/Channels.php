@@ -152,4 +152,5 @@ return [
     'schedule_stopped' => 'Le attività automatiche sono ferme sul server. Contatti il supporto.',
     'setup_channel' => 'Collegare un canale',
     'setup_channel_help' => 'Porti gli articoli da Excel, da un’API o dal suo ERP.',
+    'schedule_plan' => 'Il suo piano non include le importazioni automatiche.',
 ];
