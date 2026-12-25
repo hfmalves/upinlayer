@@ -3,6 +3,7 @@
 <?= $this->section('content') ?>
 <div id="page-content" data-save-error="<?= esc(lang('Catalog.save_error'), 'attr') ?>">
     <?= view('layouts/partials/page_heading', ['heading' => $title, 'isRoot' => true] + ($parent ? ['parent' => $parent] : []), ['saveData' => false]) ?>
+    <?= $notice ?? '' ?>
     <form method="get" action="<?= $table['url'] ?>" class="d-flex gap-2 mb-3" role="search">
         <input
             type="search"

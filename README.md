@@ -152,6 +152,10 @@ channels.odbcDriver = 'ODBC Driver 18 for SQL Server'
 
 Um canal com API ou ERP pode importar sozinho de hora a hora, todos os dias ou todas as semanas, na hora local da empresa. Depende de `php spark jobs:work` estar agendado no servidor a cada minuto. Se uma importação falhar, quem gere os canais é avisado uma vez, até voltar a correr bem.
 
+## API para outros sistemas
+
+O módulo **API** funciona nos dois sentidos: os outros sistemas leem os artigos e os passaportes, e enviam artigos. Cada sistema tem a sua chave, criada em `/api/keys` e mostrada só uma vez. A explicação para programadores está em `/api/docs`, com os campos de cada empresa.
+
 ## Textos legais
 
 Em `/admin/legal` escrevem-se os termos, a política de privacidade e o acordo de tratamento de dados. Há rascunhos em português e inglês para um advogado rever: enquanto houver pontos entre `[ ]` não é possível publicar. Quando um texto é publicado aparece no rodapé, e o titular de cada empresa é convidado a aceitar os termos e o acordo. Fica guardado quem aceitou, quando e a versão.

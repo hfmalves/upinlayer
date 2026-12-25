@@ -14,8 +14,8 @@ use Modules\Requests\Models\RequestModel;
 use Modules\Requests\Services\SupplierDashboard;
 use Modules\Requests\Services\SupplierLink;
 
-$modules = ['catalog', 'channels', 'evidence', 'passports', 'requests', 'traceability'];
-foreach (array_map(static fn (string $key): string => 'Modules\\' . ucfirst($key), ['catalog', 'channels', 'traceability', 'evidence', 'requests', 'passports']) as $namespace) {
+$modules = ['api', 'catalog', 'channels', 'evidence', 'passports', 'requests', 'traceability'];
+foreach (array_map(static fn (string $key): string => 'Modules\\' . ucfirst($key), ['catalog', 'channels', 'traceability', 'evidence', 'requests', 'passports', 'api']) as $namespace) {
     $runner = new CodeIgniter\Database\MigrationRunner(config(Config\Migrations::class), $db);
     $runner->setNamespace($namespace);
     check($runner->latest(), 'Migration failed: ' . $namespace);
@@ -60,7 +60,7 @@ check($empty === [], 'Tables without records: ' . implode(', ', $empty));
 $changed = array_keys(array_diff_assoc($counts(['client_id' => $real['client_id']], $owned), $before));
 // SettingsSeeder completes the default emails of every company; they are not sample records.
 check(array_diff($changed, ['settings_email_templates']) === [], 'A real company received sample records: ' . implode(', ', $changed));
-$ours = '/^(catalog|channel|trace|evidence|supplier|passport|registry)/';
+$ours = '/^(api|catalog|channel|trace|evidence|supplier|passport|registry)/';
 $companies = array_column($db->table('clients')->like('slug', 'demo-', 'after')->get()->getResultArray(), 'id', 'slug');
 check(count($companies) === 2 && count(preg_grep($ours, $owned)) > 21, 'Unexpected companies or tables.');
 foreach ($companies as $slug => $id) {

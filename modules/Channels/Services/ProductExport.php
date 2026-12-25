@@ -30,7 +30,8 @@ final class ProductExport
     /** @var array<string, array<string, string>> Owner => field => path. */
     private array $paths = ['product' => [], 'variant' => []];
 
-    public function __construct(private readonly array $channel)
+    /** @param list<array{field: string, path: string}>|null $given Instead of the fields of the channel */
+    public function __construct(private readonly array $channel, ?array $given = null)
     {
         $this->catalog = new CatalogFields();
         $this->locale = Translations::locale();
@@ -39,7 +40,7 @@ final class ProductExport
         foreach (model(PriceModel::class, false)->where('channel_id', $channel['id'])->findAll() as $row) {
             $this->prices[(int) $row['product_id']][(int) $row['variant_id']] = $row['price'];
         }
-        foreach (model(FieldModel::class, false)->where('channel_id', $channel['id'])->orderBy('id')->findAll() as $row) {
+        foreach ($given ?? model(FieldModel::class, false)->where('channel_id', $channel['id'])->orderBy('id')->findAll() as $row) {
             if (isset($fields[$row['field']])) {
                 [$owner, $name] = explode('.', $row['field'], 2);
                 $this->paths[$owner][$name] = $row['path'];
@@ -50,14 +51,20 @@ final class ProductExport
         }
     }
 
-    /** @return list<array> One per product, or one per variant when the channel has no list of variants. */
-    public function items(): array
+    /**
+     * @param list<int>|null $ids Only these products, whatever their status; without them, all the active ones
+     *
+     * @return list<array> One per product, or one per variant when the channel has no list of variants.
+     */
+    public function items(?array $ids = null): array
     {
         $items = [];
         $last = 0;
         $tree = model(CategoryModel::class, false)->tree();
         do {
-            $rows = model(ProductModel::class, false)->where(['status' => 'active', 'id >' => $last])->orderBy('id')->findAll(self::BLOCK);
+            $found = model(ProductModel::class, false)->where('id >', $last);
+            $found = $ids === null ? $found->where('status', 'active') : $found->whereIn('id', $ids);
+            $rows = $found->orderBy('id')->findAll(self::BLOCK);
             $products = $this->catalog->products->full($rows);
             $variants = $this->variants(array_column($rows, 'id'));
             $codes = $this->codes(ProductCodeModel::class, 'product_id', array_column($rows, 'id'));
@@ -94,7 +101,8 @@ final class ProductExport
         $nested = (string) $this->channel['variant_path'];
         $items = [];
         foreach ($variants as $variant) {
-            $variant['price'] = $own[(int) $variant['id']] ?? $own[0] ?? $variant['price'] ?? $normal;
+            // Without a channel, only its own price: sent back, the one of the product would become its own.
+            $variant['price'] = $own[(int) $variant['id']] ?? $own[0] ?? $variant['price'] ?? ((int) $this->channel['id'] === 0 ? null : $normal);
             $item = $nested === '' ? $base : [];
             $this->fill($item, 'variant', $variant, $groups);
             $items[] = $item;

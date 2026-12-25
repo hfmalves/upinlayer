@@ -46,7 +46,8 @@ final class Names
                 return (string) $id;
             }
         }
-        if (!isset($this->pending[$field][$plain]) && mb_strlen($name) <= 255) {
+        // Without a channel there is nowhere to keep it.
+        if ($this->channel > 0 && !isset($this->pending[$field][$plain]) && mb_strlen($name) <= 255) {
             model(NameModel::class, false)->insert([
                 'channel_id' => $this->channel,
                 'direction' => 'import',

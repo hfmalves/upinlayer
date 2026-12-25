@@ -41,13 +41,14 @@ final class ProductImport
     private array $seen = [];
     private array $result = ['total' => 0, 'created' => 0, 'updated' => 0, 'failed' => 0, 'errors' => []];
 
-    public function __construct(private readonly array $channel)
+    /** @param list<array{field: string, path: string}>|null $given Instead of the fields of the channel */
+    public function __construct(private readonly array $channel, ?array $given = null)
     {
         $this->catalog = new CatalogFields();
         $this->locale = Translations::locale();
         $fields = $this->catalog->all();
         $this->names = new Names((int) $channel['id']);
-        foreach (model(FieldModel::class, false)->where('channel_id', $channel['id'])->findAll() as $row) {
+        foreach ($given ?? model(FieldModel::class, false)->where('channel_id', $channel['id'])->findAll() as $row) {
             if (isset($fields[$row['field']]) && empty($fields[$row['field']]['export'])) {
                 [$owner, $name] = explode('.', $row['field'], 2);
                 $this->paths[$owner][$name] = $row['path'];
