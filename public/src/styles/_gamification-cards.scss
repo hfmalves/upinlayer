@@ -1,0 +1,202 @@
+.ah-gamification-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+.ah-gamification-card {
+  --reward-padding: clamp(1rem, 2.3vw, 1.75rem);
+  padding: var(--reward-padding);
+  min-inline-size: 0;
+}
+.ah-gamification-card h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+.ah-gamification-sales {
+  grid-column: span 7;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, 0.63fr);
+  align-items: center;
+  gap: 0.55rem;
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(125deg, #142a50, color-mix(in srgb, var(--ah-brand) 58%, #162a51));
+}
+.ah-gamification-sales h2 {
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+}
+.ah-gamification-sales-copy {
+  position: relative;
+  z-index: 1;
+  min-inline-size: 0;
+}
+.ah-gamification-period {
+  margin: 0.28rem 0 0.9rem;
+  font-size: 0.85rem;
+  color: #dbe6f8;
+}
+.ah-gamification-reading {
+  display: grid;
+  gap: 0.12rem;
+}
+.ah-gamification-reading strong {
+  font-size: clamp(1.75rem, 4vw, 3.12rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  font-weight: 790;
+}
+.ah-gamification-reading span,
+.ah-gamification-goal span {
+  color: #e5edfa;
+  font-size: 0.83rem;
+}
+.ah-gamification-goal {
+  margin-block: 0.8rem 1rem;
+}
+.ah-gamification-goal progress {
+  display: block;
+  appearance: none;
+  inline-size: min(100%, 20rem);
+  block-size: 0.45rem;
+  margin-block-end: 0.28rem;
+  border: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff3;
+}
+.ah-gamification-goal progress::-webkit-progress-bar {
+  background: #fff3;
+}
+.ah-gamification-goal progress::-webkit-progress-value {
+  background: #d6e7ff;
+  border-radius: 1rem;
+}
+.ah-gamification-goal progress::-moz-progress-bar {
+  background: #d6e7ff;
+  border-radius: 1rem;
+}
+.ah-gamification-sales .btn {
+  --bs-btn-color: #162e56;
+}
+.ah-gamification-sales .btn i,
+.ah-gamification-plan .btn i {
+  margin-inline-start: 0.17rem;
+}
+.ah-gamification-trophy {
+  display: block;
+  justify-self: end;
+  inline-size: min(100%, 14rem);
+  block-size: auto;
+}
+
+.ah-gamification-plan {
+  grid-column: span 5;
+  display: flex;
+  gap: 0.95rem;
+  background: var(--ah-soft);
+}
+.ah-gamification-plan-heading,
+.ah-gamification-badge-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+.ah-gamification-plan-heading {
+  justify-content: space-between;
+}
+.ah-gamification-plan-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.45rem;
+  block-size: 2.45rem;
+  border-radius: 0.7rem;
+  background: var(--ah-surface);
+  color: var(--ah-brand-strong);
+}
+.ah-gamification-plan-price {
+  display: grid;
+  gap: 0.15rem;
+}
+.ah-gamification-plan-price span {
+  color: var(--ah-brand-strong);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.ah-gamification-plan-price strong {
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+.ah-gamification-plan-price small {
+  color: var(--ah-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ah-gamification-plan-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+.ah-gamification-plan-features > div {
+  padding: 0.58rem 0.65rem;
+  border-radius: 0.55rem;
+  background: var(--ah-surface);
+  border: 1px solid var(--ah-stroke);
+}
+.ah-gamification-plan-features dt {
+  color: var(--ah-muted);
+  font-size: 0.77rem;
+  font-weight: 620;
+}
+.ah-gamification-plan-features dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 730;
+}
+
+.ah-gamification-badge {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.3rem);
+}
+.ah-gamification-medal {
+  --medal-color: var(--ah-brand);
+  display: grid;
+  place-items: center;
+  inline-size: clamp(3.1rem, 6.2vw, 5.1rem);
+  aspect-ratio: 1;
+  border: 0.3rem solid var(--ah-surface);
+  border-radius: 50%;
+  outline: 1px solid color-mix(in srgb, var(--medal-color) 38%, var(--ah-stroke));
+  color: color-mix(in srgb, var(--medal-color) 74%, var(--ah-ink));
+  background: color-mix(in srgb, var(--medal-color) 12%, var(--ah-surface));
+  font-size: clamp(1.25rem, 3vw, 2.15rem);
+}
+.ah-gamification-badge-teal .ah-gamification-medal {
+  --medal-color: var(--bs-success);
+}
+.ah-gamification-badge-copy p {
+  color: var(--ah-muted);
+  margin: 0.4rem 0 0.75rem;
+  font-size: 0.86rem;
+}
+@media (max-width: 991.98px) {
+  .ah-gamification-sales,
+  .ah-gamification-plan {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 575.98px) {
+  .ah-gamification-badge {
+    grid-column: 1 / -1;
+  }
+  .ah-gamification-sales {
+    grid-template-columns: minmax(0, 1fr) minmax(4.2rem, 0.44fr);
+  }
+}

@@ -1,0 +1,72 @@
+<?php
+
+namespace Modules\{Name}\Controllers;
+
+use App\Controllers\BaseController;
+use App\Controllers\Concerns\AnswersForms;
+use Modules\{Name}\Models\ItemModel;
+
+/** List with modals to create, edit and delete. The forms are sent in the background by background-forms.js. */
+class ItemsController extends BaseController
+{
+    use AnswersForms;
+
+    private const PAGE = '{path}';
+
+    public function index()
+    {
+        $items = model(ItemModel::class);
+
+        return view('Modules\{Name}\Views\items', [
+            'title' => lang('{Name}.items'),
+            'items' => $items->orderBy('name')->paginate(20),
+            'pager' => $items->pager,
+        ]);
+    }
+
+    public function store()
+    {
+        return $this->save();
+    }
+
+    public function update(int $id)
+    {
+        // The model only finds records of the current company.
+        if (!model(ItemModel::class)->find($id)) {
+            return $this->refuse(self::PAGE, lang('{Name}.not_found'));
+        }
+
+        return $this->save($id);
+    }
+
+    public function delete(int $id)
+    {
+        $items = model(ItemModel::class);
+        if (!$items->find($id)) {
+            return $this->refuse(self::PAGE, lang('{Name}.not_found'));
+        }
+        if (!$items->delete($id)) {
+            return $this->refuse(self::PAGE, lang('{Name}.save_error'));
+        }
+
+        return $this->done(self::PAGE, lang('{Name}.deleted'));
+    }
+
+    private function save(?int $id = null)
+    {
+        $name = $this->request->getPost('name');
+        $input = ['name' => is_string($name) ? trim($name) : ''];
+        if (!$this->validateData($input, ['name' => 'required|max_length[150]'])) {
+            // One label for each field of the rules. The message appears under the field.
+            $errors = $this->fieldErrors(['name' => '{Name}.item_name']);
+
+            return $this->refuse(self::PAGE, implode(' ', $errors), $input, $errors);
+        }
+        $items = model(ItemModel::class);
+        $saved = $id === null ? $items->insert($input) : $items->update($id, $input);
+
+        return $saved
+            ? $this->done(self::PAGE, lang('{Name}.saved'))
+            : $this->refuse(self::PAGE, lang('{Name}.save_error'), $input);
+    }
+}

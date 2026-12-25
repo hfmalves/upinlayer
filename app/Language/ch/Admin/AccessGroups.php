@@ -1,0 +1,20 @@
+<?php
+return ['ui' => [
+    'empty' => '尚无访问组。',
+    'no_description' => '无描述。',
+    'member' => '位用户',
+    'members' => '位用户',
+    'edit' => '编辑',
+    'edit_group' => '编辑组',
+    'cancel' => '取消',
+    'has_members' => '该组中仍有用户。请先将其移至其他组，再删除该组。',
+    'delete_help' => '该组及其权限将被删除，此操作无法撤销。',
+    'allowed' => '已允许',
+    'all' => '全部允许',
+    'summary' => '组摘要',
+    'back' => '返回组列表',
+    'name_used' => '已存在同名的组。',
+    'created' => '组已创建。',
+    'deleted' => '组已删除。',
+    'system_locked' => '系统组无法删除。',
+]];

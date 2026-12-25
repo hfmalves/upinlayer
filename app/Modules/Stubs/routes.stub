@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * Sign-in and the plan of the company are checked automatically for every controller of the module.
+ * Each route only adds its permission, and csrf when it changes data.
+ *
+ * @var CodeIgniter\Router\RouteCollection $routes
+ */
+$routes->group('{path}', ['namespace' => 'Modules\{Name}\Controllers'], static function ($routes) {
+    $routes->get('/', 'ItemsController::index', ['filter' => 'authpermission:{key}.items.view']);
+    $routes->post('/', 'ItemsController::store', ['filter' => ['authpermission:{key}.items.create', 'csrf']]);
+    $routes->post('(:num)', 'ItemsController::update/$1', [
+        'filter' => ['authpermission:{key}.items.update', 'csrf'],
+    ]);
+    $routes->post('(:num)/delete', 'ItemsController::delete/$1', [
+        'filter' => ['authpermission:{key}.items.delete', 'csrf'],
+    ]);
+});

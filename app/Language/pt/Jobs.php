@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'title' => 'Tarefas',
+    'failed' => 'Tarefas falhadas',
+    'failed_help' => 'Falharam em todas as tentativas automáticas.',
+    'job' => 'Tarefa',
+    'company' => 'Empresa',
+    'date' => 'Data',
+    'error' => 'Erro',
+    'retry' => 'Repetir',
+    'discard' => 'Descartar',
+    'retried' => 'A tarefa voltou à fila.',
+    'discarded' => 'Tarefa descartada.',
+    'not_found' => 'A tarefa já não está falhada.',
+    'empty' => 'Sem tarefas falhadas.',
+    'worker' => 'Execução automática',
+    'running' => 'A funcionar',
+    'stopped' => 'Parada',
+    'stopped_help' => 'Os emails são enviados na hora e as tarefas diárias não correm. Agende este comando no servidor:',
+    'key_help' => 'Falta a chave de cifra. Sem ela os emails não vão para a fila:',
+    'last_seen' => 'Última atividade',
+    'waiting' => 'Em espera',
+    'names' => [
+        'SendEmail' => 'Envio de email',
+        'NotifyPlans' => 'Avisos de fim de plano',
+        'NotifyInvoices' => 'Avisos de faturas vencidas',
+        'CleanData' => 'Limpeza de registos antigos',
+    ],
+];

@@ -1,0 +1,193 @@
+.ah-statistics-billing {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+}
+.ah-statistics-billing > div {
+  min-inline-size: 0;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 2px solid color-mix(in srgb, var(--ah-brand) 28%, var(--ah-stroke));
+}
+.ah-statistics-billing dt {
+  color: var(--ah-muted);
+  font-size: 0.82rem;
+}
+.ah-statistics-billing dt .bi {
+  margin-inline-end: 0.15rem;
+  color: var(--ah-brand-strong);
+}
+.ah-statistics-billing dd {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+}
+
+.ah-statistics-total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin-block-end: 0.72rem;
+}
+.ah-statistics-total :is(strong, .ah-statistics-value) {
+  font-size: clamp(1.55rem, 3vw, 2.4rem);
+  line-height: 1.08;
+  font-weight: 780;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.ah-statistics-total > span:not(.ah-dashboard-delta) {
+  color: var(--ah-muted);
+  font-size: 0.85rem;
+}
+.ah-statistics-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-end: 0;
+}
+.ah-statistics-comparison > div {
+  padding: 0.65rem 0.75rem;
+  background: var(--ah-canvas);
+  border-radius: 0.55rem;
+}
+.ah-statistics-comparison dd {
+  font-size: clamp(1.13rem, 2.1vw, 1.55rem);
+}
+.ah-statistics-comparison dd small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ah-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.ah-statistics-device progress {
+  display: block;
+  appearance: none;
+  inline-size: 100%;
+  block-size: 0.58rem;
+  margin-block-end: 0.75rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--dash-teal);
+}
+.ah-statistics-device progress::-webkit-progress-bar {
+  background: var(--dash-teal);
+}
+.ah-statistics-device progress::-webkit-progress-value {
+  background: var(--ah-brand);
+}
+.ah-statistics-device progress::-moz-progress-bar {
+  background: var(--ah-brand);
+}
+.ah-statistics-delta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block-start: 0.85rem;
+  color: var(--ah-muted);
+  font-size: 0.83rem;
+}
+.ah-statistics-chart {
+  block-size: 13.5rem;
+  margin-block-end: 0.8rem;
+}
+.ah-statistics-summary {
+  margin-block-end: 0;
+  row-gap: 0.55rem;
+}
+.ah-statistics-report {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0.45rem;
+  margin-block-end: 0;
+}
+.ah-statistics-report dd {
+  overflow-wrap: anywhere;
+}
+
+.ah-statistics-pulse {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.5rem;
+  block-size: 7rem;
+  padding-inline: 0.25rem;
+  border-block-end: 1px solid var(--ah-stroke);
+}
+.ah-statistics-pulse span {
+  block-size: calc(var(--stats-visitors) * 0.54%);
+  border-radius: 0.38rem 0.38rem 0 0;
+  background: color-mix(in srgb, var(--ah-brand) 43%, var(--ah-soft));
+}
+.ah-statistics-pulse span:last-child {
+  background: var(--ah-brand);
+}
+
+.ah-statistics-category-top {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--ah-canvas);
+}
+.ah-statistics-category-top > div {
+  display: grid;
+  gap: 0.12rem;
+}
+.ah-statistics-category-top strong {
+  font-size: 1.38rem;
+  font-weight: 770;
+  line-height: 1.05;
+}
+.ah-statistics-category-top small {
+  color: var(--ah-muted);
+}
+.ah-statistics-breakdown {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+.ah-statistics-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding-block: 0.28rem;
+  border-block-end: 1px solid var(--ah-stroke);
+  font-size: 0.84rem;
+}
+.ah-statistics-breakdown dt {
+  color: var(--ah-muted);
+  font-weight: 570;
+}
+.ah-statistics-breakdown dd {
+  margin: 0;
+  font-weight: 730;
+  font-variant-numeric: tabular-nums;
+}
+.ah-statistics-details summary {
+  cursor: pointer;
+  color: var(--ah-brand-strong);
+  font-size: 0.83rem;
+  font-weight: 660;
+}
+.ah-statistics-details[open] summary {
+  margin-block-end: 0.55rem;
+}
+
+@media (max-width: 575.98px) {
+  .ah-statistics-billing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1rem;
+  }
+  .ah-statistics-comparison > div {
+    padding-inline: 0.55rem;
+  }
+  .ah-statistics-pulse {
+    gap: 0.35rem;
+  }
+}

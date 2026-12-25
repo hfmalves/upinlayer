@@ -1,0 +1,163 @@
+@use 'sass:color';
+@use 'sass:list';
+
+$accents: (
+  'blue': (
+    #345ac4,
+    #25479d,
+    #a8c3ff,
+  ),
+  'green': (
+    #25734e,
+    #175738,
+    #97dbab,
+  ),
+  'orange': (
+    #ac4d12,
+    #893a0a,
+    #ffb782,
+  ),
+  'teal': (
+    #127168,
+    #115b54,
+    #89d7c8,
+  ),
+  'purple': (
+    #7343a6,
+    #5c3187,
+    #d1aff6,
+  ),
+  'red': (
+    #ab374c,
+    #8b2136,
+    #ffacb7,
+  ),
+  'yellow': (
+    #885d0f,
+    #6a4407,
+    #eec774,
+  ),
+  'pink': (
+    #a63c78,
+    #872b5e,
+    #f4abd4,
+  ),
+  'gray': (
+    #52657b,
+    #3d526a,
+    #b2c7da,
+  ),
+  'black': (
+    #384254,
+    #253043,
+    #c0c9d8,
+  ),
+);
+@function channels($value) {
+  @return color.channel($value, 'red', $space: rgb), color.channel($value, 'green', $space: rgb),
+    color.channel($value, 'blue', $space: rgb);
+}
+
+@each $name, $colors in $accents {
+  $primary: list.nth($colors, 1);
+  $strong: list.nth($colors, 2);
+  $light: list.nth($colors, 3);
+  :root[data-primary='#{$name}'] {
+    --ah-brand: #{$primary};
+    --ah-brand-strong: #{$strong};
+    --ah-focus: #{$primary};
+    --ah-on-brand: #fff;
+    --ah-primary-pressed: #{color.mix(#182135, $primary, 19%)};
+    --bs-primary-rgb: #{channels($primary)};
+    --bs-link-color-rgb: #{channels($strong)};
+    --bs-link-hover-color-rgb: #{channels(color.mix(#111, $strong, 16%))};
+    --ah-soft: #{color.mix($primary, #fff, 8%)};
+  }
+  :root[data-primary='#{$name}'][data-bs-theme='dark'] {
+    --ah-brand: #{$primary};
+    --ah-brand-strong: #{$light};
+    --ah-focus: #{$light};
+    --bs-link-color-rgb: #{channels($light)};
+    --bs-link-hover-color-rgb: #{channels(color.mix(#fff, $light, 24%))};
+    --ah-soft: #{color.mix($light, #192535, 13%)};
+  }
+  [data-swatch='#{$name}'] {
+    --swatch: #{$primary};
+  }
+  :root[data-palette='white'][data-accent='#{$name}'] {
+    --ah-nav-accent: #{$primary};
+  }
+}
+[data-swatch='white'] {
+  --swatch: white;
+}
+
+:root[data-primary] {
+  --bs-primary: var(--ah-brand);
+  --bs-primary-text-emphasis: var(--ah-brand-strong);
+  --bs-primary-bg-subtle: var(--ah-soft);
+  --bs-primary-border-subtle: color-mix(in srgb, var(--ah-brand) 38%, var(--ah-surface));
+  --bs-link-color: var(--ah-brand-strong);
+  --bs-link-hover-color: rgb(var(--bs-link-hover-color-rgb));
+  --bs-focus-ring-color: color-mix(in srgb, var(--ah-focus) 23%, transparent);
+}
+.btn-primary {
+  --bs-btn-bg: var(--ah-brand);
+  --bs-btn-border-color: var(--ah-brand);
+  --bs-btn-hover-bg: var(--ah-primary-pressed);
+  --bs-btn-hover-border-color: var(--ah-primary-pressed);
+  --bs-btn-active-bg: var(--ah-primary-pressed);
+  --bs-btn-active-border-color: var(--ah-primary-pressed);
+  --bs-btn-disabled-bg: var(--ah-brand);
+  --bs-btn-disabled-border-color: var(--ah-brand);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+.btn-outline-primary,
+.btn-link {
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+.pagination {
+  --bs-pagination-color: var(--ah-brand-strong);
+  --bs-pagination-hover-color: var(--ah-brand-strong);
+  --bs-pagination-active-bg: var(--ah-brand);
+  --bs-pagination-active-border-color: var(--ah-brand);
+  --bs-pagination-focus-color: var(--ah-brand-strong);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--ah-brand);
+}
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--ah-brand);
+}
+.list-group {
+  --bs-list-group-active-bg: var(--ah-brand);
+  --bs-list-group-active-border-color: var(--ah-brand);
+}
+.progress {
+  --bs-progress-bar-bg: var(--ah-brand);
+}
+.accordion {
+  --bs-accordion-active-color: var(--ah-brand-strong);
+  --bs-accordion-active-bg: var(--ah-soft);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+.form-check-input:checked,
+.form-check-input[type='checkbox']:indeterminate {
+  border-color: var(--ah-brand);
+  background-color: var(--ah-brand);
+}
+.form-check-input:focus {
+  border-color: var(--ah-focus);
+  box-shadow: 0 0 0 0.2rem var(--bs-focus-ring-color);
+}
+.form-range::-webkit-slider-thumb {
+  background: var(--ah-brand);
+}
+.form-range::-moz-range-thumb {
+  background: var(--ah-brand);
+}
+::selection {
+  color: var(--ah-ink);
+  background: color-mix(in srgb, var(--ah-focus) 26%, var(--ah-surface));
+}

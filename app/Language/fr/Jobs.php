@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'title' => 'Tâches',
+    'failed' => 'Tâches échouées',
+    'failed_help' => 'Elles ont échoué à chaque tentative automatique.',
+    'job' => 'Tâche',
+    'company' => 'Entreprise',
+    'date' => 'Date',
+    'error' => 'Erreur',
+    'retry' => 'Réessayer',
+    'discard' => 'Ignorer',
+    'retried' => 'La tâche est de nouveau en attente.',
+    'discarded' => 'Tâche ignorée.',
+    'not_found' => 'La tâche n’est plus en échec.',
+    'empty' => 'Aucune tâche échouée.',
+    'worker' => 'Exécution automatique',
+    'running' => 'En marche',
+    'stopped' => 'Arrêtée',
+    'stopped_help' => 'Les emails partent immédiatement et les tâches quotidiennes ne s’exécutent pas. Planifiez cette commande sur le serveur :',
+    'key_help' => 'La clé de chiffrement manque. Sans elle, les emails ne sont pas mis en attente :',
+    'last_seen' => 'Dernière activité',
+    'waiting' => 'En attente',
+    'names' => [
+        'SendEmail' => 'Envoi d’email',
+        'NotifyPlans' => 'Avis de fin d’abonnement',
+        'NotifyInvoices' => 'Avis de factures en retard',
+        'CleanData' => 'Nettoyage des anciennes données',
+    ],
+];

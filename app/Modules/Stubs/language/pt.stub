@@ -1,0 +1,20 @@
+<?php
+
+return [
+    'name' => '{Name}',
+    'description' => '',
+    'items' => 'Registos',
+    'create' => 'Novo registo',
+    'edit' => 'Editar registo',
+    'delete' => 'Eliminar',
+    'item_name' => 'Nome',
+    'actions' => 'Ações',
+    'empty' => 'Sem registos.',
+    'saved' => 'Registo guardado.',
+    'deleted' => 'Registo eliminado.',
+    'not_found' => 'O registo já não existe.',
+    'save_error' => 'Não foi possível guardar.',
+    'delete_help' => 'O registo deixa de aparecer na lista.',
+    'cancel' => 'Cancelar',
+    'save' => 'Guardar',
+];

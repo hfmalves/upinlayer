@@ -1,0 +1,197 @@
+.ah-picker-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ah-picker-field,
+.ah-picker-times {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.5rem;
+}
+.ah-picker-appointment .ah-picker-field {
+  max-inline-size: 29rem;
+  margin-inline: auto;
+}
+.ah-picker-input-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ah-picker-input-control .form-control {
+  grid-area: 1 / 1;
+  padding-inline-end: 2.4rem;
+  cursor: pointer;
+}
+.ah-picker-input-control > .bi {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: end;
+  margin-inline-end: 0.8rem;
+  z-index: 1;
+  color: var(--ah-brand-strong);
+  pointer-events: none;
+}
+
+.ah-picker-times {
+  gap: 1rem;
+}
+.ah-picker-time-example + .ah-picker-time-example {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--ah-stroke);
+}
+.ah-picker-time-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.55rem;
+  margin-block-end: 0.6rem;
+}
+.ah-picker-time-heading h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.ah-picker-time-heading p {
+  margin: 0.2rem 0 0;
+  color: var(--ah-muted);
+  font-size: 0.83rem;
+}
+
+.ah-air-picker {
+  --adp-font-family: var(--bs-body-font-family);
+  --adp-width: min(19rem, calc(100vw - 1.5rem));
+  --adp-z-index: 1040;
+  --adp-padding: 0.42rem;
+  --adp-border-radius: 0.7rem;
+  --adp-cell-border-radius: 0.4rem;
+  --adp-day-cell-height: 2rem;
+  --adp-background-color: var(--ah-surface);
+  --adp-background-color-hover: var(--ah-soft);
+  --adp-background-color-active: var(--ah-soft);
+  --adp-color: var(--ah-ink);
+  --adp-color-secondary: var(--ah-muted);
+  --adp-color-current-date: var(--ah-brand-strong);
+  --adp-color-other-month: var(--ah-muted);
+  --adp-color-other-month-hover: var(--ah-ink);
+  --adp-color-disabled: color-mix(in srgb, var(--ah-muted) 60%, var(--ah-surface));
+  --adp-border-color: var(--ah-stroke);
+  --adp-border-color-inline: var(--ah-stroke);
+  --adp-border-color-inner: var(--ah-stroke);
+  --adp-accent-color: var(--ah-brand-strong);
+  --adp-day-name-color: var(--ah-muted);
+  --adp-nav-arrow-color: var(--ah-brand-strong);
+  --adp-cell-background-color-selected: var(--ah-brand);
+  --adp-cell-background-color-selected-hover: var(--ah-primary-pressed);
+  --adp-background-color-selected-other-month: var(--ah-brand);
+  --adp-background-color-selected-other-month-focused: var(--ah-primary-pressed);
+  --adp-background-color-in-range: var(--ah-soft);
+  --adp-background-color-in-range-focused: var(--ah-soft);
+  --adp-cell-background-color-in-range: var(--ah-soft);
+  --adp-cell-background-color-in-range-hover: var(--ah-soft);
+  --adp-btn-border-radius: 0.4rem;
+  --adp-time-day-period-color: var(--ah-brand-strong);
+}
+
+.ah-air-picker:not(.-inline-) {
+  box-shadow: 0 10px 30px rgb(10 20 40 / 18%);
+}
+.ah-air-picker[data-popper-placement] .air-datepicker--pointer {
+  display: none;
+}
+.ah-air-picker.-inline- {
+  --adp-width: 100%;
+}
+.ah-picker-appointment .ah-air-picker {
+  margin-block-start: 0.5rem;
+}
+.ah-air-picker .air-datepicker-nav--title {
+  font-weight: 700;
+}
+.ah-air-picker:dir(rtl) .air-datepicker-nav--action svg {
+  scale: -1 1;
+}
+.ah-air-picker:dir(rtl) .air-datepicker-cell.-range-from-:not(.-range-to-) {
+  border-radius: 0 var(--adp-cell-border-radius) var(--adp-cell-border-radius) 0;
+}
+.ah-air-picker:dir(rtl) .air-datepicker-cell.-range-to-:not(.-range-from-) {
+  border-radius: var(--adp-cell-border-radius) 0 0 var(--adp-cell-border-radius);
+}
+
+.ah-air-picker.-only-timepicker- {
+  --adp-grid-areas: 'timepicker';
+  --adp-background-color: color-mix(in srgb, var(--ah-canvas) 65%, var(--ah-surface));
+}
+.ah-air-picker.-only-timepicker- .air-datepicker--time {
+  border-block-start: 0;
+}
+.ah-air-picker .air-datepicker-time {
+  padding: 0.25rem 0.45rem;
+  grid-template-columns: minmax(3.5rem, auto) minmax(0, 1fr);
+}
+.ah-air-picker .air-datepicker-time--current {
+  color: var(--ah-brand-strong);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.ah-air-picker :is(.air-datepicker-time--current-hours, .air-datepicker-time--current-minutes) {
+  font-family: inherit;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.ah-air-picker .air-datepicker-time--current-colon {
+  margin: 0 0.08rem;
+}
+.ah-air-picker .air-datepicker-time--row {
+  background: none;
+  gap: 0.5rem;
+  min-block-size: 1.65rem;
+}
+.ah-air-picker .air-datepicker-time--row::before {
+  content: attr(data-time-unit);
+  flex: 0 0 3.1rem;
+  color: var(--ah-muted);
+  font-size: 0.73rem;
+}
+.ah-air-picker .air-datepicker-time--row input[type='range'] {
+  --picker-track: 4px;
+  --picker-thumb: 14px;
+  min-inline-size: 0;
+  block-size: 1.5rem;
+  border-radius: 0.5rem;
+}
+.ah-air-picker .air-datepicker-time--row input[type='range']:focus-visible {
+  outline: 2px solid var(--ah-focus);
+  outline-offset: 2px;
+}
+.ah-air-picker .air-datepicker-time--row input[type='range']::-webkit-slider-runnable-track {
+  block-size: var(--picker-track);
+  border-radius: 1rem;
+  background: var(--ah-stroke);
+}
+.ah-air-picker .air-datepicker-time--row input[type='range']::-moz-range-track {
+  block-size: var(--picker-track);
+  border-radius: 1rem;
+  background: var(--ah-stroke);
+}
+.ah-air-picker .air-datepicker-time--row input[type='range']::-webkit-slider-thumb {
+  inline-size: var(--picker-thumb);
+  block-size: var(--picker-thumb);
+  margin-block-start: calc((var(--picker-track) - var(--picker-thumb)) / 2);
+  border: 2px solid var(--ah-brand);
+  border-radius: 50%;
+  background: var(--ah-surface);
+}
+.ah-air-picker .air-datepicker-time--row input[type='range']::-moz-range-thumb {
+  inline-size: var(--picker-thumb);
+  block-size: var(--picker-thumb);
+  border: 2px solid var(--ah-brand);
+  border-radius: 50%;
+  background: var(--ah-surface);
+}
+
+@media (max-width: 767.98px) {
+  .ah-picker-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

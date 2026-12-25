@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'title' => 'Jobs',
+    'failed' => 'Failed jobs',
+    'failed_help' => 'They failed in every automatic attempt.',
+    'job' => 'Job',
+    'company' => 'Company',
+    'date' => 'Date',
+    'error' => 'Error',
+    'retry' => 'Retry',
+    'discard' => 'Discard',
+    'retried' => 'The job is back in the queue.',
+    'discarded' => 'Job discarded.',
+    'not_found' => 'The job is no longer failed.',
+    'empty' => 'No failed jobs.',
+    'worker' => 'Automatic execution',
+    'running' => 'Running',
+    'stopped' => 'Stopped',
+    'stopped_help' => 'Emails are sent at once and daily jobs do not run. Schedule this command on the server:',
+    'key_help' => 'The encryption key is missing. Without it emails are not queued:',
+    'last_seen' => 'Last activity',
+    'waiting' => 'Waiting',
+    'names' => [
+        'SendEmail' => 'Send email',
+        'NotifyPlans' => 'Plan end notices',
+        'NotifyInvoices' => 'Late invoice notices',
+        'CleanData' => 'Old record cleanup',
+    ],
+];

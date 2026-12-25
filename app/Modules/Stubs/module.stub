@@ -1,0 +1,43 @@
+<?php
+
+namespace Modules\{Name};
+
+use App\Modules\Module as BaseModule;
+
+class Module extends BaseModule
+{
+    public function key(): string
+    {
+        return '{key}';
+    }
+
+    public function name(): string
+    {
+        return lang('{Name}.name');
+    }
+
+    public function description(): string
+    {
+        return lang('{Name}.description');
+    }
+
+    public function icon(): string
+    {
+        return 'bi-box';
+    }
+
+    public function areas(): array
+    {
+        return ['items' => lang('{Name}.items')];
+    }
+
+    public function menu(): array
+    {
+        return [['path' => '{path}', 'label' => lang('{Name}.items'), 'permission' => '{key}.items.view']];
+    }
+
+    public function entities(): array
+    {
+        return ['{key}_items' => lang('{Name}.items')];
+    }
+}

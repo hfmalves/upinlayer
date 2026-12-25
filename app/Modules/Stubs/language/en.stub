@@ -1,0 +1,20 @@
+<?php
+
+return [
+    'name' => '{Name}',
+    'description' => '',
+    'items' => 'Records',
+    'create' => 'New record',
+    'edit' => 'Edit record',
+    'delete' => 'Delete',
+    'item_name' => 'Name',
+    'actions' => 'Actions',
+    'empty' => 'No records.',
+    'saved' => 'Record saved.',
+    'deleted' => 'Record deleted.',
+    'not_found' => 'The record no longer exists.',
+    'save_error' => 'It could not be saved.',
+    'delete_help' => 'The record will no longer appear in the list.',
+    'cancel' => 'Cancel',
+    'save' => 'Save',
+];

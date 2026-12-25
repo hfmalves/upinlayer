@@ -1,0 +1,144 @@
+<?= $this->extend('layouts/app') ?>
+<?= $this->section('styles') ?>
+<style>
+    .ah-main {
+        padding-block-start: .75rem;
+    }
+</style>
+<?= $this->endSection() ?>
+<?= $this->section('content') ?>
+<?php
+/**
+ * @var string $title
+ * @var array $items
+ * @var CodeIgniter\Pager\Pager $pager
+ */
+$url = site_url('{path}');
+// One modal for each action that this user can do: address, colour and label of the button.
+$modals = array_filter([
+    'create' => auth_can('{key}.items.create') ? [$url, 'primary', 'save'] : null,
+    'edit' => auth_can('{key}.items.update') ? [$url . '/{id}', 'primary', 'save'] : null,
+    'delete' => auth_can('{key}.items.delete') ? [$url . '/{id}/delete', 'danger', 'delete'] : null,
+]);
+$icons = array_intersect_key(['edit' => 'pencil-square', 'delete' => 'trash'], $modals);
+?>
+<div id="page-content" data-save-error="<?= esc(lang('{Name}.save_error'), 'attr') ?>">
+<?= view('layouts/partials/page_heading', ['heading' => $title, 'isRoot' => true], ['saveData' => false]) ?>
+<section class="card ah-card ah-data-panel ah-data-showcase w-100">
+    <header class="card-header ah-card-heading py-2 px-3 align-items-center">
+        <h2 class="h5 mb-0"><?= esc($title) ?></h2>
+        <?php if (isset($modals['create'])): ?>
+            <button
+                type="button"
+                class="btn btn-sm btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#item-create-modal"
+            >
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> <?= esc(lang('{Name}.create')) ?>
+            </button>
+        <?php endif ?>
+    </header>
+    <div class="card-body p-2">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle ah-table w-100 mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col"><?= esc(lang('{Name}.item_name')) ?></th>
+                        <th scope="col" class="text-end"><?= esc(lang('{Name}.actions')) ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($items as $item): ?>
+                        <?php
+                        // Only what the modals need: the names are the ones of the fields.
+                        $record = json_encode(['id' => (int) $item['id'], 'name' => $item['name']], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+                        ?>
+                        <tr>
+                            <td class="text-break py-2"><?= esc($item['name']) ?></td>
+                            <td class="py-2">
+                                <div class="d-flex justify-content-end gap-1">
+                                    <?php foreach ($icons as $action => $icon): ?>
+                                        <?php $label = esc(lang('{Name}.' . $action), 'attr'); ?>
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-outline-<?= $action === 'delete' ? 'danger' : 'secondary' ?>"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#item-<?= $action ?>-modal"
+                                            data-record="<?= esc($record) ?>"
+                                            title="<?= $label ?>"
+                                            aria-label="<?= $label ?>"
+                                        >
+                                            <i class="bi bi-<?= $icon ?>" aria-hidden="true"></i>
+                                        </button>
+                                    <?php endforeach ?>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                    <?php if (!$items): ?>
+                        <tr>
+                            <td colspan="2" class="text-center ah-muted py-4"><?= esc(lang('{Name}.empty')) ?></td>
+                        </tr>
+                    <?php endif ?>
+                </tbody>
+            </table>
+        </div>
+        <?= view('layouts/partials/pager', ['pager' => $pager], ['saveData' => false]) ?>
+    </div>
+</section>
+<?php foreach ($modals as $action => [$address, $color, $button]): ?>
+    <div
+        class="modal fade"
+        id="item-<?= $action ?>-modal"
+        data-clear-on-close
+        tabindex="-1"
+        aria-labelledby="item-<?= $action ?>-title"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <form
+                class="modal-content"
+                method="post"
+                action="<?= $address ?>"
+                data-record-action="<?= $address ?>"
+                autocomplete="off"
+                novalidate
+            >
+                <?= csrf_field() ?>
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="item-<?= $action ?>-title"><?= esc(lang('{Name}.' . $action)) ?></h2>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="<?= esc(lang('{Name}.cancel'), 'attr') ?>"
+                    >
+                    </button>
+                </div>
+                <div class="modal-body ah-stack">
+                    <?php if ($action === 'delete'): ?>
+                        <p class="fw-semibold text-break mb-0" data-record-text="name"></p>
+                        <p class="mb-0"><?= esc(lang('{Name}.delete_help')) ?></p>
+                    <?php else: ?>
+                        <label class="ah-field">
+                            <span><?= esc(lang('{Name}.item_name')) ?> <span class="text-danger" aria-hidden="true">*</span></span>
+                            <input type="text" class="form-control" name="name" maxlength="150" aria-required="true">
+                        </label>
+                    <?php endif ?>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <?= esc(lang('{Name}.cancel')) ?>
+                    </button>
+                    <button class="btn btn-<?= $color ?>"><?= esc(lang('{Name}.' . $button)) ?></button>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php endforeach ?>
+</div>
+<?= $this->endSection() ?>
+<?= $this->section('scripts') ?>
+<script src="<?= base_url('assets/base/js/record-modals.js') ?>?v=1"></script>
+<script src="<?= base_url('assets/base/js/background-forms.js') ?>?v=4"></script>
+<?= $this->endSection() ?>

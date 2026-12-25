@@ -1,0 +1,20 @@
+<?php
+
+return [
+    'name' => '{Name}',
+    'description' => '',
+    'items' => '记录',
+    'create' => '新建记录',
+    'edit' => '编辑记录',
+    'delete' => '删除',
+    'item_name' => '名称',
+    'actions' => '操作',
+    'empty' => '暂无记录。',
+    'saved' => '记录已保存。',
+    'deleted' => '记录已删除。',
+    'not_found' => '该记录已不存在。',
+    'save_error' => '无法保存。',
+    'delete_help' => '该记录将不再显示在列表中。',
+    'cancel' => '取消',
+    'save' => '保存',
+];

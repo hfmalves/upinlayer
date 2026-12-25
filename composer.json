@@ -1,0 +1,74 @@
+{
+    "name": "condolayer/codeigniter-base",
+    "description": "Reusable CodeIgniter multi-company base with authentication, 2FA, roles and permissions",
+    "license": "MIT",
+    "type": "project",
+    "homepage": "https://codeigniter.com",
+    "support": {
+        "forum": "https://forum.codeigniter.com/",
+        "source": "https://github.com/codeigniter4/CodeIgniter4",
+        "slack": "https://codeigniterchat.slack.com"
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-fileinfo": "*",
+        "ext-intl": "*",
+        "ext-zip": "*",
+        "codeigniter4/framework": "^4.7.7",
+        "predis/predis": "^3.8.2"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.9",
+        "mikey179/vfsstream": "^1.6",
+        "phpunit/phpunit": "^10.5.16"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Config\\": "app/Config/"
+        },
+        "exclude-from-classmap": [
+            "**/Database/Migrations/**"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\Support\\": "tests/_support"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:base": [
+            "@php tests/integration/base.php",
+            "@php tests/integration/users.php",
+            "@php tests/integration/permission_catalog.php",
+            "@php tests/integration/emails.php",
+            "@php tests/integration/platform.php",
+            "@php tests/integration/tenancy.php",
+            "@php tests/integration/brand.php",
+            "@php tests/integration/modules.php",
+            "@php tests/integration/audit.php",
+            "@php tests/integration/security.php",
+            "@php tests/integration/access.php",
+            "@php tests/integration/plans.php",
+            "@php tests/integration/privacy.php",
+            "@php tests/integration/jobs.php",
+            "@php tests/integration/files.php",
+            "@php tests/integration/notifications.php",
+            "@php tests/integration/auth_views.php",
+            "@php tests/integration/domains.php",
+            "@php tests/integration/account.php",
+            "@php tests/integration/invoices.php",
+            "@php tests/integration/owners.php",
+            "@php tests/integration/forms.php",
+            "@php tests/integration/invoice_notices.php",
+            "@php tests/integration/support.php",
+            "@php tests/integration/admins.php"
+        ]
+    }
+}

@@ -1,0 +1,187 @@
+.ah-specialty-lead .ah-example-chart {
+  min-block-size: 15rem;
+}
+
+.ah-specialty-side-metrics > .ah-example-metrics {
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+.ah-specialty-change {
+  display: inline-block;
+  color: color-mix(in srgb, var(--dash-pink) 68%, var(--ah-ink));
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+
+  &[data-positive='true'] {
+    color: color-mix(in srgb, var(--dash-green) 70%, var(--ah-ink));
+  }
+}
+
+.ah-specialty-legend {
+  display: grid;
+  gap: 0.49rem;
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+  }
+  li > span {
+    color: var(--ah-muted);
+  }
+  li > span::before {
+    display: inline-block;
+    inline-size: 0.47rem;
+    block-size: 0.47rem;
+    margin-inline-end: 0.45rem;
+    border-radius: 50%;
+    background: var(--dash-tone, var(--ah-brand));
+    content: '';
+  }
+  strong {
+    font-variant-numeric: tabular-nums;
+    unicode-bidi: isolate;
+  }
+}
+
+.ah-specialty-flush .table-responsive {
+  border-end-start-radius: 0.85rem;
+  border-end-end-radius: 0.85rem;
+}
+
+.ah-specialty-art {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border: 1px solid #ffffff26;
+  border-radius: 0.55rem;
+  flex: 0 0 auto;
+}
+
+.ah-specialty-art-solstice {
+  background:
+    radial-gradient(circle at 64% 36%, #ffdf77 0 15%, transparent 17%),
+    repeating-radial-gradient(ellipse at 8% 100%, #294881 0 10%, #9d79cb 13% 17%, #29325f 22% 26%);
+}
+.ah-specialty-art-tidal {
+  background: repeating-linear-gradient(
+    26deg,
+    #094765 0 12%,
+    #48acac 12% 19%,
+    #173e71 19% 29%,
+    #9ed8be 29% 34%
+  );
+}
+.ah-specialty-art-signal {
+  background:
+    radial-gradient(ellipse at 85% 10%, #e7a677 4%, transparent 35%),
+    repeating-conic-gradient(from 0.06turn, #604875 0 12.5%, #1e294d 12.5% 24%, #d47989 24% 26%);
+}
+
+.ah-specialty-podcast-top {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.65fr);
+  gap: var(--example-gap);
+
+  .ah-example-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ah-specialty-spotlight {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  padding: clamp(0.9rem, 1.8vw, 1.3rem);
+  border: 1px solid #4b6493;
+  border-radius: 0.87rem;
+  background: #192c52;
+  color: #f2f6ff;
+
+  p {
+    margin: 0;
+    color: #cbdcff;
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+  h2 {
+    margin: 0.15rem 0 0.18rem;
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+    line-height: 1.12;
+    font-weight: 750;
+  }
+  div > span {
+    display: block;
+    color: #d5e3ff;
+    font-size: 0.79rem;
+  }
+  .btn {
+    margin-block-start: 0.65rem;
+  }
+}
+
+.ah-specialty-show-icon {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(3.2rem, 5vw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: 0.9rem;
+  background: #bcd3ff;
+  color: #163670;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+#podcast-episodes {
+  scroll-margin-block-start: 5rem;
+}
+
+[dir='rtl']
+  :is(
+    .ah-example-crypto,
+    .ah-example-nft,
+    .ah-example-stocks,
+    .ah-example-podcast,
+    .ah-example-school,
+    .ah-example-social
+  ) {
+  :is(.ah-example-metric .ah-metric-card-number, .ah-example-readout dd) {
+    direction: ltr;
+    text-align: right;
+  }
+}
+
+@media (max-width: 1060px) {
+  .ah-specialty-podcast-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .ah-specialty-side-metrics > .ah-example-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ah-specialty-side-metrics > .ah-example-metrics,
+  .ah-specialty-podcast-top .ah-example-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ah-specialty-side-metrics .ah-example-metric:last-child,
+  .ah-specialty-podcast-top .ah-example-metric:last-child {
+    grid-column: 1 / -1;
+  }
+  .ah-specialty-lead .ah-card-heading {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.7rem;
+  }
+}

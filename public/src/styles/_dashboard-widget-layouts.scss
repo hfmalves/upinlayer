@@ -1,0 +1,308 @@
+.ah-analytics-opening,
+.ah-analytics-review,
+.ah-analytics-detail,
+.ah-retail-overview {
+  display: grid;
+  gap: var(--dash-gap);
+}
+
+.ah-analytics-opening {
+  grid-template-columns: minmax(0, 2.2fr) repeat(2, minmax(0, 0.86fr));
+}
+.ah-analytics-review {
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+}
+.ah-analytics-detail {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.ah-retail-overview {
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+}
+
+@media (min-width: 992px) {
+  .ah-analytics-charts {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+}
+
+.ah-analytics-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6.75rem, 0.53fr);
+  align-items: center;
+  gap: 0.4rem 1rem;
+  min-inline-size: 0;
+  padding: 1rem var(--dash-panel-pad);
+  border: 1px solid color-mix(in srgb, var(--ah-brand) 15%, var(--ah-stroke));
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      ellipse at 81% 68%,
+      color-mix(in srgb, var(--ah-brand) 11%, transparent),
+      transparent 67%
+    ),
+    var(--ah-surface);
+
+  h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.05rem;
+    font-weight: 740;
+  }
+  img {
+    grid-area: 1 / 2 / span 2;
+    display: block;
+    inline-size: min(100%, 12rem);
+    block-size: auto;
+    justify-self: center;
+  }
+  .ah-dashboard-chart-values {
+    gap: 0.45rem 1rem;
+    margin-block-end: 0.35rem;
+  }
+  .ah-dashboard-chart-values dd {
+    font-size: clamp(1.12rem, 1.8vw, 1.5rem);
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+}
+
+.ah-analytics-banner-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  .btn {
+    white-space: nowrap;
+  }
+  .btn-link {
+    text-decoration: none;
+  }
+  .btn-link:hover {
+    text-decoration: underline;
+  }
+}
+
+.ah-retail-overview-content,
+.ah-analytics-comparison {
+  display: grid;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ah-widget-order-overview,
+.ah-analytics-comparison-panel {
+  container-type: inline-size;
+}
+.ah-retail-overview-content {
+  grid-template-columns: minmax(0, 1fr) minmax(7.6rem, 0.27fr);
+}
+.ah-retail-overview-plot {
+  min-inline-size: 0;
+}
+.ah-widget-order-chart {
+  block-size: 17.6rem;
+}
+.ah-widget-balance-chart,
+.ah-widget-radar-chart {
+  block-size: 17rem;
+}
+.ah-widget-donut-chart {
+  block-size: 14rem;
+}
+
+.ah-widget-readings {
+  display: grid;
+  align-content: center;
+  gap: 0.48rem;
+  margin: 0;
+  > div {
+    position: relative;
+    padding: 0.56rem 0.47rem;
+    padding-inline-start: 2.75rem;
+    background: var(--ah-canvas);
+    border-radius: 0.65rem;
+  }
+  .ah-widget-reading-icon {
+    position: absolute;
+    inset-inline-start: 0.47rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+  }
+  dt {
+    font-size: 0.72rem;
+    font-weight: 630;
+    color: var(--ah-muted);
+    line-height: 1.3;
+  }
+  dd {
+    margin: 0.13rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 780;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.ah-widget-reading-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: 1.84rem;
+  block-size: 1.84rem;
+  border-radius: 0.48rem;
+  background: color-mix(in srgb, var(--dash-tone) 12%, var(--ah-surface));
+  color: color-mix(in srgb, var(--dash-tone) 80%, var(--ah-ink));
+  font-size: 0.92rem;
+}
+
+.ah-analytics-comparison {
+  grid-template-columns: minmax(0, 1fr) minmax(8.2rem, 0.38fr);
+}
+.ah-analytics-comparison-summary {
+  display: grid;
+  align-content: center;
+  gap: 0.7rem;
+  min-inline-size: 0;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 1px solid var(--ah-stroke);
+  .ah-dashboard-chart-values {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+  }
+  .btn {
+    justify-self: start;
+    text-align: start;
+  }
+}
+.ah-analytics-period-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding-block: 0.62rem 0.12rem;
+  border-block-start: 1px solid var(--ah-stroke);
+  > span:first-child {
+    color: var(--ah-muted);
+    font-size: 0.75rem;
+  }
+}
+
+.ah-analytics-project {
+  display: flex;
+  align-items: center;
+  gap: 0.56rem;
+  .ah-widget-reading-icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+  small {
+    display: block;
+    color: var(--ah-muted);
+    font-size: 0.74rem;
+  }
+}
+.ah-analytics-project-panel .ah-table :is(th, td):last-child {
+  text-align: end;
+  white-space: nowrap;
+}
+.ah-analytics-detail .ah-dashboard-ranked {
+  gap: 0.75rem;
+}
+.ah-widget-index {
+  display: flex;
+  gap: 0.48rem;
+  flex-wrap: wrap;
+}
+.ah-widget-section,
+#revenue-trends {
+  scroll-margin-block-start: calc(var(--ah-header-height, 4rem) + 1rem);
+}
+.ah-widget-section > h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+
+@container (max-width: 32rem) {
+  .ah-retail-overview-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ah-widget-readings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ah-widget-readings > div {
+    padding-inline-start: 0.47rem;
+  }
+  .ah-widget-readings .ah-widget-reading-icon {
+    position: static;
+    display: grid;
+    transform: none;
+    margin-block-end: 0.35rem;
+  }
+}
+
+@container (max-width: 33rem) {
+  .ah-analytics-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ah-analytics-comparison-summary {
+    padding: 0.65rem 0 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--ah-stroke);
+    .ah-dashboard-chart-values {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .ah-retail-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ah-analytics-opening {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ah-analytics-banner {
+    grid-column: 1 / -1;
+  }
+  .ah-analytics-review {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ah-analytics-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ah-analytics-banner {
+    grid-template-columns: minmax(0, 1fr) minmax(4.4rem, 0.39fr);
+    padding-block: 0.76rem;
+  }
+  .ah-analytics-banner img {
+    grid-area: 1 / 2;
+  }
+  .ah-analytics-banner-links {
+    grid-column: 1 / -1;
+  }
+  .ah-analytics-opening .ah-metric-card-reading {
+    display: grid;
+    justify-items: start;
+    gap: 0.15rem;
+  }
+  .ah-analytics-banner .ah-dashboard-chart-values {
+    gap: 0.45rem 0.65rem;
+  }
+  .ah-widget-balance-chart {
+    block-size: 15.8rem;
+  }
+  .ah-widget-order-chart {
+    block-size: 16rem;
+  }
+  .ah-widget-readings dd {
+    font-size: 0.88rem;
+  }
+}

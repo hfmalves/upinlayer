@@ -1,0 +1,266 @@
+.ah-metric-card {
+  --metric-tone: var(--dash-tone, var(--ah-brand));
+  --metric-ink: color-mix(in srgb, var(--metric-tone) 76%, var(--ah-ink));
+  --metric-tint: color-mix(in srgb, var(--metric-tone) 12%, var(--ah-surface));
+  --metric-mark-size: clamp(2.68rem, 3.72vw, 3.55rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-inline-size: 0;
+  container-type: inline-size;
+  padding: clamp(0.72rem, 1.22vw, 1.12rem);
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.94rem;
+  background: var(--ah-surface);
+  box-shadow: var(--ah-shadow);
+}
+
+.ah-metric-card-mark {
+  display: grid;
+  place-items: center;
+  inline-size: var(--metric-mark-size);
+  block-size: var(--metric-mark-size);
+  border-radius: 0.76rem;
+  background: var(--metric-tint);
+  color: var(--metric-ink);
+  font-size: clamp(1.18rem, 1.75vw, 1.55rem);
+  line-height: 1;
+
+  .bi,
+  .bi::before {
+    display: block;
+  }
+}
+
+.ah-metric-card-copy {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.23rem;
+  min-inline-size: 0;
+}
+
+.ah-metric-card-label {
+  color: var(--ah-muted);
+  font-size: 0.88rem;
+  line-height: 1.25;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--ah-brand-strong);
+    text-decoration: underline;
+  }
+}
+
+.ah-metric-card-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.18rem 0.42rem;
+  min-inline-size: 0;
+}
+
+.ah-metric-card-number {
+  display: block;
+  font-size: clamp(1.14rem, 11.7cqi, 1.88rem);
+  font-weight: 790;
+  line-height: 1.08;
+  letter-spacing: -0.046em;
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+
+.ah-metric-card-detail {
+  margin: 0.1rem 0 0;
+  color: var(--ah-muted);
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+.ah-metric-card .ah-dashboard-delta {
+  padding: 0;
+  background: transparent;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.ah-metric-card-trend {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+.ah-metric-card-trend .ah-dashboard-chart {
+  block-size: 3.1rem;
+  inline-size: 100%;
+  margin: 0;
+}
+
+.ah-metric-card-inset {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 0.52rem 0.86rem;
+  min-block-size: 6.1rem;
+}
+
+@media (min-width: 992px) {
+  :is(.ah-dashboard-kpis, .ah-example-metrics):has(.ah-metric-card-trend) > .ah-metric-card-inset {
+    align-content: start;
+  }
+}
+
+.ah-metric-card-comparison {
+  --metric-padding: clamp(0.7rem, 1.35vw, 1.12rem);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+
+  .ah-metric-card-mark {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    background: transparent;
+    font-size: 1.15rem;
+  }
+
+  .ah-metric-card-number {
+    font-size: clamp(1.3rem, 10.5cqi, 2.1rem);
+  }
+
+  .ah-dashboard-delta {
+    direction: ltr;
+    unicode-bidi: isolate;
+    padding: 0.13rem 0.36rem;
+    border-radius: 0.3rem;
+    background: color-mix(in srgb, #ad3250 10%, var(--ah-surface));
+  }
+  .ah-dashboard-delta[data-gain='true'] {
+    background: color-mix(in srgb, #168353 12%, var(--ah-surface));
+  }
+}
+
+.ah-metric-comparison-heading,
+.ah-metric-comparison-reading {
+  display: grid;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: var(--metric-padding);
+}
+.ah-dashboard .ah-metric-card-comparison .ah-dashboard-delta[data-neutral='true'] {
+  color: var(--ah-muted);
+  background: var(--ah-surface);
+}
+.ah-metric-comparison-heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block-start: 0.84rem;
+}
+.ah-metric-comparison-reading {
+  align-items: end;
+  padding-block: 0.32rem 0.78rem;
+}
+.ah-metric-comparison-reading:has(.ah-metric-comparison-trend) {
+  grid-template-columns: minmax(0, 1fr) minmax(2.8rem, 0.58fr);
+}
+.ah-metric-comparison-trend {
+  min-inline-size: 0;
+}
+.ah-metric-comparison-trend .ah-dashboard-chart {
+  block-size: 2.12rem;
+}
+.ah-metric-comparison-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.45rem;
+  margin-block-start: auto;
+  padding: 0.41rem var(--metric-padding);
+  border-block-start: 1px solid color-mix(in srgb, var(--metric-tone) 11%, var(--ah-stroke));
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background: color-mix(in srgb, var(--metric-tone) 6%, var(--ah-surface));
+}
+.ah-metric-comparison-period {
+  color: var(--ah-muted);
+  font-size: 0.74rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@container (max-width: 11rem) {
+  .ah-metric-comparison-reading:has(.ah-metric-comparison-trend) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+  .ah-metric-comparison-trend .ah-dashboard-chart {
+    block-size: 1.55rem;
+  }
+  .ah-metric-comparison-footer {
+    gap: 0.15rem 0.33rem;
+  }
+  .ah-metric-comparison-period {
+    font-size: 0.68rem;
+  }
+}
+
+.ah-metric-card-insight {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.65rem 0.38rem;
+
+  .ah-metric-card-mark {
+    grid-area: 1 / 2;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 0.55rem;
+    font-size: 0.96rem;
+  }
+
+  .ah-metric-card-copy {
+    grid-area: 1 / 1;
+  }
+  .ah-metric-card-reading {
+    grid-row: 1;
+  }
+  .ah-metric-card-trend .ah-dashboard-chart {
+    block-size: 3.4rem;
+  }
+}
+
+@container (max-width: 10rem) {
+  .ah-metric-card-inset {
+    .ah-metric-card-mark {
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: 0.53rem;
+      font-size: 1.02rem;
+    }
+    .ah-metric-card-copy {
+      display: contents;
+    }
+    .ah-metric-card-reading,
+    .ah-metric-card-detail {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .ah-metric-card-number {
+    font-size: clamp(1.1rem, 15cqi, 1.44rem);
+  }
+  .ah-metric-card-label {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ah-metric-card-inset {
+    gap: 0.42rem 0.55rem;
+  }
+  .ah-metric-card-insight {
+    row-gap: 0.44rem;
+  }
+}

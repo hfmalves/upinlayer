@@ -1,0 +1,297 @@
+.ah-advanced-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--dash-gap);
+}
+.ah-advanced-card {
+  grid-column: span 6;
+  min-inline-size: 0;
+}
+.ah-advanced-span-4 {
+  grid-column: span 4;
+}
+.ah-advanced-span-5 {
+  grid-column: span 5;
+}
+.ah-advanced-span-7 {
+  grid-column: span 7;
+}
+.ah-advanced-span-8 {
+  grid-column: span 8;
+}
+.ah-advanced-span-12 {
+  grid-column: 1 / -1;
+}
+.ah-advanced-card .ah-card-heading {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+.ah-advanced-card .ah-table {
+  margin-block-end: 0;
+}
+.ah-advanced-card .table-responsive {
+  max-inline-size: 100%;
+}
+.ah-advanced-card .ah-table th {
+  white-space: nowrap;
+}
+.ah-advanced-card .ah-table :is(th, td):last-child {
+  text-align: end;
+  white-space: nowrap;
+}
+.ah-advanced-filter {
+  min-inline-size: min(100%, 9rem);
+}
+
+.ah-advanced-figure {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  margin-block-end: 0.8rem;
+}
+.ah-advanced-figure > strong {
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  font-weight: 770;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.ah-advanced-figure > small {
+  color: var(--ah-muted);
+  font-size: 0.79rem;
+}
+.ah-advanced-chart {
+  block-size: 15rem;
+}
+.ah-advanced-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+}
+.ah-advanced-stat-grid > div {
+  padding: 0.8rem;
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.65rem;
+  background: var(--ah-canvas);
+}
+.ah-advanced-stat-grid dt {
+  color: var(--ah-muted);
+  font-size: 0.78rem;
+  font-weight: 620;
+}
+.ah-advanced-stat-grid dt i {
+  color: var(--ah-brand-strong);
+  margin-inline-end: 0.15rem;
+}
+.ah-advanced-stat-grid dd {
+  margin: 0.28rem 0 0;
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.ah-advanced-readings {
+  row-gap: 0.85rem;
+}
+.ah-advanced-delivery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ah-advanced-delivery > div {
+  padding: 0.7rem;
+  border-radius: 0.55rem;
+  background: var(--ah-canvas);
+}
+.ah-advanced-delivery dd {
+  margin-block-start: 0.3rem;
+}
+
+.ah-advanced-list {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.ah-advanced-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+  min-inline-size: 0;
+  padding-block: 0.62rem;
+  border-block-end: 1px solid var(--ah-stroke);
+}
+.ah-advanced-list li:first-child {
+  padding-block-start: 0;
+}
+.ah-advanced-list li:last-child {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+.ah-advanced-list :is(strong, a) {
+  font-size: 0.86rem;
+  font-weight: 690;
+}
+.ah-advanced-list small {
+  display: block;
+  color: var(--ah-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+.ah-advanced-row-detail {
+  font-size: 0.82rem;
+  font-weight: 680;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.ah-advanced-list .ah-avatar {
+  inline-size: 1.95rem;
+  block-size: 1.95rem;
+  font-size: 0.68rem;
+}
+
+.ah-advanced-plan {
+  padding: 0.9rem;
+  margin-block-end: 1rem;
+  background: var(--ah-soft);
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.65rem;
+}
+.ah-advanced-plan-price {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ah-advanced-plan-price span {
+  display: block;
+  color: var(--ah-brand-strong);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.ah-advanced-plan-price strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 760;
+}
+.ah-advanced-plan-price strong small {
+  color: var(--ah-muted);
+  font-size: 0.77rem;
+  font-weight: 500;
+}
+.ah-advanced-plan p {
+  margin: 0.35rem 0 0;
+  color: var(--ah-muted);
+  font-size: 0.84rem;
+}
+.ah-advanced-fleet {
+  display: flex;
+  gap: 0.22rem;
+  block-size: 0.75rem;
+  margin-block-end: 1.2rem;
+}
+.ah-advanced-fleet span {
+  flex-grow: var(--fleet-share);
+  border-radius: 0.25rem;
+  background: var(--dash-tone);
+}
+.ah-advanced-progress > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+}
+.ah-advanced-progress :is(span, small) {
+  color: var(--ah-muted);
+  font-size: 0.8rem;
+}
+.ah-advanced-progress progress {
+  display: block;
+  inline-size: 100%;
+  block-size: 0.45rem;
+  margin-block: 0.45rem;
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--ah-canvas);
+  overflow: hidden;
+}
+.ah-advanced-progress progress::-webkit-progress-bar {
+  background: var(--ah-canvas);
+}
+.ah-advanced-progress progress::-webkit-progress-value {
+  background: var(--ah-brand);
+  border-radius: 1rem;
+}
+.ah-advanced-progress progress::-moz-progress-bar {
+  background: var(--ah-brand);
+  border-radius: 1rem;
+}
+
+.ah-advanced-webinar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5.25rem, 0.5fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.ah-advanced-webinar h3 {
+  font-size: 1.12rem;
+  font-weight: 730;
+  margin-block-end: 0.38rem;
+}
+.ah-advanced-webinar p {
+  color: var(--ah-muted);
+  font-size: 0.87rem;
+}
+.ah-advanced-webinar ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin-block-end: 1rem;
+  gap: 0.3rem 0.7rem;
+  color: var(--ah-muted);
+  font-size: 0.79rem;
+}
+.ah-advanced-webinar li i {
+  color: var(--ah-brand-strong);
+}
+.ah-advanced-webinar img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+@media (max-width: 1260px) {
+  .ah-advanced-card {
+    grid-column: span 6;
+  }
+  :is(.ah-advanced-span-12, .ah-advanced-span-8) {
+    grid-column: 1 / -1;
+  }
+  .ah-advanced-span-8 + .ah-advanced-card {
+    grid-column: 1 / -1;
+  }
+  #advanced-projects .ah-advanced-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 991px) {
+  .ah-advanced-card {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 419.98px) {
+  .ah-advanced-delivery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ah-advanced-webinar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ah-advanced-webinar img {
+    display: none;
+  }
+}

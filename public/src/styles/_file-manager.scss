@@ -1,0 +1,507 @@
+.ah-file-manager {
+  container: file-manager / inline-size;
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  --file-field: color-mix(in srgb, var(--ah-canvas) 72%, var(--ah-surface));
+  --file-folder: #a16015;
+  --file-image: #166e71;
+  --file-document: #3764bc;
+  --file-sheet: #277655;
+  --file-pdf: #a93950;
+  --file-archive: #694cad;
+  --file-media: #ae501e;
+}
+
+[data-bs-theme='dark'] .ah-file-manager {
+  --file-folder: #f5bf68;
+  --file-image: #8bd4d3;
+  --file-document: #a9c7ff;
+  --file-sheet: #89d6ad;
+  --file-pdf: #f9a9ba;
+  --file-archive: #cbadff;
+  --file-media: #ffb38a;
+}
+
+.ah-file-manager [data-file-kind] {
+  --file-tone: var(--ah-muted);
+}
+.ah-file-manager [data-file-kind='all'] {
+  --file-tone: var(--ah-brand-strong);
+}
+.ah-file-manager [data-file-kind='folder'] {
+  --file-tone: var(--file-folder);
+}
+.ah-file-manager [data-file-kind='image'] {
+  --file-tone: var(--file-image);
+}
+.ah-file-manager [data-file-kind='document'] {
+  --file-tone: var(--file-document);
+}
+.ah-file-manager [data-file-kind='sheet'] {
+  --file-tone: var(--file-sheet);
+}
+.ah-file-manager [data-file-kind='pdf'] {
+  --file-tone: var(--file-pdf);
+}
+.ah-file-manager [data-file-kind='archive'] {
+  --file-tone: var(--file-archive);
+}
+.ah-file-manager [data-file-kind='media'] {
+  --file-tone: var(--file-media);
+}
+
+.ah-file-side {
+  flex: 0 0 clamp(12rem, 21%, 15rem);
+  padding: 0.88rem;
+}
+.ah-file-side h2 {
+  margin: 0 0 0.55rem;
+  padding-inline: 0.32rem;
+  font-size: 1rem;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+}
+.ah-file-types {
+  display: grid;
+  gap: 0.22rem;
+  min-inline-size: 0;
+}
+.ah-file-types .ah-file-type {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  color: var(--ah-ink);
+  font-size: 0.85rem;
+  text-align: start;
+}
+.ah-file-type:is(:hover, [aria-pressed='true']) {
+  background: var(--ah-soft);
+  color: var(--ah-brand-strong);
+}
+.ah-file-types .ah-file-type[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ah-brand) 25%, var(--ah-stroke));
+}
+.ah-file-type:focus-visible {
+  outline-offset: -2px;
+}
+.ah-file-type small {
+  color: var(--ah-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.ah-file-type-icon,
+.ah-file-entry-icon,
+.ah-file-storage-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--file-tone, var(--ah-brand-strong));
+  background: color-mix(in srgb, var(--file-tone, var(--ah-brand)) 11%, var(--ah-surface));
+}
+.ah-file-type-icon {
+  inline-size: 1.72rem;
+  block-size: 1.72rem;
+  border-radius: 0.38rem;
+  font-size: 0.93rem;
+}
+.ah-file-storage {
+  display: flex;
+  gap: 0.55rem;
+  align-items: start;
+  margin-block-start: 0.85rem;
+  padding: 0.8rem 0.6rem 0.7rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--ah-stroke);
+  background: var(--file-field);
+}
+.ah-file-storage-icon {
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  border-radius: 0.42rem;
+}
+.ah-file-storage h3 {
+  margin: 0.05rem 0 0.33rem;
+  font-size: 0.8rem;
+  color: var(--ah-muted);
+  font-weight: 670;
+}
+.ah-file-storage strong {
+  font-size: 1.09rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.ah-file-storage p {
+  margin: 0.25rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--ah-muted);
+}
+
+.ah-file-workspace {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  container: file-workspace / inline-size;
+}
+.ah-file-header,
+.ah-file-toolbar,
+.ah-file-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+  padding-inline: 1rem;
+}
+.ah-file-header {
+  justify-content: space-between;
+  padding-block: 0.92rem;
+}
+.ah-file-header h2 {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.ah-file-header h2:focus-visible {
+  outline-color: var(--ah-focus);
+}
+.ah-file-header p {
+  margin: 0.12rem 0 0;
+  color: var(--ah-muted);
+  font-size: 0.85rem;
+}
+.ah-file-header > div {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
+.ah-file-search {
+  flex: 0 1 17rem;
+}
+.ah-file-toolbar {
+  justify-content: space-between;
+  border-block: 1px solid var(--ah-stroke);
+  background: var(--file-field);
+  padding-block: 0.58rem;
+}
+.ah-file-actions,
+.ah-file-nav-buttons,
+.ah-file-display {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+}
+.ah-file-actions .btn {
+  --bs-btn-padding-x: 0.63rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  white-space: nowrap;
+}
+.ah-file-selection-actions .btn:disabled {
+  opacity: 0.62;
+}
+.ah-file-selection-actions .btn-outline-danger:disabled {
+  color: var(--ah-muted);
+  border-color: var(--ah-stroke);
+}
+.ah-file-navigation {
+  flex-wrap: nowrap;
+  padding-block: 0.67rem;
+}
+.ah-file-navigation .ah-file-icon-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.ah-file-navigation .btn[aria-pressed='true'] {
+  color: var(--ah-brand-strong);
+  background: var(--ah-soft);
+  border-color: var(--ah-brand);
+}
+.ah-file-path {
+  flex: 1;
+  min-inline-size: 0;
+}
+.ah-file-path ol {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.14rem 0.42rem;
+  margin: 0;
+  padding: 0.2rem 0.57rem;
+  background: var(--file-field);
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.5rem;
+  min-block-size: 2rem;
+  font-size: 0.84rem;
+}
+.ah-file-path li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-inline-size: 0;
+}
+.ah-file-path li + li::before {
+  content: '/';
+  color: var(--ah-muted);
+}
+.ah-file-path .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.02rem 0.15rem;
+  color: var(--ah-brand-strong);
+  font-size: inherit;
+  text-decoration: none;
+  text-align: start;
+}
+.ah-file-path .btn:hover {
+  text-decoration: underline;
+}
+.ah-file-path span {
+  overflow-wrap: anywhere;
+}
+.ah-file-path [aria-current] {
+  font-weight: 690;
+}
+
+.ah-file-results {
+  min-block-size: 22rem;
+  padding: 0.45rem 1rem 1rem;
+}
+.ah-file-group + .ah-file-group {
+  margin-block-start: 1.15rem;
+}
+.ah-file-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.43rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.97rem;
+  font-weight: 750;
+}
+.ah-file-group h3 small {
+  color: var(--ah-muted);
+  background: var(--file-field);
+  padding: 0.1rem 0.42rem;
+  border-radius: 100vw;
+  font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
+}
+.ah-file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.2rem), 1fr));
+  gap: 0.57rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ah-file-grid > li {
+  min-inline-size: 0;
+}
+.ah-file-grid .ah-file-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.6rem;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.63rem;
+  padding: 0.65rem;
+  background: var(--file-field);
+  color: var(--ah-ink);
+  text-align: start;
+  font-size: 0.875rem;
+}
+.ah-file-grid .ah-file-entry:hover,
+.ah-file-grid .ah-file-entry[aria-pressed='true'] {
+  border-color: var(--ah-brand);
+  background: var(--ah-soft);
+}
+.ah-file-entry-icon {
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+  border-radius: 0.55rem;
+  font-size: 1.38rem;
+}
+.ah-file-entry-icon[data-file-kind='folder'] {
+  font-size: 1.55rem;
+  background: color-mix(in srgb, var(--file-folder) 16%, var(--ah-surface));
+}
+.ah-file-entry-copy {
+  display: grid;
+  gap: 0.13rem;
+  min-inline-size: 0;
+  line-height: 1.3;
+}
+.ah-file-entry-copy > strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-weight: 710;
+}
+.ah-file-entry-copy > small {
+  color: var(--ah-muted);
+  overflow-wrap: anywhere;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+.ah-file-entry-date {
+  display: none;
+  color: var(--ah-muted);
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+.ah-file-results.is-list .ah-file-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.28rem;
+}
+.ah-file-results.is-list .ah-file-entry {
+  flex-direction: row;
+  align-items: center;
+  padding: 0.37rem 0.55rem;
+}
+.ah-file-results.is-list .ah-file-entry-icon {
+  inline-size: 1.95rem;
+  block-size: 1.95rem;
+  font-size: 1rem;
+}
+.ah-file-results.is-list .ah-file-entry-copy {
+  flex: 1;
+}
+.ah-file-results.is-list .ah-file-entry-date {
+  display: inline;
+}
+.ah-file-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.52rem;
+  min-block-size: 14rem;
+  padding: 1rem;
+  text-align: center;
+}
+.ah-file-empty > .bi {
+  font-size: 1.85rem;
+  color: var(--ah-brand-strong);
+}
+.ah-file-empty h3,
+.ah-file-empty p {
+  margin: 0;
+}
+.ah-file-empty h3 {
+  font-size: 1.02rem;
+  font-weight: 760;
+}
+.ah-file-empty p {
+  color: var(--ah-muted);
+  font-size: 0.85rem;
+}
+.ah-file-status {
+  margin: 0;
+  padding: 0.55rem 1rem 0.7rem;
+  border-block-start: 1px solid var(--ah-stroke);
+  color: var(--ah-muted);
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+.ah-file-status:empty {
+  padding: 0;
+  border: 0;
+}
+.ah-file-manager .modal-title {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.ah-file-preview {
+  color: var(--ah-muted);
+}
+.ah-file-preview img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 54dvh;
+  margin: auto;
+  border-radius: 0.55rem;
+}
+.ah-file-preview pre {
+  color: var(--ah-ink);
+  background: var(--file-field);
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.55rem;
+  padding: 0.75rem;
+  max-block-size: 46dvh;
+  overflow: auto;
+  margin-block-end: 0.5rem;
+}
+
+@container file-manager (max-width: 48rem) {
+  .ah-file-side,
+  .ah-file-workspace {
+    flex-basis: 100%;
+  }
+  .ah-file-side {
+    padding: 0.57rem 0.7rem;
+  }
+  .ah-file-side h2 {
+    font-size: 0.9rem;
+  }
+  .ah-file-types {
+    display: flex;
+    overflow-x: auto;
+    padding-block-end: 0.2rem;
+    scrollbar-width: thin;
+  }
+  .ah-file-type {
+    flex: none;
+    white-space: nowrap;
+  }
+  .ah-file-storage {
+    display: none;
+  }
+}
+@container file-workspace (max-width: 32rem) {
+  .ah-file-header,
+  .ah-file-toolbar,
+  .ah-file-navigation,
+  .ah-file-results {
+    padding-inline: 0.68rem;
+  }
+  .ah-file-search {
+    flex: 1 1 100%;
+  }
+  .ah-file-selection-actions .btn {
+    --bs-btn-padding-x: 0.34rem;
+    --bs-btn-font-size: 0.8rem;
+    gap: 0.26rem;
+  }
+  .ah-file-navigation {
+    flex-wrap: wrap;
+  }
+  .ah-file-path {
+    flex: 1 1 100%;
+    order: 1;
+  }
+  .ah-file-display {
+    margin-inline-start: auto;
+  }
+  .ah-file-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ah-file-results.is-list .ah-file-entry-date {
+    display: none;
+  }
+}

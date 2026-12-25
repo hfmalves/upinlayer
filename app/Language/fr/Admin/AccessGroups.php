@@ -1,0 +1,20 @@
+<?php
+return ['ui' => [
+    'empty' => 'Aucun groupe d’accès pour le moment.',
+    'no_description' => 'Sans description.',
+    'member' => 'utilisateur',
+    'members' => 'utilisateurs',
+    'edit' => 'Modifier',
+    'edit_group' => 'Modifier le groupe',
+    'cancel' => 'Annuler',
+    'has_members' => 'Ce groupe contient des utilisateurs. Changez-les de groupe avant de le supprimer.',
+    'delete_help' => 'Le groupe et ses autorisations sont supprimés. Cette action est irréversible.',
+    'allowed' => 'autorisées',
+    'all' => 'Tout autoriser',
+    'summary' => 'Résumé du groupe',
+    'back' => 'Retour aux groupes',
+    'name_used' => 'Un groupe portant ce nom existe déjà.',
+    'created' => 'Groupe créé.',
+    'deleted' => 'Groupe supprimé.',
+    'system_locked' => 'Les groupes système ne peuvent pas être supprimés.',
+]];

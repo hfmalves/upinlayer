@@ -1,0 +1,45 @@
+/* Base defaults on top of the purchased theme (dist/css/admin.css stays untouched).
+   Every field and button is compact by default; no -sm class is needed in the views. */
+.form-control:not(.form-control-lg, .form-control-color),
+.form-select:not(.form-select-lg) {
+  min-height: 1.95rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.form-select:not(.form-select-lg, [multiple]) {
+  padding-inline-end: 1.75rem;
+  background-position: right 0.55rem center;
+}
+
+.form-control[type="file"]::file-selector-button {
+  margin: -0.25rem 0.55rem -0.25rem -0.55rem;
+  padding: 0.25rem 0.55rem;
+}
+
+.input-group-text {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.btn:not(.btn-lg) {
+  --bs-btn-font-size: 0.79rem;
+  --bs-btn-padding-x: 0.62rem;
+  --bs-btn-padding-y: 0.32rem;
+}
+
+.ah-field > span {
+  font-size: 0.82rem;
+}
+
+/* Settings entry cards */
+.settings-card {
+  position: relative;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.settings-card:hover,
+.settings-card:focus-within {
+  border-color: var(--ah-brand);
+  box-shadow: 0 6px 20px -12px rgba(24, 43, 83, 0.35);
+}

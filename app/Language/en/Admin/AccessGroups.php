@@ -1,0 +1,20 @@
+<?php
+return ['ui' => [
+    'empty' => 'There are no access groups yet.',
+    'no_description' => 'No description.',
+    'member' => 'user',
+    'members' => 'users',
+    'edit' => 'Edit',
+    'edit_group' => 'Edit group',
+    'cancel' => 'Cancel',
+    'has_members' => 'This group has users. Move them to another group before deleting it.',
+    'delete_help' => 'The group and its permissions are deleted. This cannot be undone.',
+    'allowed' => 'allowed',
+    'all' => 'Allow all',
+    'summary' => 'Group summary',
+    'back' => 'Back to groups',
+    'name_used' => 'A group with this name already exists.',
+    'created' => 'Group created.',
+    'deleted' => 'Group deleted.',
+    'system_locked' => 'System groups cannot be deleted.',
+]];

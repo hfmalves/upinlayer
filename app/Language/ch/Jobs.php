@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'title' => '任务',
+    'failed' => '失败的任务',
+    'failed_help' => '所有自动重试均已失败。',
+    'job' => '任务',
+    'company' => '企业',
+    'date' => '日期',
+    'error' => '错误',
+    'retry' => '重试',
+    'discard' => '丢弃',
+    'retried' => '任务已重新排队。',
+    'discarded' => '任务已丢弃。',
+    'not_found' => '该任务已不是失败状态。',
+    'empty' => '没有失败的任务。',
+    'worker' => '自动执行',
+    'running' => '运行中',
+    'stopped' => '已停止',
+    'stopped_help' => '邮件会即时发送，每日任务不会运行。请在服务器上定时执行此命令：',
+    'key_help' => '缺少加密密钥，邮件无法进入队列：',
+    'last_seen' => '最近活动',
+    'waiting' => '等待中',
+    'names' => [
+        'SendEmail' => '发送邮件',
+        'NotifyPlans' => '套餐到期提醒',
+        'NotifyInvoices' => '逾期发票提醒',
+        'CleanData' => '清理旧记录',
+    ],
+];

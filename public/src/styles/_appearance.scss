@@ -1,0 +1,326 @@
+.ah-display-settings {
+  --bs-offcanvas-width: 28rem;
+  --bs-offcanvas-padding-x: clamp(0.95rem, 4vw, 1.4rem);
+  --bs-offcanvas-padding-y: 1.1rem;
+  --bs-offcanvas-bg: var(--ah-surface);
+  --bs-offcanvas-border-color: var(--ah-stroke);
+  color: var(--ah-ink);
+  box-shadow: 0 0 2rem rgb(18 31 61 / 14%);
+}
+.ah-display-settings ~ .offcanvas-backdrop.show {
+  opacity: 0.22;
+}
+.ah-display-settings .offcanvas-header {
+  border-block-end: 1px solid var(--ah-stroke);
+}
+.ah-display-settings .offcanvas-title {
+  font-size: 1.24rem;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+}
+.ah-display-settings .offcanvas-body {
+  overscroll-behavior: contain;
+}
+.ah-display-footer {
+  padding: 0.8rem var(--bs-offcanvas-padding-x);
+  border-block-start: 1px solid var(--ah-stroke);
+}
+.ah-display-footer .bi {
+  margin-inline-end: 0.2rem;
+}
+.ah-display-section + .ah-display-section {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--ah-stroke);
+}
+.ah-display-section h3,
+.ah-display-section h4 {
+  margin: 0 0 0.58rem;
+  font-size: 0.92rem;
+  font-weight: 680;
+}
+.ah-display-section h4 {
+  margin-block-start: 0.95rem;
+  font-size: 0.84rem;
+}
+.ah-display-rail-options,
+.ah-display-white-accent {
+  display: none;
+}
+[data-layout='rail'] .ah-display-rail-options {
+  display: block;
+}
+[data-palette='white'] .ah-display-white-accent {
+  display: block;
+}
+
+.ah-layout-options,
+.ah-appearance-options {
+  display: grid;
+  gap: 0.5rem;
+}
+.ah-layout-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ah-appearance-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+}
+.ah-appearance-choice {
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-padding-y: 0.52rem;
+  --bs-btn-font-size: 0.8rem;
+  --bs-btn-line-height: 1.2;
+  --bs-btn-color: var(--ah-ink);
+  --bs-btn-bg: var(--ah-surface);
+  --bs-btn-border-color: var(--ah-stroke);
+  --bs-btn-hover-color: var(--ah-ink);
+  --bs-btn-hover-bg: var(--ah-canvas);
+  --bs-btn-hover-border-color: var(--ah-muted);
+  --bs-btn-active-color: var(--ah-brand-strong);
+  --bs-btn-active-bg: var(--ah-soft);
+  --bs-btn-active-border-color: var(--ah-focus);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-block-size: 2.75rem;
+}
+.ah-display-settings .btn:focus-visible,
+.ah-appearance-choice:focus-visible {
+  outline: 2px solid var(--ah-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.ah-appearance-check {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.21rem;
+  inset-inline-end: 0.21rem;
+  display: none;
+  place-items: center;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  border-radius: 50%;
+  background: var(--ah-brand);
+  color: var(--ah-on-brand, #fff);
+  font-size: 0.65rem;
+}
+.ah-appearance-choice[aria-pressed='true'] .ah-appearance-check {
+  display: grid;
+}
+.ah-appearance-glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 1rem;
+}
+.ah-layout-choice {
+  flex-direction: column;
+  justify-content: start;
+  padding: 0.32rem 0.32rem 0.4rem;
+  font-size: 0.76rem;
+}
+.ah-layout-choice .ah-appearance-check {
+  inset-block-start: 0.47rem;
+  inset-inline-end: 0.48rem;
+}
+.ah-layout-mini {
+  display: grid;
+  grid-template: 0.48rem minmax(0, 1fr) / 24% minmax(0, 1fr);
+  gap: 0.18rem;
+  inline-size: 100%;
+  block-size: 3.75rem;
+  padding: 0.3rem;
+  overflow: hidden;
+  background: var(--ah-canvas);
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.3rem;
+}
+.ah-layout-mini > span {
+  min-inline-size: 0;
+  overflow: hidden;
+  border-radius: 0.13rem;
+}
+.ah-layout-mini i {
+  display: block;
+  block-size: 0.13rem;
+  border-radius: 0.25rem;
+  background: var(--ah-stroke);
+}
+.ah-mini-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.2rem;
+  background: var(--ah-surface);
+}
+.ah-mini-header i:first-child {
+  inline-size: 0.26rem;
+  block-size: 0.26rem;
+  background: var(--ah-brand);
+}
+.ah-mini-header i:last-child {
+  inline-size: 21%;
+}
+.ah-mini-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.24rem 0.16rem;
+  background: var(--ah-nav-start);
+}
+.ah-mini-nav i {
+  background: color-mix(in srgb, var(--ah-nav-text) 66%, transparent);
+}
+.ah-mini-panel {
+  display: none;
+}
+.ah-mini-main,
+.ah-mini-panel {
+  padding: 0.26rem 0.23rem;
+  background: var(--ah-surface);
+}
+.ah-mini-main i:first-child {
+  inline-size: 48%;
+  background: color-mix(in srgb, var(--ah-brand) 55%, var(--ah-surface));
+}
+.ah-mini-main i:nth-child(2) {
+  inline-size: 67%;
+  margin-block: 0.2rem 0.28rem;
+}
+.ah-mini-main i:last-child {
+  block-size: 48%;
+  background: var(--ah-canvas);
+  border: 1px solid var(--ah-stroke);
+}
+.ah-layout-mini[data-mini-layout='full'] {
+  padding-inline-start: 0;
+  padding-block-end: 0;
+}
+.ah-layout-mini[data-mini-layout='full'] .ah-mini-nav {
+  border-radius: 0;
+}
+.ah-layout-mini[data-mini-layout^='horizontal'] {
+  grid-template: 0.48rem 0.55rem minmax(0, 1fr) / 1fr;
+  .ah-mini-nav {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 0.22rem;
+  }
+  .ah-mini-nav i {
+    inline-size: 20%;
+  }
+}
+.ah-layout-mini[data-mini-layout='horizontal-icons'] {
+  grid-template-rows: 0.48rem 0.83rem minmax(0, 1fr);
+  .ah-mini-nav i {
+    position: relative;
+    margin-block-start: 0.3rem;
+  }
+  .ah-mini-nav i::before {
+    content: '';
+    position: absolute;
+    inset-block-end: 0.24rem;
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: 0.2rem;
+    block-size: 0.2rem;
+    border-radius: 0.07rem;
+    background: inherit;
+  }
+}
+.ah-layout-mini[data-mini-layout='horizontal-full'] {
+  row-gap: 0;
+  padding: 0;
+  :is(.ah-mini-header, .ah-mini-nav) {
+    border-radius: 0;
+  }
+  .ah-mini-main {
+    margin: 0.18rem 0.3rem 0.3rem;
+  }
+}
+.ah-layout-mini[data-mini-layout='compact'] {
+  grid-template-columns: 12% minmax(0, 1fr);
+}
+.ah-layout-mini[data-mini-layout='rail'] {
+  grid-template-columns: 12% 24% minmax(0, 1fr);
+}
+:is([data-mini-layout='compact'], [data-mini-layout='rail']) .ah-mini-nav {
+  align-items: center;
+  padding-inline: 0.06rem;
+}
+:is([data-mini-layout='compact'], [data-mini-layout='rail']) .ah-mini-nav i {
+  inline-size: 0.17rem;
+  block-size: 0.17rem;
+}
+.ah-layout-mini[data-mini-layout='rail'] .ah-mini-panel {
+  display: grid;
+  align-content: start;
+  gap: 0.22rem;
+  border: 1px solid var(--ah-stroke);
+}
+.ah-mini-panel i:first-child {
+  background: var(--ah-brand);
+}
+.ah-layout-mini[data-mini-layout='none'] {
+  grid-template-columns: 1fr;
+}
+.ah-layout-mini[data-mini-layout='none'] .ah-mini-nav {
+  display: none;
+}
+.ah-layout-gallery .ah-layout-mini {
+  block-size: 4.45rem;
+  margin-block-end: 0.7rem;
+}
+.ah-layout-gallery a[aria-current='page'] {
+  border-color: var(--ah-focus);
+  background: var(--ah-soft);
+}
+
+.ah-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2.65rem, 3.35rem));
+  gap: 0.38rem;
+}
+.ah-swatch-choice {
+  padding: 0.28rem 0.14rem 0.3rem;
+  flex-direction: column;
+  gap: 0.27rem;
+  font-size: 0.69rem;
+}
+.ah-appearance-swatch {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid rgb(54 69 90 / 29%);
+  border-radius: 0.27rem;
+  background: var(--swatch);
+}
+.ah-swatch-choice .ah-appearance-check {
+  inset-block-start: 0.15rem;
+  inset-inline-end: 0.15rem;
+  box-shadow: 0 0 0 1px var(--ah-surface);
+}
+.ah-appearance-auto {
+  min-inline-size: 10.5rem;
+  justify-content: start;
+  margin-block-end: 0.55rem;
+}
+.ah-appearance-finish {
+  flex: none;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  background: var(--ah-nav-start);
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.23rem;
+}
+.ah-appearance-finish[data-finish-sample='gradient'] {
+  background: linear-gradient(155deg, var(--ah-nav-start), var(--ah-nav-end));
+}
+
+@media (max-width: 360px) {
+  .ah-layout-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

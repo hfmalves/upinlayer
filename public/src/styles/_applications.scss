@@ -1,0 +1,920 @@
+.ah-app-surface {
+  background: var(--ah-surface);
+  border: 1px solid var(--ah-stroke);
+  border-radius: var(--ah-radius);
+  box-shadow: var(--ah-shadow);
+  min-inline-size: 0;
+}
+
+.ah-mail,
+.ah-chat {
+  display: grid;
+  min-block-size: 37rem;
+}
+.ah-mail {
+  grid-template-columns: minmax(9rem, 0.52fr) minmax(15rem, 1fr) minmax(17rem, 1.6fr);
+}
+.ah-chat {
+  grid-template-columns: minmax(15rem, 0.88fr) minmax(16rem, 2fr);
+}
+.ah-mail-nav,
+.ah-mail-index,
+.ah-mail-reading,
+.ah-chat-index,
+.ah-chat-main {
+  min-inline-size: 0;
+}
+.ah-mail-nav,
+.ah-mail-index,
+.ah-chat-index {
+  border-inline-end: 1px solid var(--ah-stroke);
+}
+.ah-mail-nav {
+  background: color-mix(in srgb, var(--ah-canvas) 64%, var(--ah-surface));
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  padding: 0.95rem;
+}
+.ah-mail-nav > .btn {
+  inline-size: 100%;
+  margin-block: 0.7rem 1rem;
+}
+.ah-mail-nav .ah-app-section-heading {
+  padding: 0;
+  border: 0;
+  min-block-size: 0;
+}
+.ah-app-section-heading {
+  min-block-size: 4.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.82rem 1rem;
+  border-block-end: 1px solid var(--ah-stroke);
+}
+.ah-app-section-heading h2,
+.ah-app-toolbar h2 {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  font-weight: 800;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ah-app-section-heading h2[tabindex] {
+  scroll-margin-block-start: 4.5rem;
+}
+.ah-app-section-heading p {
+  margin: 0.12rem 0 0;
+  color: var(--ah-muted);
+  font-size: 0.84rem;
+}
+.ah-app-tabs {
+  display: grid;
+  gap: 0.25rem;
+}
+.ah-app-tabs .btn {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  gap: 0.5rem;
+  padding: 0.52rem 0.55rem;
+  color: var(--ah-muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.ah-app-tabs .btn:is(:hover, .active) {
+  color: var(--ah-brand-strong);
+  background: var(--ah-soft);
+  border-color: transparent;
+}
+.ah-app-tabs .btn .ah-app-tab-count {
+  margin-inline-start: auto;
+}
+.ah-app-tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.45rem;
+  min-block-size: 1.45rem;
+  padding-inline: 0.3rem;
+  border-radius: 100vw;
+  background: var(--ah-soft);
+  color: var(--ah-brand-strong);
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+.ah-app-tabs .active .ah-app-tab-count {
+  background: var(--ah-surface);
+}
+.ah-app-index-search {
+  padding: 0.7rem 0.9rem;
+}
+.ah-app-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+.ah-app-search > .bi {
+  position: absolute;
+  inset-inline-start: 0.8rem;
+  color: var(--ah-muted);
+  pointer-events: none;
+}
+.ah-app-search .form-control {
+  padding-inline-start: 2.15rem;
+  min-inline-size: 0;
+}
+.ah-app-feed-scroll {
+  max-block-size: max(42rem, 68dvh);
+  overflow: auto;
+}
+.ah-app-scroll-viewport {
+  overflow-anchor: none;
+}
+.os-theme-ah-app {
+  --os-size: 7px;
+  --os-padding-perpendicular: 2px;
+  --os-handle-bg: color-mix(in srgb, var(--ah-muted) 45%, transparent);
+  --os-handle-bg-hover: color-mix(in srgb, var(--ah-muted) 68%, transparent);
+  --os-handle-bg-active: var(--ah-muted);
+}
+.ah-app-feed {
+  display: grid;
+  align-content: start;
+}
+.ah-feed-row {
+  border: 0;
+  border-block-end: 1px solid var(--ah-stroke);
+  border-inline-start: 3px solid transparent;
+  border-radius: 0;
+  padding: 0.8rem 0.85rem;
+  align-items: start;
+}
+.ah-feed-row:first-child {
+  border-block-start: 1px solid var(--ah-stroke);
+}
+.ah-feed-row:last-child {
+  border-block-end: 0;
+}
+.ah-feed-row:hover {
+  background: color-mix(in srgb, var(--ah-soft) 45%, var(--ah-surface));
+}
+.ah-feed-row[aria-current='true'] {
+  border-color: var(--ah-stroke);
+  border-inline-start-color: var(--ah-brand);
+}
+.ah-feed-row:focus-visible {
+  outline-offset: -3px;
+}
+.ah-feed-row .ah-avatar {
+  border-radius: 0.6rem;
+  margin-block-start: 0.13rem;
+}
+.ah-feed-copy {
+  display: grid;
+  gap: 0.1rem;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.ah-feed-copy > small,
+.ah-feed-line > :first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ah-feed-line {
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  line-height: 1.35;
+}
+.ah-feed-line > small:not(:first-child) {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+}
+.ah-feed-copy strong {
+  font-size: 0.91rem;
+}
+.ah-feed-copy small {
+  font-size: 0.82rem;
+}
+.ah-feed-line > span:first-child {
+  font-size: 0.88rem;
+}
+.ah-unread-dot {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 50%;
+  background: var(--ah-brand);
+  flex: 0 0 auto;
+}
+.ah-mail-star,
+[data-star-mail][aria-pressed='true'] {
+  color: var(--bs-warning-text-emphasis);
+}
+.ah-app-feed-empty {
+  color: var(--ah-muted);
+  font-size: 0.9rem;
+  padding: 1rem;
+  margin: 0;
+}
+.ah-reading {
+  display: grid;
+  align-content: start;
+}
+.ah-reading-body {
+  padding: 1.05rem 1rem 1.2rem;
+}
+.ah-reading-sender,
+.ah-chat-person,
+.ah-app-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-inline-size: 0;
+}
+.ah-reading-sender {
+  flex-wrap: wrap;
+}
+.ah-reading-sender small {
+  overflow-wrap: anywhere;
+}
+.ah-reading-text {
+  margin-block: 1.2rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-inline-size: 68ch;
+  line-height: 1.65;
+}
+.ah-icon-action {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.ah-chat-main {
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--ah-canvas) 48%, var(--ah-surface));
+}
+.ah-chat-main > .ah-app-section-heading {
+  background: var(--ah-surface);
+}
+.ah-chat-main .ah-chat-person .ah-avatar {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+.ah-chat-presence {
+  padding: 0.7rem 0.9rem 0;
+}
+.ah-chat-heading-actions,
+.ah-chat-compose-tools,
+.ah-app-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.ah-chat-heading-actions {
+  justify-content: flex-end;
+  flex: 0 0 auto;
+}
+.ah-chat-scroll {
+  flex: 1 1 auto;
+  min-block-size: 12rem;
+  max-block-size: min(40rem, 68dvh);
+  overflow: auto;
+  background: color-mix(in srgb, var(--ah-canvas) 48%, var(--ah-surface));
+}
+.ah-chat-scroll [tabindex]:focus-visible {
+  outline: 2px solid var(--ah-focus);
+  outline-offset: -2px;
+}
+.ah-chat-history {
+  gap: 1.15rem;
+  min-block-size: 0;
+  max-block-size: none;
+  overflow: visible;
+  padding: 1.2rem 1.15rem;
+}
+.ah-chat-bubble {
+  max-inline-size: min(90%, 36rem);
+  align-self: flex-start;
+}
+.ah-chat-bubble.own {
+  align-self: flex-end;
+}
+.ah-chat-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--ah-muted);
+  font-size: 0.79rem;
+  margin-block-end: 0.2rem;
+}
+.ah-chat-meta strong {
+  color: var(--ah-ink);
+}
+.ah-chat-bubble.own .ah-chat-meta {
+  justify-content: flex-end;
+}
+.ah-chat-bubble .ah-message {
+  max-inline-size: none;
+  border: 1px solid var(--ah-stroke);
+  background: var(--ah-surface);
+  border-start-start-radius: 0.2rem;
+}
+.ah-chat-bubble .ah-message.own {
+  background: var(--ah-soft);
+  border-start-start-radius: 0.55rem;
+  border-start-end-radius: 0.2rem;
+}
+.ah-chat-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  border-block-start: 1px solid var(--ah-stroke);
+}
+.ah-chat-composer {
+  border-block-start: 1px solid var(--ah-stroke);
+  background: var(--ah-surface);
+  margin-block-start: auto;
+}
+.ah-chat-composer .ah-chat-compose {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  border: 0;
+}
+.ah-chat-compose-tools .ah-icon-action {
+  block-size: 2.5rem;
+  inline-size: 2.2rem;
+}
+.ah-chat-composer-status {
+  padding: 0 1rem 0.65rem;
+  color: var(--ah-muted);
+}
+.ah-chat-composer-status:empty {
+  display: none;
+}
+.ah-chat-drafts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.45rem;
+  padding: 0.65rem 1rem 0;
+}
+.ah-chat-emoji {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin: 0.65rem 1rem 0;
+  padding: 0.35rem;
+  border: 1px solid var(--ah-stroke);
+  border-radius: var(--ah-radius);
+  inline-size: fit-content;
+}
+.ah-chat-emoji .btn {
+  font-size: 1rem;
+  padding: 0.25rem 0.4rem;
+}
+.ah-chat-emoji .btn:is(:hover, :focus-visible) {
+  background: var(--ah-soft);
+}
+.ah-chat-media {
+  display: grid;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  margin-block-start: 0.35rem;
+}
+.ah-chat-file {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--ah-stroke);
+  border-radius: var(--ah-radius);
+  background: var(--ah-surface);
+  padding: 0.42rem 0.5rem;
+  min-inline-size: 0;
+}
+.ah-chat-file > span {
+  display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+}
+.ah-chat-file > small,
+.ah-chat-file span small {
+  color: var(--ah-muted);
+  font-size: 0.75rem;
+}
+.ah-chat-file :is(button, a) {
+  margin-inline-start: auto;
+}
+.ah-chat-file img {
+  object-fit: cover;
+  border-radius: 0.3rem;
+}
+.ah-chat-image {
+  max-inline-size: min(100%, 22rem);
+  max-block-size: 15rem;
+  object-fit: contain;
+  border-radius: var(--ah-radius);
+}
+.ah-chat-media audio {
+  max-inline-size: 100%;
+  inline-size: 18rem;
+  min-block-size: 2.25rem;
+}
+
+.ah-app-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: 0.8rem;
+}
+.ah-app-summary .ah-metric {
+  align-items: center;
+  padding: 0.8rem 0.95rem;
+  box-shadow: none;
+}
+.ah-app-summary .ah-metric-label {
+  font-size: 0.86rem;
+}
+.ah-app-summary .ah-metric-value {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+}
+.ah-app-summary .ah-metric p:empty,
+.ah-app-status:empty {
+  display: none;
+}
+.ah-app-status:not(:empty) {
+  margin-block-start: 0.55rem;
+}
+.ah-app-toolbar,
+.ah-app-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.ah-app-filters {
+  justify-content: flex-start;
+  margin-block-end: 0.85rem;
+  align-items: flex-end;
+}
+.ah-app-filters .ah-app-search {
+  flex: 1 1 15rem;
+  max-inline-size: 25rem;
+}
+.ah-app-filters .ah-field {
+  flex: 0 1 12rem;
+}
+.ah-app-register .ah-table th {
+  background: color-mix(in srgb, var(--ah-canvas) 66%, var(--ah-surface));
+}
+.ah-app-register .ah-table td {
+  padding-block: 0.72rem;
+}
+.ah-app-register .ah-table td:first-child {
+  min-inline-size: 10rem;
+}
+.ah-app-register .ah-table td:last-child .btn {
+  white-space: nowrap;
+}
+.ah-app-register .ah-table .ah-app-row-actions {
+  flex-wrap: nowrap;
+}
+.ah-register-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  flex-wrap: wrap;
+  border-block-start: 1px solid var(--ah-stroke);
+  padding-block-start: 0.75rem;
+  margin-block-start: 0.65rem;
+  font-size: 0.84rem;
+}
+.ah-app-identity > :not(.ah-avatar) {
+  min-inline-size: 0;
+}
+.ah-app-identity .ah-avatar {
+  border-radius: 0.55rem;
+}
+.ah-app-identity time,
+.ah-app-register time {
+  white-space: nowrap;
+}
+
+.ah-board-workspace .ah-board {
+  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.25rem), 1fr));
+}
+.ah-board-workspace .ah-board-column {
+  --lane-color: #67768a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: color-mix(in srgb, var(--lane-color) 5%, var(--ah-canvas));
+  padding: 0.72rem;
+}
+.ah-board-workspace .ah-board-column[data-board-tone='primary'] {
+  --lane-color: var(--ah-brand);
+}
+.ah-board-workspace .ah-board-column[data-board-tone='success'] {
+  --lane-color: #258650;
+}
+.ah-board-workspace .ah-board-column[data-board-tone='warning'] {
+  --lane-color: var(--bs-warning-text-emphasis);
+}
+.ah-board-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.ah-board-heading h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.ah-board-dot {
+  background: var(--lane-color);
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+}
+.ah-board-cards {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+.ah-board-cards .ah-task {
+  margin: 0;
+  padding: 0.75rem;
+}
+.ah-task-title,
+.ah-task-meta,
+.ah-task-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.ah-task-title {
+  align-items: start;
+  margin-block-end: 0.45rem;
+}
+.ah-task-title h4 {
+  margin: 0;
+  align-self: center;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+.ah-task p {
+  margin-block-end: 0.7rem;
+}
+.ah-task-meta {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--ah-muted);
+}
+.ah-task-footer {
+  margin-block-start: 0.65rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--ah-stroke);
+  flex-wrap: wrap;
+}
+.ah-task-footer .ah-app-identity {
+  font-size: 0.79rem;
+}
+.ah-task-footer .ah-avatar {
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+  font-size: 0.67rem;
+}
+.ah-task-footer .form-select {
+  font-size: 0.79rem;
+}
+.ah-board-add {
+  margin-block-start: auto;
+  border-style: dashed;
+}
+
+.ah-todo-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(13.5rem, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+.ah-todo-compose {
+  border: 0;
+  padding: 0;
+}
+.ah-todo-row {
+  padding-inline: 0;
+  padding-block: 0.58rem;
+  background: transparent;
+  border-color: var(--ah-stroke);
+}
+.ah-todo-row label {
+  overflow-wrap: anywhere;
+}
+.ah-todo-row .form-check-input {
+  cursor: pointer;
+}
+.ah-todo-progress-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-block-end: 0.7rem;
+}
+.ah-todo-progress-title strong {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.ah-todo-progress dl {
+  margin: 0.8rem 0 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.ah-todo-progress dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.ah-todo-progress dt {
+  color: var(--ah-muted);
+  font-weight: 600;
+}
+.ah-todo-progress dd {
+  font-weight: 800;
+  margin: 0;
+}
+
+.ah-directory-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.7rem;
+}
+.ah-directory-card {
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.55rem;
+  padding: 0.8rem;
+  min-inline-size: 0;
+}
+.ah-directory-card .ah-app-identity {
+  margin-block-end: 0.7rem;
+}
+.ah-directory-card strong,
+.ah-directory-card small {
+  overflow-wrap: anywhere;
+}
+.ah-directory-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.ah-member-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  border-block-end: 1px solid var(--ah-stroke);
+  padding-block-end: 0.95rem;
+}
+.ah-member-summary .ah-avatar {
+  inline-size: 3.55rem;
+  block-size: 3.55rem;
+  font-size: 1.2rem;
+}
+.ah-member-summary h3 {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.17rem;
+}
+.ah-invoice-customer .ah-avatar {
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+}
+.ah-invoice-sheet {
+  max-inline-size: 59rem;
+  margin-inline: auto;
+}
+.ah-invoice-banner {
+  padding: clamp(0.95rem, 3vw, 1.6rem);
+  border: 1px solid var(--ah-stroke);
+  background: var(--ah-soft);
+  border-radius: var(--ah-radius);
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.ah-invoice-banner h3 {
+  margin: 0.18rem 0 0;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+}
+.ah-invoice-sheet-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding: 0.15rem 0.55rem;
+}
+.ah-invoice-sheet-details dt,
+.ah-invoice-total > span {
+  color: var(--ah-muted);
+  font-weight: 650;
+  font-size: 0.86rem;
+}
+.ah-invoice-sheet-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ah-invoice-sheet .ah-table th {
+  background: var(--ah-soft);
+}
+.ah-invoice-items {
+  padding: 0.8rem;
+  border: 1px solid var(--ah-stroke);
+  background: color-mix(in srgb, var(--ah-canvas) 48%, var(--ah-surface));
+  border-radius: var(--ah-radius);
+}
+.ah-invoice-line {
+  display: grid;
+  grid-template-columns: minmax(9rem, 2.2fr) minmax(5rem, 0.65fr) minmax(6rem, 0.85fr) auto;
+  align-items: end;
+  gap: 0.55rem;
+}
+
+.ah-calendar-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(13rem, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+.ah-calendar [role='heading'][aria-level='2'] {
+  font-weight: 800;
+}
+.ah-agenda {
+  display: grid;
+  gap: 0.15rem;
+}
+.ah-agenda-day {
+  border-block-start: 1px solid var(--ah-stroke);
+  padding-block: 0.5rem;
+  display: grid;
+  gap: 0.2rem;
+}
+.ah-agenda-day:first-child {
+  padding-block-start: 0;
+  border: 0;
+}
+.ah-agenda-day h3 {
+  font-size: 0.83rem;
+  color: var(--ah-muted);
+  margin: 0 0 0.2rem;
+  font-weight: 750;
+}
+.ah-agenda-event {
+  --agenda-color: var(--ah-brand);
+  display: grid;
+  gap: 0.08rem;
+  text-align: start;
+  padding: 0.4rem 0.55rem;
+  border-inline-start: 3px solid var(--agenda-color);
+  color: var(--ah-ink);
+  white-space: normal;
+  line-height: 1.35;
+}
+.ah-agenda-event:hover {
+  color: var(--ah-ink);
+  background: var(--ah-soft);
+}
+.ah-agenda-event[data-category='Delivery'] {
+  --agenda-color: #1d764f;
+}
+.ah-agenda-event[data-category='Review'] {
+  --agenda-color: #8941ae;
+}
+.ah-agenda-event[data-category='Deadline'] {
+  --agenda-color: #ad3f34;
+}
+.ah-agenda-event small {
+  color: var(--ah-muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 1150px) {
+  .ah-mail {
+    grid-template-columns: minmax(14rem, 0.95fr) minmax(16rem, 1.6fr);
+  }
+  .ah-mail-nav {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--ah-stroke);
+    border-start-end-radius: inherit;
+    border-end-start-radius: 0;
+  }
+  .ah-mail-nav > .btn {
+    inline-size: auto;
+    margin: 0;
+    order: 2;
+    margin-inline-start: auto;
+  }
+  .ah-app-tabs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .ah-calendar-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ah-agenda {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.6rem;
+  }
+  .ah-agenda-day {
+    border: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ah-mail,
+  .ah-chat,
+  .ah-todo-workspace,
+  .ah-board-workspace .ah-board {
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+  .ah-mail-index,
+  .ah-chat-index {
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--ah-stroke);
+  }
+  .ah-app-feed-scroll {
+    max-block-size: 15rem;
+  }
+  .ah-mail-nav .ah-app-tabs {
+    order: 3;
+    inline-size: 100%;
+  }
+  .ah-chat-scroll {
+    min-block-size: 14rem;
+  }
+  .ah-chat-composer .ah-chat-compose {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ah-chat-compose-tools {
+    grid-column: 1 / -1;
+  }
+  .ah-chat-heading-actions {
+    max-inline-size: 8.5rem;
+  }
+  .ah-invoice-line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ah-invoice-line > :first-child {
+    grid-column: 1 / -1;
+  }
+  .ah-app-register .ah-card-heading {
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  [data-invoice-view] .ah-card {
+    border: 0;
+  }
+  [data-invoice-view] .ah-card-heading {
+    display: none;
+  }
+  .ah-invoice-sheet {
+    color: #202e40;
+  }
+  .ah-invoice-banner {
+    background: #edf3ff;
+    border-color: #dce2ec;
+  }
+}

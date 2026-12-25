@@ -1,0 +1,223 @@
+.ah-knob-gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
+}
+.ah-knob-gallery .card-body {
+  display: grid;
+  place-items: start center;
+  min-block-size: 14rem;
+}
+.ah-knob-demo {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.ah-knob-dial {
+  --knob-color: var(--dash-blue);
+  --knob-track: var(--ah-stroke);
+  --knob-stroke: 0.63rem;
+  --knob-start: 0deg;
+  --knob-sweep: 360deg;
+  --knob-progress: 0deg;
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 9.5rem;
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.ah-knob-interactive {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.ah-knob-interactive:active {
+  cursor: grabbing;
+}
+.ah-knob-interactive:has(.ah-knob-slider:focus-visible) {
+  outline: 2px solid var(--ah-focus);
+  outline-offset: 0.28rem;
+}
+.ah-knob-ring {
+  --knob-ring-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--knob-stroke)),
+    #000 calc(100% - var(--knob-stroke) + 0.5px) calc(100% - 0.5px),
+    transparent 100%
+  );
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--knob-start),
+    var(--knob-color) 0deg var(--knob-progress),
+    var(--knob-track) var(--knob-progress) var(--knob-sweep),
+    transparent var(--knob-sweep) 360deg
+  );
+  mask-image: var(--knob-ring-mask);
+  pointer-events: none;
+}
+.ah-knob-pointer {
+  position: absolute;
+  inset: 0;
+  rotate: calc(var(--knob-start) + var(--knob-progress));
+  pointer-events: none;
+}
+.ah-knob-pointer::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--knob-stroke) / 2);
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  inline-size: 0.72rem;
+  block-size: 0.72rem;
+  border: 2px solid var(--ah-surface);
+  border-radius: 50%;
+  background: var(--knob-color);
+  box-shadow: 0 0 0 1px var(--knob-color);
+}
+.ah-knob-slider {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.ah-knob-reading {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.07rem;
+  color: var(--ah-ink);
+  text-align: center;
+}
+.ah-knob-reading :is(strong, time, input) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.ah-knob-reading strong {
+  font-size: 1.45rem;
+}
+.ah-knob-reading time {
+  font-size: 1.19rem;
+}
+.ah-knob-reading small {
+  color: var(--ah-muted);
+  font-size: 0.76rem;
+}
+.ah-knob-reading .bi {
+  color: var(--knob-color);
+  font-size: 1.3rem;
+}
+.ah-knob-number {
+  inline-size: 5.6rem;
+  padding: 0.28rem 0.22rem;
+  appearance: textfield;
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.5rem;
+  background: var(--ah-canvas);
+  color: var(--ah-ink);
+  text-align: center;
+  font-size: 1.18rem;
+  user-select: text;
+}
+.ah-knob-number::-webkit-inner-spin-button,
+.ah-knob-number::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.ah-knob-number:focus-visible {
+  outline: 2px solid var(--ah-focus);
+  outline-offset: 2px;
+}
+.ah-knob-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  inline-size: 9.5rem;
+  max-inline-size: 100%;
+  color: var(--ah-muted);
+  font-size: 0.74rem;
+}
+.ah-knob-previous {
+  margin: 0;
+  color: var(--ah-muted);
+  font-size: 0.76rem;
+}
+.ah-knob-previous strong {
+  color: var(--ah-ink);
+}
+
+.ah-knob-cursor {
+  --knob-stroke: 0.3rem;
+  --knob-color: var(--dash-teal);
+}
+.ah-knob-cursor .ah-knob-ring {
+  background: conic-gradient(
+    from var(--knob-start),
+    var(--knob-track) 0deg var(--knob-sweep),
+    transparent var(--knob-sweep) 360deg
+  );
+}
+.ah-knob-cursor .ah-knob-pointer::before {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+}
+.ah-knob-history {
+  --knob-progress: var(--knob-previous);
+  --knob-track: transparent;
+  --knob-stroke: 0.26rem;
+  inset: 0.93rem;
+  opacity: 0.42;
+}
+.ah-knob-segmented .ah-knob-ring {
+  mask-image:
+    var(--knob-ring-mask),
+    repeating-conic-gradient(from var(--knob-start), #000 0deg 8deg, transparent 8deg 12deg);
+  mask-composite: intersect;
+}
+.ah-knob-meter {
+  --knob-color: var(--dash-green);
+}
+.ah-knob-clock {
+  --knob-stroke: 0.28rem;
+}
+.ah-knob-clock [data-knob-minute] {
+  --knob-color: var(--dash-teal);
+  inset: 0.6rem;
+}
+.ah-knob-clock [data-knob-second] {
+  --knob-color: var(--dash-orange);
+  inset: 1.2rem;
+}
+.ah-knob-clock-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.65rem;
+  color: var(--ah-muted);
+  font-size: 0.72rem;
+}
+.ah-knob-clock-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+.ah-knob-clock-key li::before {
+  content: '';
+  inline-size: 0.38rem;
+  block-size: 0.38rem;
+  border-radius: 50%;
+  background: var(--dash-blue);
+}
+.ah-knob-clock-key li:nth-child(2)::before {
+  background: var(--dash-teal);
+}
+.ah-knob-clock-key li:nth-child(3)::before {
+  background: var(--dash-orange);
+}

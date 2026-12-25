@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'title' => 'Attività',
+    'failed' => 'Attività non riuscite',
+    'failed_help' => 'Non riuscite in tutti i tentativi automatici.',
+    'job' => 'Attività',
+    'company' => 'Azienda',
+    'date' => 'Data',
+    'error' => 'Errore',
+    'retry' => 'Riprova',
+    'discard' => 'Scarta',
+    'retried' => 'L’attività è tornata in coda.',
+    'discarded' => 'Attività scartata.',
+    'not_found' => 'L’attività non risulta più non riuscita.',
+    'empty' => 'Nessuna attività non riuscita.',
+    'worker' => 'Esecuzione automatica',
+    'running' => 'In funzione',
+    'stopped' => 'Ferma',
+    'stopped_help' => 'Le email partono subito e le attività giornaliere non vengono eseguite. Pianificare questo comando sul server:',
+    'key_help' => 'Manca la chiave di cifratura. Senza di essa le email non vanno in coda:',
+    'last_seen' => 'Ultima attività',
+    'waiting' => 'In attesa',
+    'names' => [
+        'SendEmail' => 'Invio email',
+        'NotifyPlans' => 'Avvisi di fine piano',
+        'NotifyInvoices' => 'Avvisi di fatture scadute',
+        'CleanData' => 'Pulizia dei dati vecchi',
+    ],
+];

@@ -1,0 +1,152 @@
+:root {
+  --ah-brand: #315fe4;
+  --ah-brand-strong: #244dac;
+  --ah-canvas: #f4f6fa;
+  --ah-surface: #fff;
+  --ah-ink: #202941;
+  --ah-muted: #59677e;
+  --ah-stroke: #dce2eb;
+  --ah-soft: #edf3ff;
+  --ah-focus: #1160de;
+  --ah-radius: 0.85rem;
+  --ah-shadow: 0 2px 5px -3px rgb(36 51 80 / 15%);
+  --bs-body-font-family: 'DM Sans Variable', 'Cairo Variable', system-ui, sans-serif;
+  --bs-body-color: var(--ah-ink);
+  --bs-body-bg: var(--ah-canvas);
+  --bs-link-color-rgb: 23, 79, 184;
+}
+
+:root[data-bs-theme='dark'] {
+  --ah-canvas: #111927;
+  --ah-surface: #1a2537;
+  --ah-ink: #e6edf8;
+  --ah-muted: #aebbd0;
+  --ah-stroke: #35445c;
+  --ah-soft: #243955;
+  --ah-brand-strong: #a9c7ff;
+  --ah-focus: #93bfff;
+  --ah-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --bs-link-color-rgb: 169, 199, 255;
+  --bs-secondary-color: var(--ah-muted);
+  --bs-border-color: var(--ah-stroke);
+}
+
+html:lang(ar) {
+  --bs-body-font-family: 'Cairo Variable', 'DM Sans Variable', system-ui, sans-serif;
+}
+body {
+  color: var(--ah-ink);
+  background: var(--ah-canvas);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+a {
+  text-underline-offset: 0.18em;
+}
+[hidden] {
+  display: none !important;
+}
+:is(a, button, summary, select):focus-visible {
+  outline: 2px solid var(--ah-focus);
+  outline-offset: 3px;
+}
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 0.875rem;
+  --bs-btn-border-radius: 0.55rem;
+  --bs-btn-padding-x: 0.85rem;
+  --bs-btn-padding-y: 0.48rem;
+}
+.btn-sm {
+  --bs-btn-font-size: 0.79rem;
+  --bs-btn-padding-x: 0.62rem;
+  --bs-btn-padding-y: 0.32rem;
+}
+.btn-outline-secondary,
+.btn-outline-primary {
+  --bs-btn-bg: var(--ah-surface);
+  --bs-btn-color: var(--ah-ink);
+  --bs-btn-border-color: var(--ah-stroke);
+  --bs-btn-hover-bg: var(--ah-soft);
+  --bs-btn-hover-color: var(--ah-brand-strong);
+  --bs-btn-hover-border-color: var(--ah-brand);
+  --bs-btn-active-bg: var(--ah-soft);
+  --bs-btn-active-color: var(--ah-brand-strong);
+  --bs-btn-active-border-color: var(--ah-brand);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--ah-brand-strong);
+}
+.btn > .bi:not(:only-child) {
+  vertical-align: -0.06em;
+}
+.form-control,
+.form-select {
+  font-size: 0.9rem;
+  border-color: var(--ah-stroke);
+  border-radius: 0.55rem;
+  padding-block: 0.52rem;
+  color: var(--ah-ink);
+  background-color: var(--ah-surface);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ah-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ah-focus) 14%, transparent);
+}
+.dropdown-menu {
+  --bs-dropdown-font-size: 0.875rem;
+  --bs-dropdown-border-color: var(--ah-stroke);
+  --bs-dropdown-border-radius: 0.7rem;
+  padding: 0.3rem;
+  box-shadow: 0 10px 36px -12px rgb(24 43 83 / 28%);
+}
+.dropdown-item {
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.7rem;
+}
+.dropdown-item .bi {
+  margin-inline-end: 0.4rem;
+}
+.modal-content {
+  border-radius: 1rem;
+  border-color: var(--ah-stroke);
+}
+.modal-header,
+.modal-footer {
+  border-color: var(--ah-stroke);
+}
+.ah-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  color: var(--ah-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 1.18rem;
+  letter-spacing: -0.045em;
+}
+.ah-brand-emblem {
+  display: block;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.ah-toasts {
+  z-index: 1095;
+}
+.toast {
+  background-color: var(--ah-surface);
+}
+.dropdown-menu,
+.modal-content,
+.offcanvas {
+  --bs-body-bg: var(--ah-surface);
+}
+.modal-body > :last-child {
+  margin-block-end: 0;
+}
+.bi {
+  line-height: 1;
+}

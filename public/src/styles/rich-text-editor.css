@@ -1,0 +1,241 @@
+.ah-editor-example {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.65rem;
+}
+.ah-editor-example > .form-label {
+  margin: 0;
+  font-weight: 650;
+}
+.ah-editor-frame {
+  min-inline-size: 0;
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.7rem;
+  background: var(--ah-surface);
+}
+.ah-editor-frame:has(.tiptap:focus) {
+  border-color: var(--ah-brand);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ah-focus) 18%, transparent);
+}
+.ah-editor-toolbar {
+  display: grid;
+  gap: 0.42rem;
+  padding: 0.55rem 0.65rem;
+  border-block-end: 1px solid var(--ah-stroke);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: color-mix(in srgb, var(--ah-canvas) 70%, var(--ah-surface));
+}
+.ah-editor-tools,
+.ah-editor-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+.ah-editor-tools {
+  gap: 0.35rem 0.55rem;
+}
+.ah-editor-tool-group:has(+ .ah-editor-tool-group) {
+  padding-inline-end: 0.55rem;
+  border-inline-end: 1px solid var(--ah-stroke);
+}
+.ah-editor-tool.btn {
+  --bs-btn-color: var(--ah-ink);
+  --bs-btn-hover-color: var(--ah-brand-strong);
+  --bs-btn-hover-bg: var(--ah-soft);
+  --bs-btn-active-color: var(--ah-brand-strong);
+  --bs-btn-active-bg: var(--ah-soft);
+  --bs-btn-border-radius: 0.38rem;
+  --bs-btn-disabled-border-color: transparent;
+  display: inline-flex;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.36rem;
+}
+.ah-editor-tool.btn[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ah-brand) 38%, var(--ah-stroke));
+  background: var(--ah-soft);
+  color: var(--ah-brand-strong);
+}
+.ah-editor-tool.btn.ah-editor-tool-labeled {
+  padding-inline: 0.55rem;
+  border-color: var(--ah-stroke);
+  background: var(--ah-surface);
+  color: var(--ah-brand-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.ah-editor-tool.btn.ah-editor-tool-labeled:hover {
+  border-color: var(--ah-brand);
+  background: var(--ah-soft);
+}
+.ah-editor-select.form-select {
+  inline-size: auto;
+  max-inline-size: 100%;
+  min-block-size: 2rem;
+  font-size: 0.79rem;
+}
+.ah-editor-select:disabled {
+  opacity: 0.65;
+}
+
+.ah-editor-frame .tiptap {
+  min-block-size: 11rem;
+  padding: 0.95rem 1rem 1.2rem;
+  outline: none;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.ah-editor-full .tiptap {
+  min-block-size: 14rem;
+}
+.ah-editor-frame .tiptap > :first-child {
+  margin-block-start: 0;
+}
+.ah-editor-frame .tiptap > :last-child {
+  margin-block-end: 0;
+}
+.ah-editor-frame .tiptap :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.ah-editor-frame .tiptap h1 {
+  font-size: 1.7rem;
+}
+.ah-editor-frame .tiptap h2 {
+  font-size: 1.4rem;
+}
+.ah-editor-frame .tiptap h3 {
+  font-size: 1.2rem;
+}
+.ah-editor-frame .tiptap :is(p, ol, ul, pre, blockquote) {
+  margin-block-end: 0.7rem;
+}
+.ah-editor-frame .tiptap :is(ol, ul) {
+  padding-inline-start: 1.4rem;
+}
+.ah-editor-frame .tiptap li > p {
+  margin-block-end: 0.2rem;
+}
+.ah-editor-frame .tiptap blockquote {
+  padding: 0.5rem 0.8rem;
+  border-inline-start: 0.2rem solid var(--ah-brand);
+  background: var(--ah-soft);
+}
+.ah-editor-frame .tiptap blockquote > :last-child {
+  margin-block-end: 0;
+}
+.ah-editor-frame .tiptap pre,
+.ah-editor-payload {
+  max-inline-size: 100%;
+  overflow: auto;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--ah-stroke);
+  border-radius: 0.45rem;
+  background: var(--ah-canvas);
+}
+.ah-editor-payload {
+  max-block-size: 12rem;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ah-editor-frame .tiptap img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.ah-editor-frame .tiptap iframe {
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.ah-editor-frame .tiptap .ProseMirror-selectednode {
+  outline: 2px solid var(--ah-focus);
+}
+
+.ah-editor-frame .tiptap ul[data-type='taskList'] {
+  padding-inline-start: 0;
+  list-style: none;
+}
+.ah-editor-frame .tiptap ul[data-type='taskList'] > li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.ah-editor-frame .tiptap ul[data-type='taskList'] input[type='checkbox'] {
+  accent-color: var(--ah-brand);
+}
+.ah-editor-frame .tiptap .tableWrapper {
+  overflow-x: auto;
+}
+.ah-editor-frame .tiptap table {
+  inline-size: 100%;
+  max-inline-size: 43rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.ah-editor-frame .tiptap :is(td, th) {
+  position: relative;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--ah-stroke);
+  vertical-align: top;
+}
+.ah-editor-frame .tiptap th {
+  background: var(--ah-soft);
+}
+.ah-editor-frame .tiptap :is(td, th) > :last-child {
+  margin-block-end: 0;
+}
+.ah-editor-frame .tiptap .selectedCell::after {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--ah-brand) 16%, transparent);
+  pointer-events: none;
+  content: '';
+}
+
+@media (pointer: coarse) {
+  .ah-editor-tool.btn,
+  .ah-editor-select.form-select {
+    min-block-size: 2.4rem;
+  }
+  .ah-editor-tool.btn {
+    min-inline-size: 2.4rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ah-editor-tools {
+    gap: 0.25rem;
+  }
+  .ah-editor-tool-group {
+    display: contents;
+  }
+  .ah-editor-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ah-editor-select.form-select {
+    min-inline-size: 0;
+    inline-size: 100%;
+    padding-inline: 0.45rem 1.35rem;
+    background-position: right 0.4rem center;
+    background-size: 13px 10px;
+    text-overflow: ellipsis;
+  }
+  .ah-editor-select.form-select:dir(rtl) {
+    background-position: left 0.4rem center;
+  }
+}
+
+@media (max-width: 340px) {
+  .ah-editor-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

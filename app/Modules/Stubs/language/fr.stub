@@ -1,0 +1,20 @@
+<?php
+
+return [
+    'name' => '{Name}',
+    'description' => '',
+    'items' => 'Enregistrements',
+    'create' => 'Nouvel enregistrement',
+    'edit' => 'Modifier l’enregistrement',
+    'delete' => 'Supprimer',
+    'item_name' => 'Nom',
+    'actions' => 'Actions',
+    'empty' => 'Aucun enregistrement.',
+    'saved' => 'Enregistrement sauvegardé.',
+    'deleted' => 'Enregistrement supprimé.',
+    'not_found' => 'L’enregistrement n’existe plus.',
+    'save_error' => 'Impossible d’enregistrer.',
+    'delete_help' => 'L’enregistrement n’apparaîtra plus dans la liste.',
+    'cancel' => 'Annuler',
+    'save' => 'Enregistrer',
+];
