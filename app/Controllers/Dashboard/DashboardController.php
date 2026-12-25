@@ -4,6 +4,7 @@ namespace App\Controllers\Dashboard;
 
 use App\Controllers\BaseController;
 use App\Models\AuditLogModel;
+use App\Services\SetupSteps;
 
 /** First page of a company: joins what each module of its plan has to show. */
 class DashboardController extends BaseController
@@ -33,6 +34,7 @@ class DashboardController extends BaseController
         return view('dashboard/index', [
             'title' => lang('Admin/Dashboard.page_title'),
             'name' => (string) (auth_user()['name'] ?? ''),
+            'setup' => current_tenant_id() ? (new SetupSteps())->pending() : null,
             'health' => $health,
             'actions' => $actions,
             'kpis' => $kpis,

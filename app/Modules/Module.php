@@ -57,6 +57,33 @@ abstract class Module
         return [];
     }
 
+    /**
+     * What a new company has to do first (see App\Services\SetupSteps).
+     *
+     * @return list<array{key: string, title: string, help: string, icon: string, path: string, permission: string, order: int, done: callable(): bool}>
+     */
+    public function setup(): array
+    {
+        return [];
+    }
+
+    /** A step that is done when there is a record. @param class-string<\App\Models\TenantModel> $model */
+    protected function setupStep(string $key, string $path, string $permission, string $icon, int $order, string $model, array $where = []): array
+    {
+        $file = basename(str_replace('\\', '/', substr(static::class, 0, (int) strrpos(static::class, '\\'))));
+
+        return [
+            'key' => $key,
+            'title' => lang("{$file}.setup_{$key}"),
+            'help' => lang("{$file}.setup_{$key}_help"),
+            'icon' => $icon,
+            'path' => $path,
+            'permission' => $permission,
+            'order' => $order,
+            'done' => static fn (): bool => model($model, false)->where($where)->countAllResults() > 0,
+        ];
+    }
+
     /** @return class-string<DashboardPart>|null What it shows in the dashboard. */
     public function dashboard(): ?string
     {

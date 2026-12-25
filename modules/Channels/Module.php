@@ -3,6 +3,7 @@
 namespace Modules\Channels;
 
 use App\Modules\Module as BaseModule;
+use Modules\Channels\Models\ChannelModel;
 use Modules\Channels\Services\Dashboard;
 use Modules\Channels\Controllers\PricesController;
 use Modules\Channels\Jobs\ImportScheduled;
@@ -33,6 +34,13 @@ class Module extends BaseModule
     public function frequentJobs(): array
     {
         return [ImportScheduled::class];
+    }
+
+    public function setup(): array
+    {
+        return [
+            $this->setupStep('channel', 'channels', 'channels.channels.create', 'bi-arrow-left-right', 55, ChannelModel::class),
+        ];
     }
 
     public function icon(): string

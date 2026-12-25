@@ -32,6 +32,13 @@ $routes->group('', ['namespace' => 'App\Controllers\Dashboard', 'filter' => 'aut
     $routes->get('dashboard', 'DashboardController::index');
 });
 
+$routes->group('setup', ['namespace' => 'App\Controllers\Setup'], static function ($routes) {
+    $can = 'authpermission:settings.company.update';
+    $routes->get('/', 'SetupController::index', ['filter' => ['auth', $can]]);
+    $routes->post('skip', 'SetupController::skip', ['filter' => ['auth', $can, 'csrf']]);
+    $routes->post('hide', 'SetupController::hide', ['filter' => ['auth', $can, 'csrf']]);
+});
+
 $routes->group('settings', ['filter' => 'auth'], function ($routes) {
     $routes->get('/', '\App\Controllers\Settings\SettingsController::index');
     $routes->group('company', ['namespace' => 'App\Controllers\Settings\Company'], function ($routes) {

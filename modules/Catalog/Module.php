@@ -3,6 +3,11 @@
 namespace Modules\Catalog;
 
 use App\Modules\Module as BaseModule;
+use Modules\Catalog\Models\LanguageModel;
+use Modules\Catalog\Models\CategoryModel;
+use Modules\Catalog\Models\AttributeModel;
+use Modules\Catalog\Models\ProductModel;
+use Modules\Catalog\Models\SupplierModel;
 use Modules\Catalog\Services\Dashboard;
 
 class Module extends BaseModule
@@ -25,6 +30,17 @@ class Module extends BaseModule
     public function dashboard(): ?string
     {
         return Dashboard::class;
+    }
+
+    public function setup(): array
+    {
+        return [
+            $this->setupStep('languages', 'catalog/languages', 'catalog.languages.create', 'bi-translate', 20, LanguageModel::class),
+            $this->setupStep('categories', 'catalog/categories', 'catalog.categories.create', 'bi-diagram-3', 30, CategoryModel::class),
+            $this->setupStep('attributes', 'catalog/attributes', 'catalog.attributes.create', 'bi-sliders', 40, AttributeModel::class),
+            $this->setupStep('products', 'catalog/products', 'catalog.products.create', 'bi-tag', 50, ProductModel::class),
+            $this->setupStep('suppliers', 'catalog/suppliers', 'catalog.suppliers.create', 'bi-truck', 60, SupplierModel::class),
+        ];
     }
 
     public function icon(): string

@@ -17,7 +17,7 @@ use Modules\Requests\Controllers\RequestsController;
 use Modules\Requests\Models\ItemModel;
 use Modules\Requests\Models\RequestModel;
 
-foreach (['Catalog', 'Channels', 'Traceability', 'Evidence', 'Requests', 'Passports'] as $module) {
+foreach (['Catalog', 'Channels', 'Traceability', 'Evidence', 'Requests', 'Passports', 'Api'] as $module) {
     $runner = new CodeIgniter\Database\MigrationRunner(config(Config\Migrations::class), $db);
     $runner->setNamespace('Modules\\' . $module);
     check($runner->latest(), 'Migration failed: ' . $module);

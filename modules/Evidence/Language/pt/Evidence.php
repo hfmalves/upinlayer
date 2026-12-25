@@ -42,4 +42,6 @@ return [
     'dash_pending' => 'Provas por aprovar',
     'dash_calendar' => 'Quando acabam as provas',
     'dash_calendar_help' => 'Provas aprovadas que terminam em cada mês.',
+    'setup_documents' => 'Guardar o primeiro certificado',
+    'setup_documents_help' => 'As provas do que diz sobre os artigos. Avisamos antes de acabarem.',
 ];

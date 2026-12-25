@@ -150,4 +150,6 @@ return [
     'schedule_denied' => 'To import automatically you need permission to create and edit products.',
     'next_import' => 'Next automatic import: {0}',
     'schedule_stopped' => 'The automatic tasks are stopped on the server. Contact support.',
+    'setup_channel' => 'Connect a channel',
+    'setup_channel_help' => 'Bring your products from Excel, an API or your ERP.',
 ];

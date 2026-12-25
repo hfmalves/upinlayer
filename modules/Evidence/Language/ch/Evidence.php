@@ -42,4 +42,6 @@ return [
     'dash_pending' => '待批准的证明',
     'dash_calendar' => '证明到期时间',
     'dash_calendar_help' => '每月到期的已批准证明。',
+    'setup_documents' => '保存第一份证书',
+    'setup_documents_help' => '产品声明的证明，到期前会提醒您。',
 ];

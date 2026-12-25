@@ -12,6 +12,7 @@
         'gauge' => $health,
         'actions' => $actions,
     ], ['saveData' => false]) ?>
+    <?= !empty($setup) ? view('dashboard/setup', ['setup' => $setup], ['saveData' => false]) : '' ?>
     <?= view('dashboard/blocks', ['kpis' => $kpis, 'cards' => $cards], ['saveData' => false]) ?>
 </div>
 <?= $this->endSection() ?>

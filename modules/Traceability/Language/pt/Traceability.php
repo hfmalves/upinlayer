@@ -42,4 +42,6 @@ return [
     'dash_batches' => '{0} lotes',
     'dash_recalled' => 'Lotes recolhidos',
     'dash_life' => 'A vida das peças',
+    'setup_materials' => 'Registar os materiais',
+    'setup_materials_help' => 'Algodão, elastano, botões: aquilo de que os artigos são feitos.',
 ];

@@ -87,4 +87,6 @@ return [
     'portal_private' => 'Questo link è solo per lei. Non lo condivida: chi lo ha può vedere e rispondere a queste richieste.',
     'supplier_told' => 'Salvato. Il fornitore è stato avvisato via email.',
     'supplier_not_told' => 'Salvato, ma l’email al fornitore non è stata inviata.',
+    'setup_request' => 'Chiedere dati a un fornitore',
+    'setup_request_help' => 'Il fornitore risponde da un link, senza account.',
 ];

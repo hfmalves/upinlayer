@@ -3,6 +3,7 @@
 namespace Modules\Requests;
 
 use App\Modules\Module as BaseModule;
+use Modules\Requests\Models\RequestModel;
 use Modules\Requests\Jobs\RemindSuppliers;
 use Modules\Requests\Services\Dashboard;
 
@@ -27,6 +28,13 @@ class Module extends BaseModule
     public function dashboard(): ?string
     {
         return Dashboard::class;
+    }
+
+    public function setup(): array
+    {
+        return [
+            $this->setupStep('request', 'requests', 'requests.requests.create', 'bi-send', 75, RequestModel::class),
+        ];
     }
 
     public function icon(): string

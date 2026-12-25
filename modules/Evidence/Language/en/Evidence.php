@@ -42,4 +42,6 @@ return [
     'dash_pending' => 'Documents to approve',
     'dash_calendar' => 'When documents expire',
     'dash_calendar_help' => 'Approved documents that end in each month.',
+    'setup_documents' => 'Keep the first certificate',
+    'setup_documents_help' => 'The proof of what you say about the products. We warn you before they expire.',
 ];

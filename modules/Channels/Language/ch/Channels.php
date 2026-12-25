@@ -150,4 +150,6 @@ return [
     'schedule_denied' => '自动导入需要创建和编辑产品的权限。',
     'next_import' => '下次自动导入：{0}',
     'schedule_stopped' => '服务器自动任务已停止，请联系支持。',
+    'setup_channel' => '连接渠道',
+    'setup_channel_help' => '从 Excel、API 或 ERP 导入产品。',
 ];

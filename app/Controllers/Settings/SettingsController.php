@@ -24,6 +24,16 @@ final class SettingsController extends BaseController
             ];
         }
 
+        if (auth_can('settings.company.update')) {
+            $areas[] = [
+                'icon' => 'bi-signpost',
+                'url' => site_url('setup'),
+                'title' => lang('Setup.title'),
+                'description' => lang('Setup.intro'),
+                'count' => null,
+            ];
+        }
+
         return view('settings/index', ['areas' => $areas, 'title' => lang('Admin/SettingsNavigation.title')]);
     }
 }

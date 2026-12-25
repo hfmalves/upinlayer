@@ -42,4 +42,6 @@ return [
     'dash_batches' => '{0} lotti',
     'dash_recalled' => 'Lotti richiamati',
     'dash_life' => 'La vita dei pezzi',
+    'setup_materials' => 'Registrare i materiali',
+    'setup_materials_help' => 'Cotone, elastan, bottoni: di cosa sono fatti gli articoli.',
 ];

@@ -3,6 +3,7 @@
 namespace Modules\Traceability;
 
 use App\Modules\Module as BaseModule;
+use Modules\Traceability\Models\MaterialModel;
 use Modules\Traceability\Controllers\ComponentsController;
 use Modules\Traceability\Services\Dashboard;
 
@@ -27,6 +28,13 @@ class Module extends BaseModule
     public function dashboard(): ?string
     {
         return Dashboard::class;
+    }
+
+    public function setup(): array
+    {
+        return [
+            $this->setupStep('materials', 'traceability/materials', 'traceability.materials.create', 'bi-layers', 65, MaterialModel::class),
+        ];
     }
 
     public function icon(): string

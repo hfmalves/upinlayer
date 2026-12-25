@@ -177,4 +177,8 @@ return [
     'too_many_labels' => 'Se permiten hasta {0} pasaportes y {1} etiquetas cada vez.',
     'print' => 'Imprimir',
     'print_help' => '{0} etiquetas. En la ventana de la impresora elija escala 100 % y sin márgenes.',
+    'setup_schema' => 'Definir las reglas del pasaporte',
+    'setup_schema_help' => 'Qué es obligatorio y quién puede ver cada campo. Active las reglas al final.',
+    'setup_passport' => 'Publicar el primer pasaporte',
+    'setup_passport_help' => 'Una vez publicado, imprima la etiqueta con el código QR.',
 ];

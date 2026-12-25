@@ -87,4 +87,6 @@ return [
     'portal_private' => 'This link is only for you. Do not share it: anyone who has it can see and answer these requests.',
     'supplier_told' => 'Saved. The supplier was told by email.',
     'supplier_not_told' => 'Saved, but the email to the supplier was not sent.',
+    'setup_request' => 'Ask a supplier for data',
+    'setup_request_help' => 'The supplier answers through a link, without an account.',
 ];

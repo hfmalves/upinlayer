@@ -177,4 +177,8 @@ return [
     'too_many_labels' => 'São permitidos até {0} passaportes e {1} etiquetas de cada vez.',
     'print' => 'Imprimir',
     'print_help' => '{0} etiquetas. Na janela da impressora escolha escala 100% e sem margens.',
+    'setup_schema' => 'Definir as regras do passaporte',
+    'setup_schema_help' => 'O que é obrigatório e quem pode ver cada campo. Ative as regras no fim.',
+    'setup_passport' => 'Publicar o primeiro passaporte',
+    'setup_passport_help' => 'Depois de publicado, imprima a etiqueta com o código QR.',
 ];

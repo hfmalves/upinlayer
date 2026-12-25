@@ -3,6 +3,8 @@
 namespace Modules\Passports;
 
 use App\Modules\Module as BaseModule;
+use Modules\Passports\Models\SchemaModel;
+use Modules\Passports\Models\PassportModel;
 use Modules\Passports\Jobs\ReconcileRegistry;
 use Modules\Passports\Jobs\RefreshScores;
 use Modules\Passports\Services\Dashboard;
@@ -28,6 +30,14 @@ class Module extends BaseModule
     public function dashboard(): ?string
     {
         return Dashboard::class;
+    }
+
+    public function setup(): array
+    {
+        return [
+            $this->setupStep('schema', 'passports/schemas', 'passports.schemas.create', 'bi-list-check', 80, SchemaModel::class, ['status' => 'active']),
+            $this->setupStep('passport', 'passports/passports', 'passports.passports.create', 'bi-qr-code', 85, PassportModel::class, ['current_version >' => 0]),
+        ];
     }
 
     public function icon(): string

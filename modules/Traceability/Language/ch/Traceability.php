@@ -42,4 +42,6 @@ return [
     'dash_batches' => '{0} 个批次',
     'dash_recalled' => '已召回批次',
     'dash_life' => '单品生命周期',
+    'setup_materials' => '登记材料',
+    'setup_materials_help' => '棉、氨纶、纽扣等产品材料。',
 ];

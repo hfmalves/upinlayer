@@ -27,6 +27,7 @@ class SettingsCompanyModel extends TenantModel
         'language',
         'timezone',
         'currency_code',
+        'setup',
     ];
 
     protected bool $allowEmptyInserts = false;

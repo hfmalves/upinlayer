@@ -150,4 +150,6 @@ return [
     'schedule_denied' => 'Per importare da solo serve il permesso di creare e modificare prodotti.',
     'next_import' => 'Prossima importazione automatica: {0}',
     'schedule_stopped' => 'Le attività automatiche sono ferme sul server. Contatti il supporto.',
+    'setup_channel' => 'Collegare un canale',
+    'setup_channel_help' => 'Porti gli articoli da Excel, da un’API o dal suo ERP.',
 ];

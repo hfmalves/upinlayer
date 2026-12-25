@@ -42,4 +42,6 @@ return [
     'dash_batches' => '{0} batches',
     'dash_recalled' => 'Recalled batches',
     'dash_life' => 'The life of the pieces',
+    'setup_materials' => 'Register the materials',
+    'setup_materials_help' => 'Cotton, elastane, buttons: what the products are made of.',
 ];

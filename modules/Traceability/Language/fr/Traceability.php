@@ -42,4 +42,6 @@ return [
     'dash_batches' => '{0} lots',
     'dash_recalled' => 'Lots rappelés',
     'dash_life' => 'La vie des pièces',
+    'setup_materials' => 'Enregistrer les matériaux',
+    'setup_materials_help' => 'Coton, élasthanne, boutons : ce qui compose les articles.',
 ];

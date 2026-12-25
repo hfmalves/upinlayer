@@ -42,4 +42,6 @@ return [
     'dash_pending' => 'Prove da approvare',
     'dash_calendar' => 'Quando scadono le prove',
     'dash_calendar_help' => 'Prove approvate in scadenza ogni mese.',
+    'setup_documents' => 'Salvare il primo certificato',
+    'setup_documents_help' => 'Le prove di ciò che dichiara. Avvisiamo prima della scadenza.',
 ];

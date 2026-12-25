@@ -177,4 +177,8 @@ return [
     'too_many_labels' => 'Fino a {0} passaporti e {1} etichette per volta.',
     'print' => 'Stampa',
     'print_help' => '{0} etichette. Nella finestra di stampa scelga scala 100% e senza margini.',
+    'setup_schema' => 'Definire le regole del passaporto',
+    'setup_schema_help' => 'Cosa è obbligatorio e chi vede ogni campo. Attivi le regole alla fine.',
+    'setup_passport' => 'Pubblicare il primo passaporto',
+    'setup_passport_help' => 'Dopo la pubblicazione, stampi l’etichetta con il codice QR.',
 ];

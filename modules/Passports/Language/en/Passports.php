@@ -177,4 +177,8 @@ return [
     'too_many_labels' => 'Up to {0} passports and {1} labels at a time.',
     'print' => 'Print',
     'print_help' => '{0} labels. In the printer window choose scale 100% and no margins.',
+    'setup_schema' => 'Set the rules of the passport',
+    'setup_schema_help' => 'What is required and who can see each field. Activate the rules at the end.',
+    'setup_passport' => 'Publish the first passport',
+    'setup_passport_help' => 'Once published, print the label with the QR code.',
 ];

@@ -42,4 +42,6 @@ return [
     'dash_pending' => 'Pruebas por aprobar',
     'dash_calendar' => 'Cuándo caducan las pruebas',
     'dash_calendar_help' => 'Pruebas aprobadas que caducan cada mes.',
+    'setup_documents' => 'Guardar el primer certificado',
+    'setup_documents_help' => 'Las pruebas de lo que dice sobre los artículos. Avisamos antes de que caduquen.',
 ];

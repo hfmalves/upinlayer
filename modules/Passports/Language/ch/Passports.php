@@ -177,4 +177,8 @@ return [
     'too_many_labels' => '每次最多 {0} 个护照和 {1} 张标签。',
     'print' => '打印',
     'print_help' => '{0} 张标签。打印时请选择 100% 比例且无边距。',
+    'setup_schema' => '设置护照规则',
+    'setup_schema_help' => '设定必填项和可见范围，最后启用规则。',
+    'setup_passport' => '发布第一个护照',
+    'setup_passport_help' => '发布后打印带二维码的标签。',
 ];

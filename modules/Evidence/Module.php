@@ -3,6 +3,7 @@
 namespace Modules\Evidence;
 
 use App\Modules\Module as BaseModule;
+use Modules\Evidence\Models\DocumentModel;
 use Modules\Evidence\Jobs\NotifyExpiring;
 use Modules\Evidence\Services\Dashboard;
 
@@ -27,6 +28,13 @@ class Module extends BaseModule
     public function dashboard(): ?string
     {
         return Dashboard::class;
+    }
+
+    public function setup(): array
+    {
+        return [
+            $this->setupStep('documents', 'evidence/documents', 'evidence.documents.create', 'bi-patch-check', 70, DocumentModel::class),
+        ];
     }
 
     public function icon(): string

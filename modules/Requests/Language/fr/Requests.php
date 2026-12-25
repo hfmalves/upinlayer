@@ -87,4 +87,6 @@ return [
     'portal_private' => 'Ce lien est réservé à vous. Ne le partagez pas : toute personne qui l’a peut voir ces demandes et y répondre.',
     'supplier_told' => 'Enregistré. Le fournisseur a été prévenu par email.',
     'supplier_not_told' => 'Enregistré, mais l’email au fournisseur n’a pas été envoyé.',
+    'setup_request' => 'Demander des données à un fournisseur',
+    'setup_request_help' => 'Le fournisseur répond par un lien, sans compte.',
 ];

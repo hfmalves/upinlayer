@@ -42,4 +42,6 @@ return [
     'dash_pending' => 'Preuves à approuver',
     'dash_calendar' => 'Quand les preuves expirent',
     'dash_calendar_help' => 'Preuves approuvées expirant chaque mois.',
+    'setup_documents' => 'Ajouter le premier certificat',
+    'setup_documents_help' => 'Les preuves de ce que vous affirmez. Nous prévenons avant expiration.',
 ];
