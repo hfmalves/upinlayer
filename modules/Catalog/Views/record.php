@@ -13,7 +13,7 @@
                 <?php foreach ($fields as $field => $options): if (($options['type'] ?? '') === 'password') { continue; } $value = (string) $record[$field]; ?>
                     <div class="<?= empty($options['wide']) ? 'col-6 col-lg-3' : 'col-12' ?>">
                         <dt class="small ah-muted fw-normal"><?= esc($options['title']) ?></dt>
-                        <dd class="mb-0 text-break"><?= $value === '' ? '—' : nl2br(esc(Modules\Catalog\Rules::text($options, $value))) ?></dd>
+                        <dd class="mb-0 text-break"><?= $value === '' ? '—' : (isset($options['colors'][$value]) ? '<span class="badge text-bg-' . $options['colors'][$value] . '">' . esc($options['options'][$value]) . '</span>' : nl2br(esc(Modules\Catalog\Rules::text($options, $value)))) ?></dd>
                     </div>
                 <?php endforeach ?>
             </dl>

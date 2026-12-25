@@ -7,6 +7,7 @@ use Modules\Catalog\Models\ProductGroupModel;
 use Modules\Catalog\Models\ProductModel;
 use Modules\Catalog\Models\ProductOperatorModel;
 use Modules\Catalog\Models\ProductValueModel;
+use Modules\Catalog\Models\StatusModel;
 use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Rules;
 
@@ -26,6 +27,53 @@ class ProductsController extends RecordsController
     protected const USED_BY = [[VariantModel::class, 'product_id'], [ProductOperatorModel::class, 'product_id']];
 
     private ?array $categories = null;
+    private ?array $statuses = null;
+
+    /** @return list<array> Steps made by the company; without any, there are only the three of the system. */
+    private function statuses(): array
+    {
+        return $this->statuses ??= model(StatusModel::class, false)->orderBy('position')->orderBy('name')->findAll();
+    }
+
+    /** First step of the company that means this. */
+    private function statusFor(string $stage): string
+    {
+        return (string) (array_column(array_reverse($this->statuses()), 'id', 'stage')[$stage] ?? '');
+    }
+
+    /** @return array<string, mixed> */
+    private function statusField(): array
+    {
+        $own = $this->statuses();
+
+        return [
+            'type' => 'select',
+            'options' => $own === [] ? $this->labels('status', ['draft', 'active', 'archived']) : array_column($own, 'name', 'id'),
+            'colors' => array_column($own, 'color', 'id'),
+            'required' => true,
+            'default' => $own === [] ? 'draft' : (string) $own[0]['id'],
+            'list' => true,
+        ];
+    }
+
+    /** Imports and other modules say what the status means, without knowing the steps of the company. */
+    public function write(array $data, ?int $id = null, array $parent = []): array
+    {
+        if ($this->statuses() !== [] && in_array($data['status'] ?? '', ['draft', 'active', 'archived'], true)) {
+            $data['status'] = $this->statusFor($data['status']) ?: (string) $this->statuses()[0]['id'];
+        }
+
+        return parent::write($data, $id, $parent);
+    }
+
+    protected function row(array $row, array $input, ?int $id): array
+    {
+        $stages = array_column($this->statuses(), 'stage', 'id');
+
+        return isset($stages[$input['status']])
+            ? ['status' => $stages[$input['status']], 'status_id' => (int) $input['status']] + $row
+            : $row + ['status_id' => null];
+    }
 
     protected function receive(array $data): void
     {
@@ -66,6 +114,12 @@ class ProductsController extends RecordsController
 
     public function rows(array $rows): array
     {
+        if ($this->statuses() !== []) {
+            foreach ($rows as $i => $row) {
+                $rows[$i]['status'] = (string) ($row['status_id'] ?? $this->statusFor($row['status']));
+            }
+        }
+
         return $this->withAttributes($this->withGroups($rows));
     }
 
@@ -84,13 +138,7 @@ class ProductsController extends RecordsController
             'rfid' => Rules::RFID,
             'brand' => ['max' => 120, 'list' => true],
             'model_identifier' => ['max' => 150, 'list' => true],
-            'status' => [
-                'type' => 'select',
-                'options' => $this->labels('status', ['draft', 'active', 'archived']),
-                'required' => true,
-                'default' => 'draft',
-                'list' => true,
-            ],
+            'status' => $this->statusField(),
             'espr_category' => ['max' => 80],
             'pefcr_category' => ['max' => 80],
             'hs_code' => ['max' => 6, 'rules' => ['regex_match[/\A\d{6}\z/]']],

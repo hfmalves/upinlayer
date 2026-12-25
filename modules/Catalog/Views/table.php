@@ -65,7 +65,7 @@ $inputs = array_filter($fields, static fn (array $field): bool => empty($field['
                             <?php foreach ($columns as $field => $unused): $value = $shown($field, $row[$field]); ?>
                                 <td class="text-break py-2" style="min-width: 7rem">
                                     <?php if ($field === 'status'): ?>
-                                        <span class="badge text-bg-<?= $colors[$row[$field]] ?? 'secondary' ?>"><?= esc($value) ?></span>
+                                        <span class="badge text-bg-<?= $fields[$field]['colors'][$row[$field]] ?? $colors[$row[$field]] ?? 'secondary' ?>"><?= esc($value) ?></span>
                                     <?php elseif ($open !== null && $field === $label): ?>
                                         <a href="<?= $open . '/' . (int) $row['id'] ?>"><?= esc($value) ?></a>
                                     <?php else: ?>

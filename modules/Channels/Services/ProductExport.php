@@ -101,6 +101,8 @@ final class ProductExport
             }
             $value = match (true) {
                 $name === 'category_id', !empty($field['choice']) => $this->names->sent($key, $value, $field['options']),
+                // The steps of the company go with their name.
+                $name === 'status' => (string) (ctype_digit($value) ? $field['options'][$value] ?? '' : $value),
                 isset($field['options']) => $value,
                 default => Rules::text($field, $value),
             };

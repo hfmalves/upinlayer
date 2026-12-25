@@ -23,6 +23,7 @@ class ProductModel extends TenantModel
         'taric_code',
         'description',
         'status',
+        'status_id',
     ];
     protected $useTimestamps = true;
 
