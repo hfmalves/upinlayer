@@ -3,6 +3,7 @@
 namespace App\Filters;
 
 use App\Filters\Auth\AuthFilter;
+use App\Modules\PublicPage;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
@@ -18,6 +19,9 @@ class ModuleFilter implements FilterInterface
     {
         $controller = service('router')->controllerName();
         if (!is_string($controller) || !str_starts_with(ltrim($controller, '\\'), 'Modules\\')) {
+            return null;
+        }
+        if (is_subclass_of(ltrim($controller, '\\'), PublicPage::class)) {
             return null;
         }
         $response = (new AuthFilter())->before($request);

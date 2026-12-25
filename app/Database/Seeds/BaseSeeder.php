@@ -298,6 +298,20 @@ class BaseSeeder extends Seeder
                 ['user_name', 'company_name', 'invoice_number', 'total', 'invoice_link', 'due_date'],
             ),
             $this->emailTemplate(
+                'Pedido a fornecedor',
+                'supplier.request',
+                '{{company_name}} pede-lhe informação: {{title}}',
+                '<h2>Olá</h2><p>{{company_name}} precisa de informação sobre os produtos que fornece: <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Responda até {{due_date}}. Não precisa de criar conta.</p><p><a href="{{link}}">Responder</a></p>',
+                ['company_name', 'title', 'message', 'due_date', 'link'],
+            ),
+            $this->emailTemplate(
+                'Lembrete a fornecedor',
+                'supplier.reminder',
+                'Lembrete: {{title}}',
+                '<h2>Olá</h2><p>{{company_name}} ainda espera a sua resposta a <strong>{{title}}</strong>, com prazo até {{due_date}}.</p><p><a href="{{link}}">Responder</a></p>',
+                ['company_name', 'title', 'due_date', 'link'],
+            ),
+            $this->emailTemplate(
                 'Convite de Administrador',
                 'auth.invite_admin',
                 'Convite para administrar a plataforma',

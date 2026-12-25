@@ -3,6 +3,8 @@
 // Each entry contains the subject and HTML body. Placeholders match the Portuguese templates.
 return [
     'en' => [
+        'supplier.request' => ['{{company_name}} needs information: {{title}}', '<h2>Hello</h2><p>{{company_name}} needs information about the products you supply: <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Please answer by {{due_date}}. You do not need an account.</p><p><a href="{{link}}">Answer</a></p>'],
+        'supplier.reminder' => ['Reminder: {{title}}', '<h2>Hello</h2><p>{{company_name}} is still waiting for your answer to <strong>{{title}}</strong>, due by {{due_date}}.</p><p><a href="{{link}}">Answer</a></p>'],
         'auth.login' => ['New login to your account', '<h2>Hello {{user_name}}</h2><p>Login successful. IP: {{ip}}</p>'],
         'auth.new_login' => ['New device detected', '<h2>Hello {{user_name}}</h2><p>Device: {{device}}</p><p>IP: {{ip}}</p>'],
         'auth.user_created' => ['Account created', '<h2>Welcome {{user_name}}</h2><p>Email: {{email}}</p>'],
@@ -24,6 +26,8 @@ return [
         'auth.invite_admin' => ['Invitation to manage the platform', '<h2>Hello {{user_name}}</h2><p>You were invited to manage the platform. The link is valid for {{days}} days.</p><p><a href="{{invite_link}}">Choose password</a></p>'],
     ],
     'es' => [
+        'supplier.request' => ['{{company_name}} le pide información: {{title}}', '<h2>Hola</h2><p>{{company_name}} necesita información sobre los productos que suministra: <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Responda antes del {{due_date}}. No necesita crear una cuenta.</p><p><a href="{{link}}">Responder</a></p>'],
+        'supplier.reminder' => ['Recordatorio: {{title}}', '<h2>Hola</h2><p>{{company_name}} sigue esperando su respuesta a <strong>{{title}}</strong>, con plazo hasta el {{due_date}}.</p><p><a href="{{link}}">Responder</a></p>'],
         'auth.login' => ['Nuevo inicio de sesión en tu cuenta', '<h2>Hola {{user_name}}</h2><p>Sesión iniciada. IP: {{ip}}</p>'],
         'auth.new_login' => ['Nuevo dispositivo detectado', '<h2>Hola {{user_name}}</h2><p>Dispositivo: {{device}}</p><p>IP: {{ip}}</p>'],
         'auth.user_created' => ['Cuenta creada', '<h2>Te damos la bienvenida, {{user_name}}</h2><p>Correo electrónico: {{email}}</p>'],
@@ -45,6 +49,8 @@ return [
         'auth.invite_admin' => ['Invitación para administrar la plataforma', '<h2>Hola {{user_name}}</h2><p>Ha sido invitado a administrar la plataforma. El enlace es válido durante {{days}} días.</p><p><a href="{{invite_link}}">Definir contraseña</a></p>'],
     ],
     'fr' => [
+        'supplier.request' => ['{{company_name}} vous demande des informations : {{title}}', '<h2>Bonjour</h2><p>{{company_name}} a besoin d’informations sur les produits que vous fournissez : <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Répondez avant le {{due_date}}. Aucun compte n’est nécessaire.</p><p><a href="{{link}}">Répondre</a></p>'],
+        'supplier.reminder' => ['Rappel : {{title}}', '<h2>Bonjour</h2><p>{{company_name}} attend toujours votre réponse à <strong>{{title}}</strong>, avant le {{due_date}}.</p><p><a href="{{link}}">Répondre</a></p>'],
         'auth.login' => ['Nouvelle connexion à votre compte', '<h2>Bonjour {{user_name}}</h2><p>Connexion réussie. IP : {{ip}}</p>'],
         'auth.new_login' => ['Nouvel appareil détecté', '<h2>Bonjour {{user_name}}</h2><p>Appareil : {{device}}</p><p>IP : {{ip}}</p>'],
         'auth.user_created' => ['Compte créé', '<h2>Bienvenue {{user_name}}</h2><p>Adresse e-mail : {{email}}</p>'],
@@ -66,6 +72,8 @@ return [
         'auth.invite_admin' => ['Invitation à administrer la plateforme', '<h2>Bonjour {{user_name}}</h2><p>Vous êtes invité à administrer la plateforme. Le lien est valable {{days}} jours.</p><p><a href="{{invite_link}}">Choisir un mot de passe</a></p>'],
     ],
     'it' => [
+        'supplier.request' => ['{{company_name}} le chiede informazioni: {{title}}', '<h2>Salve</h2><p>{{company_name}} ha bisogno di informazioni sui prodotti che fornisce: <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Risponda entro il {{due_date}}. Non serve un account.</p><p><a href="{{link}}">Rispondi</a></p>'],
+        'supplier.reminder' => ['Promemoria: {{title}}', '<h2>Salve</h2><p>{{company_name}} attende ancora la sua risposta a <strong>{{title}}</strong>, entro il {{due_date}}.</p><p><a href="{{link}}">Rispondi</a></p>'],
         'auth.login' => ['Nuovo accesso al tuo account', '<h2>Ciao {{user_name}}</h2><p>Accesso effettuato. IP: {{ip}}</p>'],
         'auth.new_login' => ['Nuovo dispositivo rilevato', '<h2>Ciao {{user_name}}</h2><p>Dispositivo: {{device}}</p><p>IP: {{ip}}</p>'],
         'auth.user_created' => ['Account creato', '<h2>Ti diamo il benvenuto, {{user_name}}</h2><p>Email: {{email}}</p>'],
@@ -87,6 +95,8 @@ return [
         'auth.invite_admin' => ['Invito ad amministrare la piattaforma', '<h2>Ciao {{user_name}}</h2><p>Sei stato invitato ad amministrare la piattaforma. Il link è valido per {{days}} giorni.</p><p><a href="{{invite_link}}">Scegli la password</a></p>'],
     ],
     'ch' => [
+        'supplier.request' => ['{{company_name}} 需要您提供信息：{{title}}', '<h2>您好</h2><p>{{company_name}} 需要您所供应产品的信息：<strong>{{title}}</strong>。</p><p>{{message}}</p><p>请在 {{due_date}} 前回复，无需注册账户。</p><p><a href="{{link}}">回复</a></p>'],
+        'supplier.reminder' => ['提醒：{{title}}', '<h2>您好</h2><p>{{company_name}} 仍在等待您对 <strong>{{title}}</strong> 的回复，截止日期为 {{due_date}}。</p><p><a href="{{link}}">回复</a></p>'],
         'auth.login' => ['您的账户有新的登录', '<h2>您好，{{user_name}}</h2><p>登录成功。IP：{{ip}}</p>'],
         'auth.new_login' => ['检测到新设备', '<h2>您好，{{user_name}}</h2><p>设备：{{device}}</p><p>IP：{{ip}}</p>'],
         'auth.user_created' => ['账户已创建', '<h2>欢迎您，{{user_name}}</h2><p>电子邮箱：{{email}}</p>'],

@@ -1,0 +1,57 @@
+<?php
+
+namespace Modules\Requests;
+
+use App\Modules\Module as BaseModule;
+use Modules\Requests\Jobs\RemindSuppliers;
+
+/** Asks the suppliers for data and documents, through a link that needs no account. */
+class Module extends BaseModule
+{
+    public function key(): string
+    {
+        return 'requests';
+    }
+
+    public function name(): string
+    {
+        return lang('Requests.requests');
+    }
+
+    public function description(): string
+    {
+        return lang('Requests.module_description');
+    }
+
+    public function icon(): string
+    {
+        return 'bi-send';
+    }
+
+    public function requires(): array
+    {
+        return ['catalog', 'traceability', 'evidence'];
+    }
+
+    public function areas(): array
+    {
+        return ['requests' => lang('Requests.requests')];
+    }
+
+    public function menu(): array
+    {
+        return [
+            ['path' => 'requests', 'label' => lang('Requests.requests'), 'permission' => 'requests.requests.view', 'icon' => 'bi-send'],
+        ];
+    }
+
+    public function dailyJobs(): array
+    {
+        return [RemindSuppliers::class];
+    }
+
+    public function entities(): array
+    {
+        return ['supplier_requests' => lang('Requests.requests'), 'supplier_request_items' => lang('Requests.items')];
+    }
+}
