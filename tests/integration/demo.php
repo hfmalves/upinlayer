@@ -10,6 +10,9 @@ use Modules\Channels\Models\ChannelModel;
 use Modules\Channels\Services\Feed;
 use Modules\Channels\Services\ProductExport;
 use Modules\Channels\Services\ProductImport;
+use Modules\Requests\Models\RequestModel;
+use Modules\Requests\Services\SupplierDashboard;
+use Modules\Requests\Services\SupplierLink;
 
 $modules = ['catalog', 'channels', 'evidence', 'passports', 'requests', 'traceability'];
 foreach (array_map(static fn (string $key): string => 'Modules\\' . ucfirst($key), ['catalog', 'channels', 'traceability', 'evidence', 'requests', 'passports']) as $namespace) {
@@ -87,6 +90,26 @@ foreach ($companies as $slug => $id) {
         check($result['total'] > 5 && $result['created'] + $result['failed'] === 0, $slug . ': ' . json_encode($result, JSON_UNESCAPED_UNICODE));
     });
 }
+
+// The dashboard of a supplier only has its own requests, sent to the same email, and its address is not the one of a request.
+service('tenantContext')->run((int) reset($companies), static function (): void {
+    $requests = model(RequestModel::class, false)->where('status', 'sent')->findAll();
+    $mine = $requests[0];
+    $other = ['public_id' => bin2hex(random_bytes(16)), 'title' => 'Other person', 'email' => 'other@example.test'];
+    model(RequestModel::class, false)->builder()->insert($other + array_diff_key($mine, ['id' => 1]));
+    $allowed = array_column(
+        model(RequestModel::class, false)->where(['supplier_id' => $mine['supplier_id'], 'email' => $mine['email'], 'status !=' => 'draft'])->findAll(),
+        'title',
+    );
+    $shown = array_column((new SupplierDashboard($mine))->blocks()['cards'][1]['items'], 'label');
+    sort($allowed);
+    sort($shown);
+    check($shown === $allowed && !in_array('Other person', $shown, true), 'Wrong requests in the dashboard of a supplier.');
+    $signature = basename(SupplierLink::dashboardUrl($mine));
+    check(SupplierLink::findDashboard($mine['public_id'], $signature) !== null, 'The dashboard does not open.');
+    check(SupplierLink::find($mine['public_id'], $signature) === null, 'The address of the dashboard opened a request.');
+    check(SupplierLink::findDashboard($mine['public_id'], basename(SupplierLink::url($mine))) === null, 'A request opened the dashboard.');
+});
 
 echo 'PASS: sample records in every table, repeatable and only in demonstration companies.' . PHP_EOL;
 ob_end_flush();
