@@ -323,7 +323,7 @@ foreach (['GET', 'POST'] as $verb) {
         $checked++;
     }
 }
-check($checked === 25, 'Unexpected number of routes: ' . $checked);
+check($checked === 28, 'Unexpected number of routes: ' . $checked);
 
 // Texts and removal of a company.
 $labels = array_keys(require ROOTPATH . 'modules/Channels/Language/pt/Channels.php');

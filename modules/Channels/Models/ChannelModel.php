@@ -22,6 +22,12 @@ class ChannelModel extends TenantModel
         'auth_name',
         'secret',
         'locale',
+        'erp',
+        'db_host',
+        'db_name',
+        'db_view',
+        'db_user',
+        'db_password',
     ];
     protected $useTimestamps = true;
 }

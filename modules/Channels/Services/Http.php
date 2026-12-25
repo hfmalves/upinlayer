@@ -18,7 +18,7 @@ class Http
             throw new ChannelException(lang('Channels.bad_address'));
         }
         $port = $parts['port'] ?? 443;
-        $address = $this->publicAddress($parts['host']);
+        $address = self::publicAddress($parts['host']);
         $answer = '';
         $tooBig = false;
         $curl = curl_init($url);
@@ -68,7 +68,8 @@ class Http
         return $answer;
     }
 
-    private function publicAddress(string $host): string
+    /** The checked address of a server outside the internal network. */
+    public static function publicAddress(string $host): string
     {
         $addresses = filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) ? [$host] : (gethostbynamel($host . '.') ?: []);
         foreach ($addresses as $address) {

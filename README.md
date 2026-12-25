@@ -137,6 +137,17 @@ php spark key:generate   # uma vez, se o .env ainda não tiver encryption.key
 - Em desenvolvimento, `php spark jobs:work --once` corre o que estiver em espera e termina.
 - Tarefa nova: uma classe que implemente `App\Jobs\Job`, pedida com `service('jobs')->dispatch(MinhaTarefa::class, [...])`. Corre no contexto da empresa que a pediu. Para correr todos os dias, um módulo indica-a em `dailyJobs()`.
 
+## Ligação a um ERP (SQL Server)
+
+Num canal com a ligação **ERP (SQL Server)** o cliente escolhe o programa numa lista, põe o servidor, a base de dados, o utilizador e a palavra-passe, e a aplicação mostra as vistas, as colunas e os campos sugeridos. Só lê: nunca escreve no ERP. Crie no SQL Server um utilizador só de leitura.
+
+O PHP do servidor precisa de `pdo_sqlsrv`, ou de `pdo_odbc` com o controlador ODBC da Microsoft. Por segurança, um servidor dentro da rede só é aceite se estiver autorizado:
+
+```ini
+channels.databaseHosts = '192.168.1.10, ERPSERVER'
+channels.odbcDriver = 'ODBC Driver 18 for SQL Server'
+```
+
 ## Textos legais
 
 Em `/admin/legal` escrevem-se os termos, a política de privacidade e o acordo de tratamento de dados. Há rascunhos em português e inglês para um advogado rever: enquanto houver pontos entre `[ ]` não é possível publicar. Quando um texto é publicado aparece no rodapé, e o titular de cada empresa é convidado a aceitar os termos e o acordo. Fica guardado quem aceitou, quando e a versão.

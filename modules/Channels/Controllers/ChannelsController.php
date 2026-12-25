@@ -9,6 +9,9 @@ use Modules\Channels\Models\NameModel;
 use Modules\Channels\Models\ProductCodeModel;
 use Modules\Channels\Models\RunModel;
 use Modules\Channels\Models\VariantCodeModel;
+use Modules\Channels\Services\DatabaseConnector;
+use Modules\Channels\Services\DatabaseSource;
+use Modules\Channels\Services\Erps;
 use Modules\Channels\Services\Feed;
 
 class ChannelsController extends RecordsController
@@ -19,6 +22,7 @@ class ChannelsController extends RecordsController
     protected const PARTS = [FieldsController::class];
 
     private const API = ['connection', ['api_json', 'api_xml']];
+    private const DATABASE = ['connection', ['mssql']];
     private const PATHS = ['connection', ['file', 'api_json', 'api_xml']];
 
     protected function path(): string
@@ -43,7 +47,7 @@ class ChannelsController extends RecordsController
             ],
             'connection' => [
                 'type' => 'select',
-                'options' => $this->labels('connection', ['file', 'sheet', 'api_json', 'api_xml']),
+                'options' => $this->labels('connection', ['file', 'sheet', 'api_json', 'api_xml', 'mssql']),
                 'required' => true,
                 'default' => 'file',
                 'list' => true,
@@ -86,13 +90,19 @@ class ChannelsController extends RecordsController
                 'note' => 'secret_help',
                 'when' => ['auth', ['bearer', 'basic', 'header']],
             ],
+            'erp' => ['type' => 'select', 'options' => Erps::names(), 'note' => 'erp_help', 'when' => self::DATABASE],
+            'db_host' => ['max' => 190, 'check' => static fn (string $host): bool => preg_match(DatabaseConnector::HOST, $host) === 1, 'note' => 'db_host_help', 'when' => self::DATABASE],
+            'db_name' => ['max' => 128, 'rules' => ['regex_match[/\A[^;{}"\x27=\x00-\x1F]+\z/u]'], 'when' => self::DATABASE],
+            'db_view' => ['max' => 257, 'check' => static fn (string $view): bool => preg_match(DatabaseSource::VIEW, $view) === 1, 'note' => 'db_view_help', 'when' => self::DATABASE],
+            'db_user' => ['max' => 128, 'rules' => ['regex_match[/\A[^;{}"\x27=\x00-\x1F]+\z/u]'], 'note' => 'db_user_help', 'when' => self::DATABASE],
+            'db_password' => ['type' => 'password', 'max' => 128, 'note' => 'db_password_help', 'when' => self::DATABASE],
         ];
     }
 
     /** The key never leaves the server. */
     public function rows(array $rows): array
     {
-        return array_map(static fn (array $row): array => ['secret' => ''] + $row, $rows);
+        return array_map(static fn (array $row): array => ['secret' => '', 'db_password' => ''] + $row, $rows);
     }
 
     protected function compare(array $input): array
@@ -103,6 +113,15 @@ class ChannelsController extends RecordsController
             $errors['item_path'] = $this->text('two_levels');
         }
         if (in_array($input['connection'], ['file', 'sheet'], true)) {
+            return $errors;
+        }
+        if ($input['connection'] === 'mssql') {
+            foreach (['erp', 'db_host', 'db_name', 'db_user'] as $name) {
+                if ($input[$name] === '') {
+                    $errors[$name] = $missing($name);
+                }
+            }
+
             return $errors;
         }
         foreach (['import', 'export'] as $direction) {
@@ -123,6 +142,15 @@ class ChannelsController extends RecordsController
     protected function repeated(array $input, ?int $id, array $parent): array
     {
         $errors = parent::repeated($input, $id, $parent);
+        if ($input['connection'] === 'mssql') {
+            // An empty password keeps the saved one, but it is never sent to another server.
+            $old = $id === null || $input['db_password'] !== '' ? null : model(ChannelModel::class, false)->find($id);
+            if ($input['db_password'] === '' && (empty($old['db_password']) || strcasecmp((string) $old['db_host'], $input['db_host']) !== 0)) {
+                $errors['db_password'] = $this->text('password_needed');
+            }
+
+            return $errors;
+        }
         if ($input['auth'] === 'none' || in_array($input['connection'], ['file', 'sheet'], true) || $input['secret'] !== '') {
             return $errors;
         }
@@ -141,6 +169,24 @@ class ChannelsController extends RecordsController
 
     protected function row(array $row, array $input, ?int $id): array
     {
+        if ($input['connection'] === 'mssql') {
+            // Data only comes in: nothing is ever written in the ERP.
+            $row = [
+                'direction' => 'import',
+                'db_view' => $input['db_view'] ?: (Erps::view($input['erp']) ?: null),
+                'db_password' => base64_encode(service('encrypter')->encrypt($input['db_password'])),
+                'item_path' => null,
+                'variant_path' => null,
+                'import_url' => null,
+                'export_url' => null,
+                'auth' => 'none',
+                'auth_name' => null,
+                'secret' => null,
+            ] + $row;
+
+            return $input['db_password'] === '' ? array_diff_key($row, ['db_password' => 1]) : $row;
+        }
+        $row = array_fill_keys(['erp', 'db_host', 'db_name', 'db_view', 'db_user', 'db_password'], null) + $row;
         if ($input['connection'] === 'sheet') {
             // Each row is one item, so there is nothing to look for inside it.
             $row = ['item_path' => null, 'variant_path' => null] + $row;
@@ -174,6 +220,7 @@ class ChannelsController extends RecordsController
                 ->countAllResults(),
             'runs' => model(RunModel::class, false)->where('channel_id', $row['id'])->orderBy('id', 'DESC')->findAll(10),
             'can' => [
+                'database' => $manage && $row['connection'] === 'mssql',
                 'import' => $manage && $row['direction'] !== 'export' && auth_can('catalog.products.create')
                     && auth_can('catalog.products.update'),
                 'export' => $manage && $row['direction'] !== 'import' && auth_can('catalog.products.view'),

@@ -19,7 +19,7 @@ class FieldsController extends ChannelPartsController
 
     protected function prepare(array $owner): void
     {
-        $this->sheet = $owner['connection'] === 'sheet';
+        $this->sheet = in_array($owner['connection'], ['sheet', 'mssql'], true);
     }
 
     protected function fields(): array

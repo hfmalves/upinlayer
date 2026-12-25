@@ -12,6 +12,21 @@ $colors = ['queued' => 'secondary', 'running' => 'info', 'done' => 'success', 'p
     </div>
 <?php endif ?>
 <div class="row g-3 mb-3">
+    <?php if ($can['database']): ?>
+        <div class="col-lg-6">
+            <section class="card ah-card h-100">
+                <div class="card-body d-flex flex-column gap-2">
+                    <h2 class="h5 mb-0"><?= esc(lang('Channels.database')) ?></h2>
+                    <p class="small ah-muted mb-0"><?= esc(lang('Channels.database_help')) ?></p>
+                    <div class="mt-auto">
+                        <a class="btn btn-outline-primary" href="<?= $url ?>/database">
+                            <i class="bi bi-database-check" aria-hidden="true"></i> <?= esc(lang('Channels.db_open')) ?>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    <?php endif ?>
     <?php if ($can['import']): ?>
         <div class="col-lg-6">
             <form

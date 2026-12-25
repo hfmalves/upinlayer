@@ -40,7 +40,8 @@ Config\Database::seeder()->call(App\Database\Seeds\BaseSeeder::class);
 $planId = $db->table('plans')->where('slug', 'pro')->get()->getRowArray()['id'];
 $real = (new TenantProvisioner($db))->create(['name' => 'Real', 'plan_id' => $planId], ['name' => 'Owner', 'email' => 'real@example.test']);
 $names = array_map(static fn (string $table): string => preg_replace('/\A' . preg_quote($db->getPrefix(), '/') . '/', '', $table), $db->listTables());
-$tables = array_values(array_diff($names, ['migrations', 'sqlite_sequence']));
+// The legal texts are of the platform: sample ones must never be published.
+$tables = array_values(array_diff($names, ['migrations', 'sqlite_sequence', 'legal_documents', 'legal_acceptances']));
 $owned = array_filter($tables, static fn (string $table): bool => $db->fieldExists('client_id', $table));
 $counts = static function (array $where = [], ?array $only = null) use ($db, $tables): array {
     $result = [];

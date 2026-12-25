@@ -1,0 +1,142 @@
+<?php
+
+/** Run: php -d extension=pdo_sqlite tests/integration/erp.php. Import from the SQL Server of an ERP, played here by SQLite. */
+require __DIR__ . '/_boot.php';
+
+use App\Services\Platform\TenantProvisioner;
+use Modules\Channels\Controllers\ChannelsController;
+use Modules\Channels\Controllers\DatabaseController;
+use Modules\Channels\Controllers\TransfersController;
+use Modules\Channels\Services\ChannelException;
+use Modules\Channels\Services\DatabaseConnector;
+use Modules\Channels\Services\Erps;
+
+foreach (['Modules\Catalog', 'Modules\Channels'] as $namespace) {
+    $runner = new CodeIgniter\Database\MigrationRunner(config(Config\Migrations::class), $db);
+    $runner->setNamespace($namespace);
+    check($runner->latest(), 'Migration failed: ' . $namespace);
+}
+$db->query('PRAGMA foreign_keys = ON');
+$encryption = new Config\Encryption();
+$encryption->key = str_repeat('k', 32);
+Config\Services::injectMock('encrypter', (new CodeIgniter\Encryption\Encryption($encryption))->initialize($encryption));
+Config\Database::seeder()->call(App\Database\Seeds\BaseSeeder::class);
+$plans = array_column($db->table('plans')->get()->getResultArray(), 'id', 'slug');
+service('modules')->savePlan((int) $plans['free'], ['catalog', 'channels']);
+service('modules')->savePlan((int) $plans['starter'], ['channels']);
+$provisioner = new TenantProvisioner($db);
+$company = static fn (string $name, string $plan = 'free'): array => $provisioner->create(
+    ['name' => $name, 'plan_id' => $plans[$plan]],
+    ['name' => 'Owner', 'email' => strtolower($name) . '@example.test'],
+);
+$first = $company('First');
+$second = $company('Second');
+$third = $company('Third', 'starter');
+check(service('modules')->enabledFor($first['client_id']) === ['catalog', 'channels'], 'Modules of the plan.');
+check(service('modules')->enabledFor($third['client_id']) === [], 'Channels opened without the catalogue.');
+
+$signIn = static function (array $account): void {
+    session()->set('auth', [
+        'logged_in' => true,
+        'user' => ['id' => $account['user_id'], 'client_id' => $account['client_id'], 'name' => 'User', 'email' => 'x'],
+    ]);
+    service('roles')->refreshSession($account['user_id']);
+};
+$send = static function (string $controller, string $method, array $input = [], array $arguments = []): array {
+    service('validation')->reset();
+    $request = request($input);
+    $request->setHeader('X-Requested-With', 'XMLHttpRequest');
+    $instance = new $controller();
+    $instance->initController($request, service('response'), service('logger'));
+    $answer = json_decode($instance->{$method}(...$arguments)->getJSON(), true);
+    service('response')->setStatusCode(200);
+
+    return $answer;
+};
+$wrong = static fn (array $answer): array => array_keys($answer['errors'] ?? []);
+$last = static fn (string $table): int => (int) $db->table($table)->selectMax('id')->get()->getRowArray()['id'];
+$count = static fn (string $table, array $where = []): int => $db->table($table)->where($where)->countAllResults();
+$one = static fn (string $table, array $where): array => $db->table($table)->where($where)->get()->getRowArray();
+$ok = static function (array $answer, string $message): void {
+    check($answer['success'], $message . ' ' . json_encode($answer, JSON_UNESCAPED_UNICODE));
+};
+
+$signIn($first);
+$erp = ['name' => 'ERP', 'direction' => 'both', 'connection' => 'mssql', 'status' => 'active', 'auth' => 'none', 'erp' => 'phc',
+    'db_host' => 'erp.example.com,1433', 'db_name' => 'PHC', 'db_user' => 'reader', 'db_password' => 'segredo!1'];
+foreach (['erp' => 'x', 'db_host' => 'a;Database=b', 'db_name' => 'a;b', 'db_view' => 'a].b', 'db_user' => '', 'db_password' => ''] as $field => $value) {
+    check($wrong($send(ChannelsController::class, 'store', [$field => $value] + $erp)) === [$field], 'Accepted: ' . $field);
+}
+$ok($send(ChannelsController::class, 'store', $erp), 'Channel not created.');
+$id = $last('channels');
+$row = $one('channels', ['id' => $id]);
+check($row['db_view'] === 'dbo.st' && $row['direction'] === 'import' && !str_contains(base64_decode($row['db_password']), 'segredo'), 'Wrong channel.');
+check(!str_contains(call(ChannelsController::class, 'index'), $row['db_password']), 'The password is in the page.');
+check($wrong($send(ChannelsController::class, 'update', ['db_password' => '', 'db_host' => 'evil.example.com'] + $erp, [$id])) === ['db_password'], 'The password can go to another server.');
+$ok($send(ChannelsController::class, 'update', ['db_password' => ''] + $erp, [$id]), 'The password was not kept.');
+foreach ($db->table('audit_logs')->get()->getResultArray() as $log) {
+    check(!str_contains((string) $log['changes'], $row['db_password']), 'The password is in the action log.');
+}
+
+// Internal servers only when the platform allows them.
+$connector = new class () extends DatabaseConnector {
+    public function test(string $host): bool
+    {
+        return $this->check($host);
+    }
+};
+foreach (['127.0.0.1', '10.0.0.5,1433', '192.168.1.2\SQL', 'localhost', '169.254.169.254', 'a;b'] as $host) {
+    throws(ChannelException::class, static fn () => $connector->test($host), 'Internal server reached: ' . $host);
+}
+config(Modules\Channels\Config\Channels::class)->databaseHosts = '10.0.0.5, ERP';
+check($connector->test('10.0.0.5,1433') && $connector->test('erp\SQL'), 'An allowed server was refused.');
+
+// The ERP.
+$server = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$server->exec("ATTACH ':memory:' AS INFORMATION_SCHEMA; ATTACH ':memory:' AS dbo;
+    CREATE TABLE INFORMATION_SCHEMA.TABLES (TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE);
+    CREATE TABLE INFORMATION_SCHEMA.COLUMNS (TABLE_SCHEMA, TABLE_NAME, COLUMN_NAME, DATA_TYPE, ORDINAL_POSITION);
+    CREATE TABLE dbo.st (ref TEXT, design TEXT, epv1 TEXT, epcusto TEXT, imagem TEXT, [Marca do artigo] TEXT);
+    INSERT INTO INFORMATION_SCHEMA.TABLES VALUES ('dbo','st','BASE TABLE'), ('dbo','v_artigos','VIEW');
+    INSERT INTO INFORMATION_SCHEMA.COLUMNS VALUES ('dbo','st','ref','char',1), ('dbo','st','design','varchar',2), ('dbo','st','epv1','numeric',3),
+        ('dbo','st','epcusto','numeric',4), ('dbo','st','imagem','image',5), ('dbo','st','Marca do artigo','char',6);
+    INSERT INTO dbo.st VALUES ('A1   ','Camisola', '19.900000', '.500000', 'xx', 'Nossa'), ('A2','Cal" . chr(231) . "a', '30.000000', '0', 'xx', '');");
+Config\Services::injectMock('channelDatabase', new class ($server) extends DatabaseConnector {
+    public function __construct(private PDO $server)
+    {
+    }
+
+    public function open(array $channel): PDO
+    {
+        return $this->server;
+    }
+});
+$refused = $send(TransfersController::class, 'import', [], [$id]);
+check(!$refused['success'], 'Imported without fields.');
+$page = call(DatabaseController::class, 'show', [], [$id]);
+foreach (['dbo.v_artigos', 'Marca do artigo', 'Camisola', 'epcusto'] as $text) {
+    check(str_contains($page, $text), 'Missing in the page: ' . $text);
+}
+check(!str_contains($page, 'imagem') && !str_contains($page, 'segredo'), 'Shown what should not be.');
+$ok($send(DatabaseController::class, 'fields', [], [$id]), 'Fields.');
+$fields = array_column($db->table('channel_fields')->where('channel_id', $id)->get()->getResultArray(), 'path', 'field');
+ksort($fields);
+check($fields === ['product.cost_price' => 'epcusto', 'product.name' => 'design', 'product.price' => 'epv1', 'product.sku' => 'ref'], 'Wrong suggestions: ' . json_encode($fields));
+$ok($send(TransfersController::class, 'import', [], [$id]), 'Not imported.');
+$product = $one('catalog_products', ['sku' => 'A1']);
+check((float) $product['price'] === 19.9 && (float) $product['cost_price'] === 0.5 && $product['status'] === 'draft', 'Wrong product.');
+check($one('catalog_products', ['sku' => 'A2'])['name'] === 'Calça', 'Wrong letters.');
+$server->exec("DELETE FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME = 'epv1'");
+check(str_contains($send(TransfersController::class, 'import', [], [$id])['message'], 'epv1'), 'A missing column was not explained.');
+$ok($send(DatabaseController::class, 'view', ['view' => 'dbo.v_artigos'], [$id]), 'View.');
+check(!$send(DatabaseController::class, 'view', ['view' => 'a.b.c'], [$id])['success'], 'Wrong view accepted.');
+check(!$send(TransfersController::class, 'import', [], [$id])['success'], 'Imported a view that is not there.');
+
+// A variant is only suggested with its own code.
+$titles = ['product.sku' => 'SKU', 'variant.sku' => 'SKU', 'variant.gtin' => 'EAN', 'variant.attribute_3' => 'Cor'];
+check(Erps::match('other', ['Referência', 'EAN', 'COR'], $titles) === ['product.sku' => 'Referência'], 'Variant without code.');
+check(count(Erps::match('other', ['Referência', 'SKU Variante', 'EAN', 'COR'], $titles)) === 4, 'Variant not suggested.');
+
+$signIn($second);
+throws(CodeIgniter\Exceptions\PageNotFoundException::class, static fn () => call(DatabaseController::class, 'show', [], [$id]), 'Another company opened it.');
+echo "ERP: OK\n";

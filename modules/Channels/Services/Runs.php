@@ -3,6 +3,7 @@
 namespace Modules\Channels\Services;
 
 use Modules\Catalog\Services\Translations;
+use Modules\Channels\Models\FieldModel;
 use Modules\Channels\Models\RunModel;
 
 /** Does an import and keeps how it is going and how it ended in the history of the channel. */
@@ -41,6 +42,13 @@ final class Runs
     {
         if ($channel['connection'] === 'sheet') {
             $items = Spreadsheet::read((string) $path);
+        } elseif ($channel['connection'] === 'mssql') {
+            $fields = model(FieldModel::class, false)->where('channel_id', $channel['id'])->findAll();
+            if ($fields === []) {
+                throw new ChannelException(lang('Channels.needs_fields'));
+            }
+            $items = (new DatabaseSource($channel))->read(array_values(array_unique(array_column($fields, 'path'))))
+                ?: throw new ChannelException(lang('Channels.no_rows'));
         } else {
             $content = $path === null ? (new Connection($channel))->receive() : (string) file_get_contents($path);
             $items = Feed::read($content, $channel['connection'] === 'api_json', (string) $channel['item_path']);
