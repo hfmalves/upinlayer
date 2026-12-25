@@ -36,6 +36,8 @@ class Module extends BaseModule
     public function areas(): array
     {
         return [
+            'passports' => lang('Passports.passports'),
+            'approvals' => lang('Passports.approvals'),
             'readiness' => lang('Passports.readiness'),
             'schemas' => lang('Passports.schemas'),
         ];
@@ -44,7 +46,7 @@ class Module extends BaseModule
     public function menu(): array
     {
         $links = [];
-        foreach (['readiness' => 'bi-clipboard-check', 'schemas' => 'bi-list-check'] as $area => $icon) {
+        foreach (['passports' => 'bi-qr-code', 'readiness' => 'bi-clipboard-check', 'schemas' => 'bi-list-check'] as $area => $icon) {
             $links[] = [
                 'path' => 'passports/' . $area,
                 'label' => $this->areas()[$area],
@@ -63,6 +65,11 @@ class Module extends BaseModule
 
     public function entities(): array
     {
-        return ['passport_schemas' => lang('Passports.schemas'), 'passport_schema_fields' => lang('Passports.schema_fields')];
+        return [
+            'passports' => lang('Passports.passports'),
+            'passport_versions' => lang('Passports.versions'),
+            'passport_schemas' => lang('Passports.schemas'),
+            'passport_schema_fields' => lang('Passports.schema_fields'),
+        ];
     }
 }

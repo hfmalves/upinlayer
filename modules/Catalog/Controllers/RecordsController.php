@@ -295,7 +295,16 @@ abstract class RecordsController extends BaseController
             }
         }
 
-        return $records->delete($id)
+        try {
+            $deleted = $records->delete($id);
+        } catch (DatabaseException $error) {
+            // Other modules can point to this record too, and the database protects them.
+            log_message('notice', '[' . static::MODULE . '] ' . $error->getMessage());
+
+            return $this->refuse($page, lang('Catalog.in_use'));
+        }
+
+        return $deleted
             ? $this->done($page, lang('Catalog.deleted'))
             : $this->refuse($page, lang('Catalog.save_error'));
     }
