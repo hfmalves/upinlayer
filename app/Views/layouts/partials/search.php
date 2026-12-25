@@ -1,6 +1,7 @@
 <?php
 /** Pages of the side menu; the records of the modules come from SearchController. */ $isPlatform ??= false;
 $pages = array_map(static fn (array $link): array => [$link['path'], $link['icon'], $link['label'], ''], $vanillaLinks ?? []);
+$pages[] = ['help', 'bi-book', lang('Shell.help_manual'), ''];
 foreach ($vanillaModules ?? [] as $module) {
     foreach ($module['links'] as $link) {
         $pages[] = [$link['path'], $link['icon'] ?? $module['icon'], $link['label'], $link['label'] === $module['name'] ? '' : $module['name']];

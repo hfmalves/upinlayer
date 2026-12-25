@@ -69,6 +69,14 @@ class Module extends BaseModule
         ];
     }
 
+    public function help(): array
+    {
+        return [
+            'materials' => ['paths' => ['traceability/materials'], 'permission' => 'traceability.materials.view', 'icon' => 'bi-layers'],
+            'batches' => ['paths' => ['traceability/batches'], 'permission' => 'traceability.batches.view', 'icon' => 'bi-boxes'],
+        ];
+    }
+
     public function position(): int
     {
         return 30;

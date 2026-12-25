@@ -64,6 +64,15 @@ class Module extends BaseModule
         ];
     }
 
+    public function help(): array
+    {
+        return [
+            'import' => ['paths' => ['channels'], 'permission' => 'channels.channels.view', 'icon' => 'bi-box-arrow-in-down'],
+            'erp' => ['paths' => ['channels'], 'permission' => 'channels.channels.view', 'icon' => 'bi-database'],
+            'export' => ['paths' => ['channels'], 'permission' => 'channels.channels.view', 'icon' => 'bi-box-arrow-up'],
+        ];
+    }
+
     public function position(): int
     {
         return 20;

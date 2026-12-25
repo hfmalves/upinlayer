@@ -84,6 +84,16 @@ class Module extends BaseModule
         ];
     }
 
+    public function help(): array
+    {
+        return [
+            'products' => ['paths' => ['catalog/products'], 'permission' => 'catalog.products.view', 'icon' => 'bi-tag'],
+            'organise' => ['paths' => ['catalog/categories', 'catalog/attributes', 'catalog/groups', 'catalog/statuses'], 'permission' => 'catalog.categories.view', 'icon' => 'bi-diagram-3'],
+            'translations' => ['paths' => ['catalog/languages'], 'permission' => 'catalog.languages.view', 'icon' => 'bi-translate'],
+            'partners' => ['paths' => ['catalog/suppliers', 'catalog/operators', 'catalog/facilities'], 'permission' => 'catalog.suppliers.view', 'icon' => 'bi-truck'],
+        ];
+    }
+
     public function position(): int
     {
         return 10;

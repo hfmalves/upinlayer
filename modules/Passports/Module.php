@@ -61,6 +61,15 @@ class Module extends BaseModule
         ];
     }
 
+    public function help(): array
+    {
+        return [
+            'rules' => ['paths' => ['passports/schemas', 'passports/readiness'], 'permission' => 'passports.schemas.view', 'icon' => 'bi-list-check'],
+            'publish' => ['paths' => ['passports/passports'], 'permission' => 'passports.passports.view', 'icon' => 'bi-qr-code'],
+            'labels' => ['paths' => ['passports/labels/print', 'passports/labels'], 'permission' => 'passports.passports.view', 'icon' => 'bi-printer'],
+        ];
+    }
+
     public function position(): int
     {
         return 60;

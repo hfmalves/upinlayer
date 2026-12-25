@@ -119,10 +119,8 @@
         <div class="ah-rail-panel-links"></div>
     </section>
     <div class="ah-rail-foot">
-        <a
-            class="disabled"
-            aria-disabled="true"
-            tabindex="-1"
+        <a<?= $vanillaActive === 'help' ? ' aria-current="page"' : '' ?>
+            href="<?= esc((new \App\Services\Manual())->address(trim(service('request')->getUri()->getPath(), '/')), 'attr') ?>"
             aria-label="<?= esc(lang('Shell.help_manual'), 'attr') ?>"
         ><i class="bi bi-book" aria-hidden="true"></i><span><?= esc(lang('Shell.help_manual')) ?></span></a>
     </div>

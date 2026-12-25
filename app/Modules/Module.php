@@ -87,10 +87,26 @@ abstract class Module
         return [];
     }
 
+    /**
+     * Topics of the help manual, with their texts in the language file {Folder}Help (see App\Services\Manual).
+     *
+     * @return array<string, array{paths: list<string>, permission: string|null, icon: string}> The first path is the one to open
+     */
+    public function help(): array
+    {
+        return [];
+    }
+
+    /** Name of its folder, and of its language file. */
+    final public function folder(): string
+    {
+        return basename(str_replace('\\', '/', substr(static::class, 0, (int) strrpos(static::class, '\\'))));
+    }
+
     /** A step that is done when there is a record. @param class-string<\App\Models\TenantModel> $model */
     protected function setupStep(string $key, string $path, string $permission, string $icon, int $order, string $model, array $where = []): array
     {
-        $file = basename(str_replace('\\', '/', substr(static::class, 0, (int) strrpos(static::class, '\\'))));
+        $file = $this->folder();
 
         return [
             'key' => $key,

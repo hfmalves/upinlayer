@@ -71,7 +71,7 @@ final class VanillaNavigation
             $links[] = compact('key', 'path', 'icon', 'label', 'count');
         }
         $path = trim(service('request')->getUri()->getPath(), '/');
-        $active = $path === 'settings' ? 'general' : 'dashboard';
+        $active = ['settings' => 'general', 'help' => 'help'][$path] ?? 'dashboard';
         foreach (array_reverse($links) as $link) {
             if (
                 $path === $link['path'] ||

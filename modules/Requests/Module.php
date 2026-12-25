@@ -51,6 +51,13 @@ class Module extends BaseModule
         ];
     }
 
+    public function help(): array
+    {
+        return [
+            'requests' => ['paths' => ['requests'], 'permission' => 'requests.requests.view', 'icon' => 'bi-send'],
+        ];
+    }
+
     public function position(): int
     {
         return 50;

@@ -51,6 +51,13 @@ class Module extends BaseModule
         ];
     }
 
+    public function help(): array
+    {
+        return [
+            'documents' => ['paths' => ['evidence/documents'], 'permission' => 'evidence.documents.view', 'icon' => 'bi-patch-check'],
+        ];
+    }
+
     public function position(): int
     {
         return 40;

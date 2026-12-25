@@ -22,6 +22,13 @@ class Module extends BaseModule
         return lang('Api.module_description');
     }
 
+    public function help(): array
+    {
+        return [
+            'keys' => ['paths' => ['api/keys', 'api/docs'], 'permission' => 'api.keys.view', 'icon' => 'bi-braces'],
+        ];
+    }
+
     public function position(): int
     {
         // Always the last one, right before the settings.
