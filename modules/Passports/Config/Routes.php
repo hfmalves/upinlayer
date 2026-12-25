@@ -24,6 +24,13 @@ $routes->group('passports', ['namespace' => 'Modules\Passports\Controllers'], st
     $routes->post('passports/(:num)/registry/(:num)', 'PassportsController::resend/$1/$2', $change('approvals.update'));
     $routes->get('passports/(:num)/qr.(svg|png)', 'PassportsController::qr/$1/$2', $can('passports.view'));
 
+    $routes->get('labels', 'LabelsController::index', $can('labels.view'));
+    $routes->post('labels', 'LabelsController::store', $change('labels.create'));
+    $routes->post('labels/(:num)', 'LabelsController::update/$1', $change('labels.update'));
+    $routes->post('labels/(:num)/delete', 'LabelsController::delete/$1', $change('labels.delete'));
+    $routes->get('labels/print', 'LabelsController::choose', $can('passports.view'));
+    $routes->get('labels/sheet', 'LabelsController::print', $can('passports.view'));
+
     $routes->get('schemas', 'SchemasController::index', $can('schemas.view'));
     $routes->post('schemas', 'SchemasController::store', $change('schemas.create'));
     $routes->get('schemas/(:num)', 'SchemasController::show/$1', $can('schemas.view'));

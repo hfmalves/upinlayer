@@ -22,6 +22,10 @@ class DemoSeeder extends DemoData
 
     protected function company(int $id, string $slug): void
     {
+        $this->record(Controllers\LabelsController::class, Models\LabelModel::class, ['name' => 'Etiqueta da marca (demonstração)'], [
+            'paper' => 'roll', 'width' => '60', 'height' => '40', 'qr_size' => '30', 'font_size' => '8', 'show_name' => '1', 'show_sku' => '1',
+            'show_batch' => '1', 'show_price' => '1', 'show_company' => '1', 'text' => 'Leia o código para ver o passaporte.',
+        ]);
         $this->schema();
         (new Readiness())->refresh();
         $products = array_column(model(ProductModel::class, false)->where('status', 'active')->orderBy('id')->findAll(5), 'id');

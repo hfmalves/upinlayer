@@ -47,6 +47,7 @@ class Module extends BaseModule
             'approvals' => lang('Passports.approvals'),
             'readiness' => lang('Passports.readiness'),
             'schemas' => lang('Passports.schemas'),
+            'labels' => lang('Passports.labels'),
         ];
     }
 
@@ -62,6 +63,13 @@ class Module extends BaseModule
             ];
         }
 
+        array_splice($links, 1, 0, [[
+            'path' => 'passports/labels/print',
+            'label' => lang('Passports.print_labels'),
+            'permission' => 'passports.passports.view',
+            'icon' => 'bi-printer',
+        ]]);
+
         return $links;
     }
 
@@ -74,6 +82,7 @@ class Module extends BaseModule
     {
         return [
             'passports' => lang('Passports.passports'),
+            'passport_labels' => lang('Passports.labels'),
             'passport_versions' => lang('Passports.versions'),
             'registry_submissions' => lang('Passports.registry'),
             'passport_schemas' => lang('Passports.schemas'),
