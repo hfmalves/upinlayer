@@ -5,6 +5,7 @@ namespace Modules\Channels;
 use App\Modules\Module as BaseModule;
 use Modules\Channels\Services\Dashboard;
 use Modules\Channels\Controllers\PricesController;
+use Modules\Channels\Jobs\ImportScheduled;
 
 /** Where the products come from and go to: files and APIs of suppliers, shops and marketplaces. */
 class Module extends BaseModule
@@ -27,6 +28,11 @@ class Module extends BaseModule
     public function dashboard(): ?string
     {
         return Dashboard::class;
+    }
+
+    public function frequentJobs(): array
+    {
+        return [ImportScheduled::class];
     }
 
     public function icon(): string

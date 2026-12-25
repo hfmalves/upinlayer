@@ -7,7 +7,6 @@ use App\Controllers\Concerns\AnswersForms;
 use Modules\Catalog\Services\Translations;
 use Modules\Channels\Jobs\ImportProducts;
 use Modules\Channels\Models\ChannelModel;
-use Modules\Channels\Models\RunModel;
 use Modules\Channels\Services\ChannelException;
 use Modules\Channels\Services\Connection;
 use Modules\Channels\Services\Feed;
@@ -33,12 +32,7 @@ class TransfersController extends BaseController
         if (!$channel || !auth_can('catalog.products.create') || !auth_can('catalog.products.update')) {
             return $this->refuse($page, lang('Channels.unavailable'));
         }
-        $running = model(RunModel::class, false)
-            ->where(['channel_id' => $id, 'direction' => 'import'])
-            ->whereIn('status', ['queued', 'running'])
-            ->where('updated_at >', date('Y-m-d H:i:s', time() - HOUR))
-            ->countAllResults();
-        if ($running > 0) {
+        if (Runs::isBusy($id)) {
             return $this->refuse($page, lang('Channels.already_running'));
         }
         try {

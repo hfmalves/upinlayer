@@ -1,5 +1,6 @@
 <?php
-/** Actions, lists and history of a channel. @var array $channel @var array $counts @var int $pending @var array $runs @var array $can */
+/** Actions, lists and history of a channel. @var array $channel @var array $counts @var int $pending @var array $runs @var array $can @var string|null $next */
+helper('platform');
 $url = site_url('channels/' . (int) $channel['id']);
 $file = in_array($channel['connection'], ['file', 'sheet'], true);
 $busy = array_intersect(array_column($runs, 'status'), ['queued', 'running']) !== [];
@@ -9,6 +10,12 @@ $colors = ['queued' => 'secondary', 'running' => 'info', 'done' => 'success', 'p
     <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
         <span><?= esc(lang('Channels.pending', [$pending])) ?></span>
         <a class="btn btn-sm btn-warning" href="<?= $url ?>/names"><?= esc(lang('Channels.solve')) ?></a>
+    </div>
+<?php endif ?>
+<?php if ($next !== null): ?>
+    <div class="alert alert-<?= service('jobs')->workerIsActive() ? 'info' : 'warning' ?>" role="status">
+        <i class="bi bi-clock" aria-hidden="true"></i> <?= esc(lang('Channels.next_import', [platform_date($next, true)])) ?>
+        <?php if (!service('jobs')->workerIsActive()): ?><strong><?= esc(lang('Channels.schedule_stopped')) ?></strong><?php endif ?>
     </div>
 <?php endif ?>
 <div class="row g-3 mb-3">

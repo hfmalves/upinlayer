@@ -3,9 +3,11 @@
 namespace Modules\Channels\Jobs;
 
 use App\Jobs\Job;
+use App\Modules\ModuleCompanies;
 use App\Services\TeamEmails;
 use Modules\Channels\Models\ChannelModel;
 use Modules\Channels\Models\RunModel;
+use Modules\Channels\Models\ScheduleModel;
 use Modules\Channels\Services\ChannelException;
 use Modules\Channels\Services\Runs;
 
@@ -39,22 +41,35 @@ class ImportProducts implements Job
                 @unlink($path);
             }
         }
-        $this->warn($channel, model(RunModel::class, false)->find($id), (int) ($payload['user'] ?? 0));
+        $run = model(RunModel::class, false)->find($id);
+        $this->warn($channel, $run, empty($payload['scheduled']) ? array_filter([(int) ($payload['user'] ?? 0)]) : $this->team($channel, $run));
     }
 
-    /** Whoever asked for the import already left the page, so the problems go by email. */
-    private function warn(array $channel, array $run, int $user): void
+    /** An automatic import that keeps failing warns once, until it works again. @return list<int> */
+    private function team(array $channel, array $run): array
     {
-        if ($user === 0 || $run['status'] === 'done') {
+        $failed = $run['status'] !== 'done';
+        $warned = (bool) $channel['import_warned'];
+        if ($failed !== $warned) {
+            model(ScheduleModel::class, false)->update($channel['id'], ['import_warned' => $failed ? 1 : 0]);
+        }
+
+        return $failed && !$warned ? ModuleCompanies::usersWho('channels.channels.update') : [];
+    }
+
+    /** Whoever asked for the import already left the page, so the problems go by email. @param list<int> $users */
+    private function warn(array $channel, array $run, array $users): void
+    {
+        if ($users === [] || $run['status'] === 'done') {
             return;
         }
         $page = 'channels/' . $channel['id'];
-        TeamEmails::send([$user], 'channel.failed', [
+        TeamEmails::send($users, 'channel.failed', [
             'channel_name' => esc($channel['name']),
             'created' => (string) $run['created'],
             'updated' => (string) $run['updated'],
             'failed' => (string) $run['failed'],
         ], $page);
-        service('notifications')->notify([$user], 'Channels.notice_failed', [$channel['name']], $page, 'bi-plug');
+        service('notifications')->notify($users, 'Channels.notice_failed', [$channel['name']], $page, 'bi-plug');
     }
 }

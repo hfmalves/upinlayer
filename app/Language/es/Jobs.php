@@ -22,6 +22,8 @@ return [
     'last_seen' => 'Última actividad',
     'waiting' => 'En espera',
     'names' => [
+        'ImportScheduled' => 'Importaciones automáticas',
+        'ImportProducts' => 'Importación de artículos',
         'BackupData' => 'Copia de seguridad',
         'SendEmail' => 'Envío de correo',
         'NotifyPlans' => 'Avisos de fin de plan',

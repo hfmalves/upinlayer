@@ -126,8 +126,23 @@ class JobQueue
         if ($this->now() < $due) {
             return 0;
         }
+
+        return $this->dispatchSince($this->dailyJobs(), $due);
+    }
+
+    /** Queues the jobs that look every few minutes if something is due. */
+    public function dispatchFrequent(): int
+    {
+        $jobs = array_merge(...array_values(array_map(static fn ($module): array => $module->frequentJobs(), service('modules')->all())));
+
+        return $this->dispatchSince($jobs, date('Y-m-d H:i:s', time() - config(Jobs::class)->frequentEvery));
+    }
+
+    /** @param list<class-string<Job>> $jobs Those that did not run since a date are queued. */
+    private function dispatchSince(array $jobs, string $due): int
+    {
         $total = 0;
-        foreach ($this->dailyJobs() as $job) {
+        foreach ($jobs as $job) {
             $this->register($job);
             db_connect()
                 ->table('task_runs')

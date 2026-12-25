@@ -28,6 +28,16 @@ final class Runs
         ]);
     }
 
+    /** An import that is waiting or running. After an hour without news it was interrupted. */
+    public static function isBusy(int $channel): bool
+    {
+        return model(RunModel::class, false)
+            ->where(['channel_id' => $channel, 'direction' => 'import'])
+            ->whereIn('status', ['queued', 'running'])
+            ->where('updated_at >', date('Y-m-d H:i:s', time() - HOUR))
+            ->countAllResults() > 0;
+    }
+
     public static function start(int $channel, string $direction, string $status = 'running'): int
     {
         return (int) model(RunModel::class, false)->insert(['channel_id' => $channel, 'direction' => $direction, 'status' => $status]);

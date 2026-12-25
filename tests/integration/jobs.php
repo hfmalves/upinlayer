@@ -131,7 +131,8 @@ $encryption->key = random_bytes(32);
 $db->table('task_runs')->where('name', 'worker')->update(['last_run_at' => date('Y-m-d H:i:s', time() - 600)]);
 check(!$queue->isReady(), 'Stopped worker looks active.');
 
-// Daily jobs: once a day, after the time chosen.
+// Daily jobs: once a day, after the time chosen. The backup is only for MySQL.
+config(Config\Jobs::class)->daily = array_values(array_diff(config(Config\Jobs::class)->daily, [App\Jobs\BackupData::class]));
 config(Config\Jobs::class)->dailyAt = '23:59';
 $early = date('H:i:s') < '23:59:00' ? $queue->dispatchDaily() : 0;
 check($early === 0, 'Daily jobs ran too early.');

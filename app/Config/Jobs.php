@@ -23,6 +23,9 @@ class Jobs extends BaseConfig
     /** Time of the daily jobs, in the timezone of the application. */
     public string $dailyAt = '07:00';
 
+    /** Seconds between two runs of the frequent jobs of the modules. */
+    public int $frequentEvery = 300;
+
     /** Jobs of the base that run once a day. Those of a module are declared in its Module class. */
     public array $daily = [NotifyPlans::class, NotifyInvoices::class, CleanData::class, BackupData::class];
 }

@@ -22,6 +22,8 @@ return [
     'last_seen' => 'Last activity',
     'waiting' => 'Waiting',
     'names' => [
+        'ImportScheduled' => 'Automatic imports',
+        'ImportProducts' => 'Product import',
         'BackupData' => 'Backup',
         'SendEmail' => 'Send email',
         'NotifyPlans' => 'Plan end notices',

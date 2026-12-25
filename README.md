@@ -148,6 +148,10 @@ channels.databaseHosts = '192.168.1.10, ERPSERVER'
 channels.odbcDriver = 'ODBC Driver 18 for SQL Server'
 ```
 
+### Importações automáticas
+
+Um canal com API ou ERP pode importar sozinho de hora a hora, todos os dias ou todas as semanas, na hora local da empresa. Depende de `php spark jobs:work` estar agendado no servidor a cada minuto. Se uma importação falhar, quem gere os canais é avisado uma vez, até voltar a correr bem.
+
 ## Textos legais
 
 Em `/admin/legal` escrevem-se os termos, a política de privacidade e o acordo de tratamento de dados. Há rascunhos em português e inglês para um advogado rever: enquanto houver pontos entre `[ ]` não é possível publicar. Quando um texto é publicado aparece no rodapé, e o titular de cada empresa é convidado a aceitar os termos e o acordo. Fica guardado quem aceitou, quando e a versão.

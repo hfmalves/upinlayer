@@ -13,6 +13,7 @@ use Modules\Channels\Services\DatabaseConnector;
 use Modules\Channels\Services\DatabaseSource;
 use Modules\Channels\Services\Erps;
 use Modules\Channels\Services\Feed;
+use Modules\Channels\Services\Schedule;
 
 class ChannelsController extends RecordsController
 {
@@ -96,6 +97,19 @@ class ChannelsController extends RecordsController
             'db_view' => ['max' => 257, 'check' => static fn (string $view): bool => preg_match(DatabaseSource::VIEW, $view) === 1, 'note' => 'db_view_help', 'when' => self::DATABASE],
             'db_user' => ['max' => 128, 'rules' => ['regex_match[/\A[^;{}"\x27=\x00-\x1F]+\z/u]'], 'note' => 'db_user_help', 'when' => self::DATABASE],
             'db_password' => ['type' => 'password', 'max' => 128, 'note' => 'db_password_help', 'when' => self::DATABASE],
+            'schedule' => [
+                'type' => 'select',
+                'options' => array_combine(Schedule::EVERY, array_map(fn (string $every): string => $this->text("schedule_{$every}_option"), Schedule::EVERY)),
+                'note' => 'schedule_help',
+                'when' => ['connection', Schedule::CONNECTIONS],
+            ],
+            'schedule_day' => ['type' => 'select', 'options' => $this->labels('schedule_day', range(1, 7)), 'when' => ['schedule', ['week']]],
+            'schedule_hour' => [
+                'type' => 'select',
+                'options' => array_map(static fn (int $hour): string => sprintf('%02d:00', $hour), range(0, 23)),
+                'note' => 'schedule_hour_help',
+                'when' => ['schedule', ['day', 'week']],
+            ],
         ];
     }
 
@@ -114,6 +128,16 @@ class ChannelsController extends RecordsController
         }
         if (in_array($input['connection'], ['file', 'sheet'], true)) {
             return $errors;
+        }
+        if ($input['schedule'] !== '') {
+            if (session('auth.logged_in') && (!auth_can('catalog.products.create') || !auth_can('catalog.products.update'))) {
+                $errors['schedule'] = $this->text('schedule_denied');
+            }
+            foreach (['schedule_hour' => ['day', 'week'], 'schedule_day' => ['week']] as $name => $when) {
+                if (in_array($input['schedule'], $when, true) && $input[$name] === '') {
+                    $errors[$name] = $missing($name);
+                }
+            }
         }
         if ($input['connection'] === 'mssql') {
             foreach (['erp', 'db_host', 'db_name', 'db_user'] as $name) {
@@ -169,6 +193,14 @@ class ChannelsController extends RecordsController
 
     protected function row(array $row, array $input, ?int $id): array
     {
+        $automatic = in_array($input['connection'], Schedule::CONNECTIONS, true) && ($input['connection'] === 'mssql' || $input['direction'] !== 'export');
+        $row = [
+            'schedule' => $automatic ? $row['schedule'] : null,
+            'schedule_hour' => $automatic && in_array($input['schedule'], ['day', 'week'], true) ? $row['schedule_hour'] : null,
+            'schedule_day' => $automatic && $input['schedule'] === 'week' ? $row['schedule_day'] : null,
+        ] + $row;
+        $row['next_import_at'] = Schedule::next($row);
+        $row['import_warned'] = 0;
         if ($input['connection'] === 'mssql') {
             // Data only comes in: nothing is ever written in the ERP.
             $row = [
@@ -210,6 +242,7 @@ class ChannelsController extends RecordsController
 
         return view('Modules\Channels\Views\channel', [
             'channel' => $row,
+            'next' => $row['next_import_at'] !== null && $row['status'] === 'active' ? Schedule::local($row['next_import_at']) : null,
             'counts' => [
                 'names' => $count(NameModel::class),
                 'products' => $count(ProductCodeModel::class),

@@ -7,9 +7,11 @@ use App\Services\Platform\TenantProvisioner;
 use Modules\Channels\Controllers\ChannelsController;
 use Modules\Channels\Controllers\DatabaseController;
 use Modules\Channels\Controllers\TransfersController;
+use Modules\Channels\Jobs\ImportScheduled;
 use Modules\Channels\Services\ChannelException;
 use Modules\Channels\Services\DatabaseConnector;
 use Modules\Channels\Services\Erps;
+use Modules\Channels\Services\Schedule;
 
 foreach (['Modules\Catalog', 'Modules\Channels'] as $namespace) {
     $runner = new CodeIgniter\Database\MigrationRunner(config(Config\Migrations::class), $db);
@@ -19,6 +21,7 @@ foreach (['Modules\Catalog', 'Modules\Channels'] as $namespace) {
 $db->query('PRAGMA foreign_keys = ON');
 $encryption = new Config\Encryption();
 $encryption->key = str_repeat('k', 32);
+config(Config\Encryption::class)->key = $encryption->key;
 Config\Services::injectMock('encrypter', (new CodeIgniter\Encryption\Encryption($encryption))->initialize($encryption));
 Config\Database::seeder()->call(App\Database\Seeds\BaseSeeder::class);
 $plans = array_column($db->table('plans')->get()->getResultArray(), 'id', 'slug');
@@ -136,6 +139,58 @@ check(!$send(TransfersController::class, 'import', [], [$id])['success'], 'Impor
 $titles = ['product.sku' => 'SKU', 'variant.sku' => 'SKU', 'variant.gtin' => 'EAN', 'variant.attribute_3' => 'Cor'];
 check(Erps::match('other', ['Referência', 'EAN', 'COR'], $titles) === ['product.sku' => 'Referência'], 'Variant without code.');
 check(count(Erps::match('other', ['Referência', 'SKU Variante', 'EAN', 'COR'], $titles)) === 4, 'Variant not suggested.');
+
+// Automatic imports, in the time of the company (Lisbon).
+$at = static fn (string $date): DateTimeImmutable => new DateTimeImmutable($date, new DateTimeZone('UTC'));
+$next = static fn (array $channel, string $now): ?string => service('tenantContext')->run($first['client_id'], static fn (): ?string => Schedule::next($channel, $at($now)));
+check($next(['schedule' => null], '2027-01-01 10:00') === null, 'Import without a schedule.');
+check($next(['schedule' => 'hour'], '2027-01-01 10:20') === '2027-01-01 11:20:00', 'Every hour.');
+check($next(['schedule' => 'day', 'schedule_hour' => 3], '2027-01-01 10:00') === '2027-01-02 03:00:00', 'Every day, winter.');
+check($next(['schedule' => 'day', 'schedule_hour' => 3], '2027-07-01 10:00') === '2027-07-02 02:00:00', 'Every day, summer.');
+check($next(['schedule' => 'week', 'schedule_day' => 5, 'schedule_hour' => 3], '2027-01-01 10:00') === '2027-01-08 03:00:00', 'Every week.');
+check($next(['schedule' => 'week', 'schedule_day' => 6, 'schedule_hour' => 3], '2027-01-01 10:00') === '2027-01-02 03:00:00', 'Next day of the week.');
+$signIn($first);
+check($wrong($send(ChannelsController::class, 'update', ['db_password' => '', 'schedule' => 'week'] + $erp, [$id])) === ['schedule_hour', 'schedule_day'], 'Schedule without a time.');
+$ok($send(ChannelsController::class, 'update', ['db_password' => '', 'schedule' => 'day', 'schedule_hour' => '3', 'schedule_day' => '2'] + $erp, [$id]), 'Schedule.');
+$row = $one('channels', ['id' => $id]);
+check($row['next_import_at'] > date('Y-m-d H:i:s') && $row['schedule_day'] === null, 'Wrong next import.');
+check(str_contains(call(ChannelsController::class, 'show', [], [$id]), '03:00'), 'The next import is not shown.');
+$server->exec("INSERT INTO INFORMATION_SCHEMA.COLUMNS VALUES ('dbo','st','epv1','numeric',3); UPDATE dbo.st SET design = 'Nova' WHERE ref LIKE 'A1%'");
+$queue = service('jobs');
+$runs = static fn (): int => $count('channel_runs', ['channel_id' => $id]);
+$due = static fn () => $db->table('channels')->where('id', $id)->update(['next_import_at' => date('Y-m-d H:i:s', time() - 90000)]);
+$work = static function () use ($db, $queue): void {
+    $db->table('task_runs')->where('name', ImportScheduled::class)->update(['last_run_at' => null]);
+    $queue->dispatchFrequent();
+    session()->remove('auth');
+    while ($queue->runNext());
+};
+$before = $runs();
+$work();
+check($runs() === $before, 'Imported before the time.');
+$due();
+$work();
+check($runs() === $before + 1 && $one('catalog_products', ['sku' => 'A1'])['name'] === 'Nova', 'Not imported at the time.');
+check($one('channels', ['id' => $id])['next_import_at'] > date('Y-m-d H:i:s') && $queue->dispatchFrequent() === 0, 'It would import again at once.');
+// A failure warns once, until it works again.
+$notices = static fn (): int => $count('notifications');
+$total = $notices();
+$server->exec("DELETE FROM INFORMATION_SCHEMA.COLUMNS WHERE COLUMN_NAME = 'epv1'");
+foreach ([1, 1] as $expected) {
+    $due();
+    $work();
+    check($notices() === $total + $expected, 'Wrong number of warnings.');
+}
+$server->exec("INSERT INTO INFORMATION_SCHEMA.COLUMNS VALUES ('dbo','st','epv1','numeric',3)");
+$due();
+$work();
+check((int) $one('channels', ['id' => $id])['import_warned'] === 0 && $notices() === $total + 1, 'It does not forget the failure.');
+// A company whose plan ended only reads.
+$db->table('clients')->where('id', $first['client_id'])->update(['plan_end_date' => '2020-01-01']);
+$before = $runs();
+$due();
+$work();
+check($runs() === $before, 'Imported for a company that can only read.');
 
 $signIn($second);
 throws(CodeIgniter\Exceptions\PageNotFoundException::class, static fn () => call(DatabaseController::class, 'show', [], [$id]), 'Another company opened it.');

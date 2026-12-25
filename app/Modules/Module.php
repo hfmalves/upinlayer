@@ -35,6 +35,12 @@ abstract class Module
         return [];
     }
 
+    /** @return list<class-string<\App\Jobs\Job>> Jobs that run every five minutes, to see if something is due. */
+    public function frequentJobs(): array
+    {
+        return [];
+    }
+
     /** @return list<string> Identifiers of the modules it needs. Without them in the plan it stays off. */
     public function requires(): array
     {

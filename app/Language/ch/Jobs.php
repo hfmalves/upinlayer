@@ -22,6 +22,8 @@ return [
     'last_seen' => '最近活动',
     'waiting' => '等待中',
     'names' => [
+        'ImportScheduled' => '自动导入',
+        'ImportProducts' => '产品导入',
         'BackupData' => '备份',
         'SendEmail' => '发送邮件',
         'NotifyPlans' => '套餐到期提醒',

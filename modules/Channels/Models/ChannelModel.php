@@ -28,6 +28,11 @@ class ChannelModel extends TenantModel
         'db_view',
         'db_user',
         'db_password',
+        'schedule',
+        'schedule_hour',
+        'schedule_day',
+        'next_import_at',
+        'import_warned',
     ];
     protected $useTimestamps = true;
 }

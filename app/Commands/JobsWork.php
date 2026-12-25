@@ -24,6 +24,7 @@ class JobsWork extends BaseCommand
         do {
             $queue->markWorker();
             $queue->dispatchDaily();
+            $queue->dispatchFrequent();
             while ($queue->runNext()) {
                 $total++;
                 if (!$once && time() >= $end) {
