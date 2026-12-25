@@ -35,6 +35,12 @@ abstract class Module
         return [];
     }
 
+    /** @return list<string> Identifiers of the modules it needs. Without them in the plan it stays off. */
+    public function requires(): array
+    {
+        return [];
+    }
+
     public function icon(): string
     {
         return 'bi-box';

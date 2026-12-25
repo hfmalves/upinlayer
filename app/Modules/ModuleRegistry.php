@@ -55,21 +55,33 @@ class ModuleRegistry
             return [];
         }
 
-        return $this->enabled[$clientId] ??= array_values(
-            array_intersect(
-                array_keys($this->all()),
-                array_column(
-                    db_connect()
-                        ->table('plan_modules pm')
-                        ->select('pm.module_key')
-                        ->join('clients c', 'c.plan_id = pm.plan_id')
-                        ->where('c.id', $clientId)
-                        ->get()
-                        ->getResultArray(),
-                    'module_key',
+        return $this->enabled[$clientId] ??= $this->withRequired(
+            array_values(
+                array_intersect(
+                    array_keys($this->all()),
+                    array_column(
+                        db_connect()
+                            ->table('plan_modules pm')
+                            ->select('pm.module_key')
+                            ->join('clients c', 'c.plan_id = pm.plan_id')
+                            ->where('c.id', $clientId)
+                            ->get()
+                            ->getResultArray(),
+                        'module_key',
+                    ),
                 ),
             ),
         );
+    }
+
+    /** Leaves out the modules that need another one which is not included. */
+    private function withRequired(array $keys): array
+    {
+        $ready = array_values(
+            array_filter($keys, fn (string $key): bool => array_diff($this->all()[$key]->requires(), $keys) === []),
+        );
+
+        return $ready === $keys ? $keys : $this->withRequired($ready);
     }
 
     public function isEnabled(string $key, ?int $clientId = null): bool
