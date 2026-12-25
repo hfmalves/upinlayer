@@ -25,6 +25,8 @@ $colors = ['active' => 'success', 'draft' => 'secondary', 'suspended' => 'warnin
 $shown = static fn (string $field, ?string $value): string => Modules\Catalog\Rules::text($fields[$field], $value);
 $title = static fn (string $field): string => $fields[$field]['title'];
 $inputs = array_filter($fields, static fn (array $field): bool => empty($field['readonly']));
+// The translations come last, together by language.
+$locales = array_values(array_unique(array_column(array_column($inputs, 'translation'), 1)));
 ?>
 <section class="card ah-card ah-data-panel ah-data-showcase w-100 mb-3">
     <header class="card-header ah-card-heading py-2 px-3 align-items-center">
@@ -143,18 +145,36 @@ $inputs = array_filter($fields, static fn (array $field): bool => empty($field['
                         <div class="row g-3">
                             <?php $language = null; foreach ($inputs as $field => $options): ?>
                                 <?php if (isset($options['translation']) && $options['translation'][1] !== $language): ?>
-                                    <?= $language === null ? '' : '</div></details>' ?>
-                                    <?php $language = $options['translation'][1]; ?>
-                                    <details class="col-12 border rounded p-2"><summary class="fw-semibold"><?= esc(lang('Catalog.translation_in', [lang('auth.languages.' . $language)])) ?></summary><div class="row g-3 mt-0">
+                                    <?php if ($language === null): ?>
+                                        <section
+                                            class="col-12"
+                                            data-translations
+                                            data-full="<?= esc(lang('Catalog.translation_full'), 'attr') ?>"
+                                            data-partial="<?= esc(lang('Catalog.translation_partial'), 'attr') ?>"
+                                            data-empty="<?= esc(lang('Catalog.translation_empty'), 'attr') ?>"
+                                        >
+                                            <div class="border-top pt-3">
+                                                <h3 class="h6 mb-1"><i class="bi bi-translate" aria-hidden="true"></i> <?= esc(lang('Catalog.translations')) ?></h3>
+                                                <p class="small ah-muted mb-2"><?= esc(lang('Catalog.translations_help')) ?></p>
+                                                <?= view('Modules\Catalog\Views\languages', ['id' => $modal, 'locales' => $locales, 'state' => true], ['saveData' => false]) ?>
+                                                <div class="tab-content">
+                                    <?php else: ?>
+                                        </div></div>
+                                    <?php endif ?>
+                                    <?php $first = $language === null; $language = $options['translation'][1]; ?>
+                                    <div class="tab-pane<?= $first ? ' show active' : '' ?>" id="<?= "{$modal}-{$language}" ?>" role="tabpanel" aria-labelledby="<?= "{$modal}-{$language}" ?>-tab"><div class="row g-3">
                                 <?php endif ?>
                                 <?php
                                 $type = $options['type'] ?? 'text';
                                 $required = !empty($options['required']);
-                                $common = 'name="' . $field . '"' . ($required ? ' aria-required="true"' : '');
+                                $common = 'name="' . $field . '"' . ($required ? ' aria-required="true"' : '')
+                                    . (isset($options['translation']) ? ' data-translates="' . $options['translation'][0] . '"' : '');
+                                // The button above already says the language.
+                                $caption = isset($options['translation']) ? $title($options['translation'][0]) : $title($field);
                                 $brings = $options['brings'] ?? [];
                                 $limit = isset($options['max']) ? ' maxlength="' . $options['max'] . '"' : '';
                                 ?>
-                                <div class="<?= empty($options['wide']) ? 'col-md-6' : 'col-12' ?>"<?= isset($options['groups']) ? ' data-groups="' . implode(',', $options['groups']) . '"' : '' ?><?= isset($options['when']) ? ' data-when="' . $options['when'][0] . '" data-values="' . implode(',', $options['when'][1]) . '"' : '' ?>>
+                                <div class="<?= empty($options['wide']) && !isset($options['translation']) ? 'col-md-6' : 'col-12' ?>"<?= isset($options['groups']) ? ' data-groups="' . implode(',', $options['groups']) . '"' : '' ?><?= isset($options['when']) ? ' data-when="' . $options['when'][0] . '" data-values="' . implode(',', $options['when'][1]) . '"' : '' ?>>
                                     <?php if ($type === 'checks'): ?>
                                         <fieldset data-checks="<?= $field ?>">
                                             <legend class="fs-6 fw-semibold mb-1"><?= esc($title($field)) ?></legend>
@@ -167,7 +187,7 @@ $inputs = array_filter($fields, static fn (array $field): bool => empty($field['
                                         </fieldset>
                                     <?php else: ?>
                                     <label class="ah-field w-100">
-                                        <span><?= esc($title($field)) ?><?= $required ? ' <span class="text-danger" aria-hidden="true">*</span>' : '' ?></span>
+                                        <span><?= esc($caption) ?><?= $required ? ' <span class="text-danger" aria-hidden="true">*</span>' : '' ?></span>
                                         <?php if ($type === 'select'): ?>
                                             <select class="form-select" <?= $common ?>>
                                                 <?php if (!isset($options['default'])): ?>
@@ -189,7 +209,7 @@ $inputs = array_filter($fields, static fn (array $field): bool => empty($field['
                                     <?php endif ?>
                                 </div>
                             <?php endforeach ?>
-                            <?= $language === null ? '' : '</div></details>' ?>
+                            <?= $language === null ? '' : '</div></div></div></div></section>' ?>
                         </div>
                     <?php endif ?>
                 </div>

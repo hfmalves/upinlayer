@@ -7,6 +7,8 @@ final class DemoTexts
 {
     private const LOCALES = ['es', 'en', 'fr', 'it', 'ch'];
 
+    private static ?string $pattern = null;
+
     private const TEXTS = [
         // Statuses
         'Protótipo' => ['Prototipo', 'Prototype', 'Prototype', 'Prototipo', '样品'],
@@ -58,6 +60,14 @@ final class DemoTexts
         'Casamento' => ['Boda', 'Wedding', 'Mariage', 'Matrimonio', '婚礼'],
         'Garrafa de vidro' => ['Botella de vidrio', 'Glass bottle', 'Bouteille en verre', 'Bottiglia di vetro', '玻璃瓶'],
         'Lata' => ['Lata', 'Can', 'Canette', 'Lattina', '罐装'],
+        'Bordeaux' => ['Burdeos', 'Burgundy', 'Bordeaux', 'Bordeaux', '酒红色'],
+        // Values and descriptions
+        'algodão orgânico' => ['algodón orgánico', 'organic cotton', 'coton biologique', 'cotone biologico', '有机棉'],
+        'algodão' => ['algodón', 'cotton', 'coton', 'cotone', '棉'],
+        'elastano' => ['elastano', 'elastane', 'élasthanne', 'elastan', '氨纶'],
+        'poliéster' => ['poliéster', 'polyester', 'polyester', 'poliestere', '聚酯纤维'],
+        'Artigo de demonstração' => ['Artículo de demostración', 'Sample product', 'Article de démonstration', 'Articolo dimostrativo', '演示产品'],
+        'Grupo de demonstração' => ['Grupo de demostración', 'Sample group', 'Groupe de démonstration', 'Gruppo dimostrativo', '演示分组'],
         // Products
         'Camisola de malha' => ['Jersey de punto', 'Knitted jumper', 'Pull en maille', 'Maglione', '针织衫'],
         'T-shirt básica' => ['Camiseta básica', 'Basic T-shirt', 'T-shirt basique', 'T-shirt basic', '基础T恤'],
@@ -71,23 +81,24 @@ final class DemoTexts
         'Água mineral' => ['Agua mineral', 'Mineral water', 'Eau minérale', 'Acqua minerale', '矿泉水'],
     ];
 
-    private const DESCRIPTION = ['Artículo de demostración.', 'Sample product.', 'Article de démonstration.', 'Articolo dimostrativo.', '演示产品。'];
-
-    /** @return array<string, array{0: string, 1: string, 2: string}> What Translations::save() receives. */
-    public static function of(string $name, bool $product = false): array
+    /** The text in another language. Names that are the same everywhere, such as sizes and collections, stay as they are. */
+    public static function in(string $locale, string $text): string
     {
-        $texts = [];
-        // A product is the model and the collection, which keeps its name.
-        $model = $product ? current(array_filter(array_keys(self::TEXTS), static fn (string $text): bool => str_starts_with($name, $text . ' '))) : $name;
-        foreach (self::TEXTS[$model] ?? [] as $i => $text) {
-            $locale = self::LOCALES[$i];
-            $text .= $product ? mb_substr($name, mb_strlen($model)) : '';
-            $texts['name_' . $locale] = ['name', $locale, $text];
-            if ($product) {
-                $texts['description_' . $locale] = ['description', $locale, $text . '. ' . self::DESCRIPTION[$i]];
-            }
+        $column = array_search($locale, self::LOCALES, true);
+        if ($column === false) {
+            return $text;
         }
+        self::$pattern ??= self::pattern();
 
-        return $texts;
+        return preg_replace_callback(self::$pattern, static fn (array $found): string => self::TEXTS[$found[0]][$column], $text);
+    }
+
+    /** Whole words, the longest texts first. */
+    private static function pattern(): string
+    {
+        $texts = array_keys(self::TEXTS);
+        usort($texts, static fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+
+        return '/(?<!\pL)(?:' . implode('|', array_map(static fn (string $text): string => preg_quote($text, '/'), $texts)) . ')(?!\pL)/u';
     }
 }

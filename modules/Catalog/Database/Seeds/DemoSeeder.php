@@ -85,18 +85,35 @@ class DemoSeeder extends DemoData
         return (int) $steps[intdiv($position, 8) % count($steps)]['id'];
     }
 
-    /** Names in the other languages, only for records without any translation. */
+    /** Every text that can be translated, in all the languages of the company. What is already written stays. */
     private function translate(): void
     {
+        $locales = array_slice(Translations::languages(), 1);
+        $texts = ['name', 'description'];
+        foreach (model(Models\AttributeModel::class, false)->where('type', 'text')->findAll() as $attribute) {
+            $texts[] = 'attribute_' . $attribute['id'];
+        }
+        $forms = [
+            Models\ProductModel::class => Controllers\ProductsController::class,
+            Models\VariantModel::class => Controllers\VariantsController::class,
+        ];
         foreach (Translations::TYPES as $model => $type) {
-            if ($model === Models\VariantModel::class) {
-                continue;
-            }
             $rows = model($model, false)->findAll();
+            // The values of the attributes come from the form.
+            $rows = isset($forms[$model]) ? $forms[$model]::make()->full($rows) : $rows;
             $done = Translations::load($type, array_column($rows, 'id'));
             foreach ($rows as $row) {
-                if (!isset($done[(int) $row['id']])) {
-                    Translations::save($type, (int) $row['id'], DemoTexts::of($row['name'], $type === 'product'));
+                $missing = [];
+                foreach ($texts as $field) {
+                    $text = (string) ($row[$field] ?? '');
+                    foreach ($text === '' ? [] : $locales as $locale) {
+                        if (!isset($done[(int) $row['id']]["{$field}_{$locale}"])) {
+                            $missing["{$field}_{$locale}"] = [$field, $locale, DemoTexts::in($locale, $text)];
+                        }
+                    }
+                }
+                if ($missing !== []) {
+                    Translations::save($type, (int) $row['id'], $missing);
                 }
             }
         }

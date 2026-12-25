@@ -25,5 +25,6 @@
 <?= $this->section('scripts') ?>
 <script src="<?= base_url('assets/base/js/record-modals.js') ?>?v=1"></script>
 <script src="<?= base_url('assets/base/js/attribute-groups.js') ?>?v=2"></script>
+<script src="<?= base_url('assets/base/js/translations.js') ?>?v=1"></script>
 <script src="<?= base_url('assets/base/js/background-forms.js') ?>?v=4"></script>
 <?= $this->endSection() ?>
