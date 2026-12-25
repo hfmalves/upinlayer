@@ -2,9 +2,13 @@
 //   groups:   <div data-checks="groups"> with <input type="checkbox" name="groups[]" value="1">
 //   category: <option data-groups="1,2">, brings its own groups
 //   field:    <div data-groups="1,2">
+// And the ones that depend on another field: <div data-when="connection" data-values="api_json,api_xml">
 (() => {
     const ids = text => (text ? text.split(',') : []);
     function update(form) {
+        for (const field of form?.querySelectorAll('[data-when]') ?? []) {
+            field.hidden = !ids(field.dataset.values).includes(form.elements.namedItem(field.dataset.when).value);
+        }
         if (!form?.querySelector('[data-checks="groups"]')) return;
         const chosen = new Set(ids(form.elements.namedItem('category_id')?.selectedOptions[0]?.dataset.groups));
         for (const check of form.querySelectorAll('[data-checks="groups"] input:checked')) chosen.add(check.value);

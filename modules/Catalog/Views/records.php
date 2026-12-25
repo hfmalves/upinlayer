@@ -1,8 +1,8 @@
-<?php /** @var string $title @var string $search @var array $table */ ?>
+<?php /** @var string $title @var string $search @var array $table @var array|null $parent */ ?>
 <?= $this->extend('layouts/app') ?>
 <?= $this->section('content') ?>
 <div id="page-content" data-save-error="<?= esc(lang('Catalog.save_error'), 'attr') ?>">
-    <?= view('layouts/partials/page_heading', ['heading' => $title, 'isRoot' => true], ['saveData' => false]) ?>
+    <?= view('layouts/partials/page_heading', ['heading' => $title, 'isRoot' => true] + ($parent ? ['parent' => $parent] : []), ['saveData' => false]) ?>
     <form method="get" action="<?= $table['url'] ?>" class="d-flex gap-2 mb-3" role="search">
         <input
             type="search"
@@ -24,6 +24,6 @@
 <?= $this->endSection() ?>
 <?= $this->section('scripts') ?>
 <script src="<?= base_url('assets/base/js/record-modals.js') ?>?v=1"></script>
-<script src="<?= base_url('assets/base/js/attribute-groups.js') ?>?v=1"></script>
+<script src="<?= base_url('assets/base/js/attribute-groups.js') ?>?v=2"></script>
 <script src="<?= base_url('assets/base/js/background-forms.js') ?>?v=4"></script>
 <?= $this->endSection() ?>

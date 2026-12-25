@@ -2,7 +2,8 @@
 /**
  * One table with its modals. The fields come from the controller.
  *
- * @var string                    $name   Texts and identifiers of this table
+ * @var string                    $name   Identifier of this table in the page
+ * @var string                    $heading
  * @var string                    $url    Address that creates; the others start with it
  * @var array                     $fields
  * @var array                     $rows
@@ -20,18 +21,18 @@ $icons = array_intersect_key(['edit' => 'pencil-square', 'delete' => 'trash'], $
 $columns = array_filter($fields, static fn (array $field): bool => !empty($field['list']));
 $colors = ['active' => 'success', 'draft' => 'secondary', 'suspended' => 'warning', 'archived' => 'secondary'];
 $shown = static fn (string $field, ?string $value): string => Modules\Catalog\Rules::text($fields[$field], $value);
-$title = static fn (string $field): string => $fields[$field]['title'] ?? lang("Catalog.{$field}");
-$prefix = 'catalog-' . str_replace('_', '-', $name);
+$title = static fn (string $field): string => $fields[$field]['title'];
+$inputs = array_filter($fields, static fn (array $field): bool => empty($field['readonly']));
 ?>
 <section class="card ah-card ah-data-panel ah-data-showcase w-100 mb-3">
     <header class="card-header ah-card-heading py-2 px-3 align-items-center">
-        <h2 class="h5 mb-0"><?= esc(lang("Catalog.{$name}")) ?></h2>
+        <h2 class="h5 mb-0"><?= esc($heading) ?></h2>
         <?php if (isset($modals['create'])): ?>
             <button
                 type="button"
                 class="btn btn-sm btn-primary"
                 data-bs-toggle="modal"
-                data-bs-target="#<?= $prefix ?>-create-modal"
+                data-bs-target="#<?= $name ?>-create-modal"
             >
                 <i class="bi bi-plus-lg" aria-hidden="true"></i> <?= esc(lang('Catalog.create')) ?>
             </button>
@@ -78,7 +79,7 @@ $prefix = 'catalog-' . str_replace('_', '-', $name);
                                             type="button"
                                             class="btn btn-sm btn-outline-<?= $action === 'delete' ? 'danger' : 'secondary' ?>"
                                             data-bs-toggle="modal"
-                                            data-bs-target="#<?= $prefix ?>-<?= $action ?>-modal"
+                                            data-bs-target="#<?= $name ?>-<?= $action ?>-modal"
                                             data-record="<?= esc($record) ?>"
                                             title="<?= $text ?>"
                                             aria-label="<?= $text ?>"
@@ -101,7 +102,7 @@ $prefix = 'catalog-' . str_replace('_', '-', $name);
         <?= $pager ? view('layouts/partials/pager', ['pager' => $pager], ['saveData' => false]) : '' ?>
     </div>
 </section>
-<?php foreach ($modals as $action => [$address, $color, $button]): $modal = "{$prefix}-{$action}"; ?>
+<?php foreach ($modals as $action => [$address, $color, $button]): $modal = "{$name}-{$action}"; ?>
     <div
         class="modal fade"
         id="<?= $modal ?>-modal"
@@ -122,7 +123,7 @@ $prefix = 'catalog-' . str_replace('_', '-', $name);
                 <?= csrf_field() ?>
                 <div class="modal-header">
                     <h2 class="modal-title fs-5" id="<?= $modal ?>-title">
-                        <?= esc(lang('Catalog.' . $action)) ?> · <?= esc(lang("Catalog.{$name}")) ?>
+                        <?= esc(lang('Catalog.' . $action)) ?> · <?= esc($heading) ?>
                     </h2>
                     <button
                         type="button"
@@ -138,7 +139,7 @@ $prefix = 'catalog-' . str_replace('_', '-', $name);
                         <p class="mb-0"><?= esc(lang('Catalog.delete_help')) ?></p>
                     <?php else: ?>
                         <div class="row g-3">
-                            <?php foreach ($fields as $field => $options): ?>
+                            <?php foreach ($inputs as $field => $options): ?>
                                 <?php
                                 $type = $options['type'] ?? 'text';
                                 $required = !empty($options['required']);
@@ -146,7 +147,7 @@ $prefix = 'catalog-' . str_replace('_', '-', $name);
                                 $brings = $options['brings'] ?? [];
                                 $limit = isset($options['max']) ? ' maxlength="' . $options['max'] . '"' : '';
                                 ?>
-                                <div class="<?= empty($options['wide']) ? 'col-md-6' : 'col-12' ?>"<?= isset($options['groups']) ? ' data-groups="' . implode(',', $options['groups']) . '"' : '' ?>>
+                                <div class="<?= empty($options['wide']) ? 'col-md-6' : 'col-12' ?>"<?= isset($options['groups']) ? ' data-groups="' . implode(',', $options['groups']) . '"' : '' ?><?= isset($options['when']) ? ' data-when="' . $options['when'][0] . '" data-values="' . implode(',', $options['when'][1]) . '"' : '' ?>>
                                     <?php if ($type === 'checks'): ?>
                                         <fieldset data-checks="<?= $field ?>">
                                             <legend class="fs-6 fw-semibold mb-1"><?= esc($title($field)) ?></legend>
@@ -172,12 +173,12 @@ $prefix = 'catalog-' . str_replace('_', '-', $name);
                                         <?php elseif ($type === 'textarea'): ?>
                                             <textarea class="form-control" rows="3" <?= $common . $limit ?>></textarea>
                                         <?php else: ?>
-                                            <input type="<?= $type ?>" class="form-control" <?= $common . $limit ?><?= isset($options['help']) ? ' placeholder="' . esc(lang('Catalog.' . $options['help']), 'attr') . '"' : '' ?><?= isset($options['default']) ? ' value="' . esc($options['default'], 'attr') . '"' : '' ?>>
+                                            <input type="<?= $type ?>" class="form-control" <?= $common . $limit ?><?= $type === 'password' ? ' autocomplete="new-password"' : '' ?><?= isset($options['help']) ? ' placeholder="' . esc($options['help'], 'attr') . '"' : '' ?><?= isset($options['default']) ? ' value="' . esc($options['default'], 'attr') . '"' : '' ?>>
                                         <?php endif ?>
                                     </label>
                                     <?php endif ?>
                                     <?php if (isset($options['note'])): ?>
-                                        <div class="small ah-muted mt-1"><?= esc(lang('Catalog.' . $options['note'])) ?></div>
+                                        <div class="small ah-muted mt-1"><?= esc($options['note']) ?></div>
                                     <?php endif ?>
                                 </div>
                             <?php endforeach ?>

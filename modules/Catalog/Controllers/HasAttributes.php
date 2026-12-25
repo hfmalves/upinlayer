@@ -20,6 +20,9 @@ trait HasAttributes
     /** From here on, only the attributes for all products and the ones of these groups. */
     protected function onlyGroups(array $groups): void
     {
+        if ($this->groups === $groups) {
+            return;
+        }
         $this->groups = $groups;
         $this->attributes = null;
     }

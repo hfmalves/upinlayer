@@ -34,9 +34,9 @@ class CategoriesController extends RecordsController
         ];
     }
 
-    protected function table(array $rows): array
+    public function rows(array $rows): array
     {
-        return parent::table($this->withGroups($rows));
+        return $this->withGroups($rows);
     }
 
     protected function saveSeparate(int $id, array $input): void

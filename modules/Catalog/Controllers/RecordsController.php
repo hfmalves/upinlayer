@@ -16,8 +16,10 @@ use Modules\Catalog\Rules;
  * Options of a field: rules (besides the size), max, required, list (column of the table), type (text, date, textarea,
  * select or checks, whose value is a list of ids like "1,2"), options (value => label), default, model (the value is the
  * id of one of its records), check (function that receives the value), unique, upper, decimal (accepts a comma), wide,
- * title (text of the label), help, note, separate (kept in another table by saveSeparate) and groups (the field only
- * exists in these groups of attributes).
+ * title (text of the label), help, note, separate (kept in another table by saveSeparate), groups (the field only
+ * exists in these groups of attributes), when (only shown for some values of another field) and readonly (only in lists).
+ *
+ * Other modules can extend it: MODULE gives the permissions and the language file, which only needs its own texts.
  */
 abstract class RecordsController extends BaseController
 {
@@ -25,7 +27,9 @@ abstract class RecordsController extends BaseController
 
     protected const PER_PAGE = 20;
 
-    /** Area of the permissions, name of the texts and address: catalog/{AREA}. */
+    protected const MODULE = 'catalog';
+
+    /** Area of the permissions, name of the texts and address: {MODULE}/{AREA}. */
     protected const AREA = '';
 
     /** @var class-string<TenantModel> */
@@ -45,9 +49,19 @@ abstract class RecordsController extends BaseController
 
     public function index()
     {
+        return $this->listing($this->path(), ['title' => $this->text(static::AREA)]);
+    }
+
+    /**
+     * @param string             $path  Address of the list
+     * @param array              $page  Title and, inside another record, its parent
+     * @param array<string, int> $owner Column and id of the record that owns the list
+     */
+    protected function listing(string $path, array $page, array $owner = []): string
+    {
         $search = $this->request->getGet('q');
         $search = is_string($search) ? mb_substr(trim($search), 0, 100) : '';
-        $records = model(static::MODEL, false);
+        $records = model(static::MODEL, false)->where($owner);
         if ($search !== '') {
             // like() does not escape % and _ by itself.
             $text = db_connect()->escapeLikeString($search);
@@ -59,13 +73,49 @@ abstract class RecordsController extends BaseController
             }
             $records->groupEnd();
         }
-        $rows = $records->orderBy(static::LABEL)->orderBy('id')->paginate(static::PER_PAGE);
+        $this->sort($records);
+        $rows = $records->orderBy('id')->paginate(static::PER_PAGE);
 
-        return view('Modules\Catalog\Views\records', [
-            'title' => lang('Catalog.' . static::AREA),
+        return view('Modules\Catalog\Views\records', $page + [
+            'parent' => null,
             'search' => $search,
-            'table' => $this->table($rows) + ['pager' => $records->pager],
+            'table' => ['url' => site_url($path), 'pager' => $records->pager] + $this->table($rows),
         ]);
+    }
+
+    protected function sort(TenantModel $records): void
+    {
+        $records->orderBy(static::LABEL);
+    }
+
+    protected function path(): string
+    {
+        return static::MODULE . '/' . static::AREA;
+    }
+
+    /** Text of the module or, when it has none, the one shared by all. */
+    protected function text(string $key, array $values = []): string
+    {
+        $own = ucfirst(static::MODULE) . '.' . $key;
+        $text = lang($own, $values);
+
+        return $text === $own ? lang('Catalog.' . $key, $values) : $text;
+    }
+
+    /** The fields with their texts. */
+    public function describe(): array
+    {
+        $fields = $this->fields();
+        foreach ($fields as $name => $field) {
+            $fields[$name]['title'] = $field['title'] ?? $this->text($name);
+            foreach (['help', 'note'] as $key) {
+                if (isset($field[$key])) {
+                    $fields[$name][$key] = $this->text($field[$key]);
+                }
+            }
+        }
+
+        return $fields;
     }
 
     /** One record with everything that belongs to it. */
@@ -81,11 +131,18 @@ abstract class RecordsController extends BaseController
 
         return view('Modules\Catalog\Views\record', [
             'title' => $row[static::LABEL],
-            'parent' => [site_url('catalog/' . static::AREA), lang('Catalog.' . static::AREA)],
+            'parent' => [site_url($this->path()), $this->text(static::AREA)],
             'record' => $this->table([$row])['rows'][0],
-            'fields' => $this->fields(),
+            'fields' => $this->describe(),
+            'more' => $this->more($row),
             'sections' => $sections,
         ]);
+    }
+
+    /** More content for the page of a record, in HTML. */
+    protected function more(array $row): string
+    {
+        return '';
     }
 
     /** @return list<class-string<PartsController>> */
@@ -96,35 +153,36 @@ abstract class RecordsController extends BaseController
 
     public function store()
     {
-        return $this->save('catalog/' . static::AREA);
+        return $this->save($this->path());
     }
 
     public function update(int $id)
     {
-        return $this->save('catalog/' . static::AREA, $id);
+        return $this->save($this->path(), $id);
     }
 
     public function delete(int $id)
     {
-        return $this->remove('catalog/' . static::AREA, $id);
+        return $this->remove($this->path(), $id);
     }
 
     /** What the table and its modals need. */
     protected function table(array $rows): array
     {
-        $area = static::AREA;
+        $area = static::MODULE . '.' . static::AREA;
 
         return [
-            'name' => $area,
-            'url' => site_url('catalog/' . $area),
-            'fields' => $this->fields(),
-            'rows' => $rows,
+            'name' => static::MODULE . '-' . str_replace('_', '-', static::AREA),
+            'heading' => $this->text(static::AREA),
+            'url' => site_url($this->path()),
+            'fields' => $this->describe(),
+            'rows' => $this->rows($rows),
             'label' => static::LABEL,
-            'open' => static::PARTS ? site_url('catalog/' . $area) : null,
+            'open' => static::PARTS ? site_url($this->path()) : null,
             'can' => [
-                'create' => auth_can("catalog.{$area}.create"),
-                'edit' => auth_can("catalog.{$area}.update"),
-                'delete' => auth_can("catalog.{$area}.delete"),
+                'create' => auth_can("{$area}.create"),
+                'edit' => auth_can("{$area}.update"),
+                'delete' => auth_can("{$area}.delete"),
             ],
         ];
     }
@@ -132,40 +190,84 @@ abstract class RecordsController extends BaseController
     /** @param array<string, int> $parent Column and id of the record that owns this one, already checked. */
     protected function save(string $page, ?int $id = null, array $parent = [])
     {
-        $records = model(static::MODEL, false);
         // The model only finds records of the current company.
-        if ($id !== null && !$records->where($parent)->find($id)) {
+        if ($id !== null && !model(static::MODEL, false)->where($parent)->find($id)) {
             return $this->refuse($page, lang('Catalog.not_found'));
         }
-        $input = $this->input();
-        $errors = $this->errors($input);
-        if ($errors === []) {
-            $errors = $this->repeated($input, $id, $parent);
-        }
+        $input = $this->request->getPost();
+        $result = $this->write(is_array($input) ? $input : [], $id, $parent);
+
+        return $result['errors'] === []
+            ? $this->done($page, lang('Catalog.saved'))
+            : $this->refuse($page, implode(' ', $result['errors']), $result['input'], array_diff_key($result['errors'], ['' => 1]));
+    }
+
+    /**
+     * Checks and saves one record, whether it comes from a form or from an import. The id and the parent must already
+     * belong to the company.
+     *
+     * @return array{id: int|null, input: array<string, string>, errors: array<string, string>}
+     */
+    public function write(array $data, ?int $id = null, array $parent = []): array
+    {
+        $this->receive($data);
+        $input = $this->input($data);
+        $errors = $this->errors($input) ?: $this->repeated($input, $id, $parent);
         if ($errors !== []) {
-            return $this->refuse($page, implode(' ', $errors), $input, $errors);
+            return ['id' => $id, 'input' => $input, 'errors' => $errors];
         }
         $separate = array_filter($this->fields(), static fn (array $field): bool => !empty($field['separate']));
         $row = array_diff_key($input, $separate);
         $row = array_map(static fn (string $value): ?string => $value === '' ? null : $value, $row) + $parent;
+        $row = $this->row($row, $input, $id);
+        $records = model(static::MODEL, false);
         $db = db_connect();
         $db->transException(true)->transStart();
         try {
             $saved = $id === null ? $records->insert($row) : $records->update($id, $row);
             if ($saved) {
-                $this->saveSeparate($id ?? (int) $saved, $input);
+                $id ??= (int) $saved;
+                $this->saveSeparate($id, $input);
             }
             $db->transComplete();
         } catch (DatabaseException $error) {
             $db->transRollback();
             // Two people saving at the same time: the database has the last word on what cannot repeat.
-            log_message('error', '[Catalog] ' . $error->getMessage());
+            log_message('error', '[' . static::MODULE . '] ' . $error->getMessage());
             $saved = false;
         }
 
-        return $saved
-            ? $this->done($page, lang('Catalog.saved'))
-            : $this->refuse($page, lang('Catalog.save_error'), $input);
+        return ['id' => $id, 'input' => $input, 'errors' => $saved ? [] : ['' => lang('Catalog.save_error')]];
+    }
+
+    /** What write() needs to save a record again without changing it. */
+    public function dataOf(array $row): array
+    {
+        $row = $this->rows([$row])[0];
+        $data = [];
+        foreach ($this->fields() as $name => $field) {
+            $value = (string) ($row[$name] ?? '');
+            $data[$name] = ($field['type'] ?? '') === 'checks' ? array_filter(explode(',', $value)) : $value;
+        }
+
+        return $data;
+    }
+
+    /** Records already read, with what is kept in other tables. */
+    public function rows(array $rows): array
+    {
+        return $rows;
+    }
+
+    /** Before reading the fields, when they depend on what was sent. */
+    protected function receive(array $data): void
+    {
+    }
+
+    /** Last change to the columns, already checked. */
+    protected function row(array $row, array $input, ?int $id): array
+    {
+        return $row;
     }
 
     /** Saves the separate fields, in the same transaction (see HasAttributes and HasGroups). */
@@ -200,7 +302,7 @@ abstract class RecordsController extends BaseController
     /** @return array<string, string> */
     protected function labels(string $prefix, array $values): array
     {
-        return array_combine($values, array_map(static fn (string $value): string => lang("Catalog.{$prefix}_{$value}"), $values));
+        return array_combine($values, array_map(fn (string $value): string => $this->text("{$prefix}_{$value}"), $values));
     }
 
     /** Rules between fields, after each one is valid. @return array<string, string> */
@@ -209,12 +311,17 @@ abstract class RecordsController extends BaseController
         return [];
     }
 
+    private function writable(): array
+    {
+        return array_filter($this->describe(), static fn (array $field): bool => empty($field['readonly']));
+    }
+
     /** @return array<string, string> Only the known fields, always as text. */
-    private function input(): array
+    private function input(array $data): array
     {
         $input = [];
-        foreach ($this->fields() as $name => $field) {
-            $value = $this->request->getPost($name);
+        foreach ($this->writable() as $name => $field) {
+            $value = $data[$name] ?? '';
             if (($field['type'] ?? '') === 'checks') {
                 $value = is_array($value) ? implode(',', array_unique(array_filter($value, is_string(...)))) : '';
             }
@@ -230,7 +337,8 @@ abstract class RecordsController extends BaseController
     private function errors(array $input): array
     {
         $rules = [];
-        foreach ($this->fields() as $name => $field) {
+        $fields = $this->writable();
+        foreach ($fields as $name => $field) {
             $rules[$name] = [empty($field['required']) ? 'permit_empty' : 'required', ...$field['rules'] ?? []];
             if (isset($field['max'])) {
                 $rules[$name][] = "max_length[{$field['max']}]";
@@ -238,8 +346,8 @@ abstract class RecordsController extends BaseController
         }
         $wrong = $this->validateData($input, $rules) ? [] : $this->validator->getErrors();
         $errors = [];
-        foreach ($this->fields() as $name => $field) {
-            $title = $field['title'] ?? lang("Catalog.{$name}");
+        foreach ($fields as $name => $field) {
+            $title = $field['title'];
             if (isset($wrong[$name])) {
                 $errors[$name] = lang('Common.check_field', [$title]);
             }
@@ -275,7 +383,7 @@ abstract class RecordsController extends BaseController
                 $records->where('id !=', $id);
             }
             if ($records->countAllResults() > 0) {
-                $errors[$name] = lang('Catalog.repeated', [lang("Catalog.{$name}")]);
+                $errors[$name] = lang('Catalog.repeated', [$this->text($name)]);
             }
         }
 

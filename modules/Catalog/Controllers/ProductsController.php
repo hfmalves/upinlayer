@@ -27,17 +27,22 @@ class ProductsController extends RecordsController
 
     private ?array $categories = null;
 
-    protected function save(string $page, ?int $id = null, array $parent = [])
+    protected function receive(array $data): void
     {
         // The groups being sent decide which attributes are checked and saved.
-        $groups = $this->request->getPost('groups');
-        $category = $this->request->getPost('category_id');
+        $groups = $data['groups'] ?? [];
+        $category = $data['category_id'] ?? '';
         $this->onlyGroups([
             ...array_map(intval(...), array_filter(is_array($groups) ? $groups : [], is_string(...))),
             ...$this->categories()[is_string($category) ? $category : '']['groups'] ?? [],
         ]);
+    }
 
-        return parent::save($page, $id, $parent);
+    public function dataOf(array $row): array
+    {
+        $this->onlyGroups(model(ProductModel::class, false)->groups($row));
+
+        return parent::dataOf($row);
     }
 
     protected function saveSeparate(int $id, array $input): void
@@ -59,9 +64,9 @@ class ProductsController extends RecordsController
         return $this->categories ??= model(CategoryModel::class, false)->tree();
     }
 
-    protected function table(array $rows): array
+    public function rows(array $rows): array
     {
-        return parent::table($this->withAttributes($this->withGroups($rows)));
+        return $this->withAttributes($this->withGroups($rows));
     }
 
     protected function fields(): array

@@ -43,8 +43,8 @@ class VariantsController extends PartsController
         $this->saveAttributes($id, $input);
     }
 
-    protected function table(array $rows): array
+    public function rows(array $rows): array
     {
-        return parent::table($this->withAttributes($rows));
+        return $this->withAttributes($rows);
     }
 }
