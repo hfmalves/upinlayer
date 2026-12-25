@@ -1,0 +1,169 @@
+<?php
+
+namespace Modules\Channels\Controllers;
+
+use Modules\Catalog\Controllers\RecordsController;
+use Modules\Channels\Models\ChannelModel;
+use Modules\Channels\Models\NameModel;
+use Modules\Channels\Models\ProductCodeModel;
+use Modules\Channels\Models\RunModel;
+use Modules\Channels\Models\VariantCodeModel;
+use Modules\Channels\Services\Feed;
+
+class ChannelsController extends RecordsController
+{
+    protected const MODULE = 'channels';
+    protected const AREA = 'channels';
+    protected const MODEL = ChannelModel::class;
+    protected const PARTS = [FieldsController::class];
+
+    private const API = ['connection', ['api_json', 'api_xml']];
+
+    protected function path(): string
+    {
+        return 'channels';
+    }
+
+    protected function fields(): array
+    {
+        $url = ['max' => 1024, 'rules' => ['valid_url_strict[https]'], 'wide' => true, 'when' => self::API];
+
+        return [
+            'name' => ['max' => 150, 'required' => true, 'unique' => true, 'list' => true],
+            'direction' => [
+                'type' => 'select',
+                'options' => $this->labels('direction', ['both', 'import', 'export']),
+                'required' => true,
+                'default' => 'both',
+                'list' => true,
+            ],
+            'connection' => [
+                'type' => 'select',
+                'options' => $this->labels('connection', ['file', 'api_json', 'api_xml']),
+                'required' => true,
+                'default' => 'file',
+                'list' => true,
+            ],
+            'status' => [
+                'type' => 'select',
+                'options' => $this->labels('status', ['active', 'archived']),
+                'required' => true,
+                'default' => 'active',
+                'list' => true,
+            ],
+            'item_path' => ['max' => 255, 'rules' => [Feed::PATH], 'default' => 'products/product', 'note' => 'item_path_help'],
+            'variant_path' => ['max' => 255, 'rules' => [Feed::PATH], 'note' => 'variant_path_help'],
+            'import_url' => $url,
+            'export_url' => $url,
+            'auth' => [
+                'type' => 'select',
+                'options' => $this->labels('auth', ['none', 'bearer', 'basic', 'header']),
+                'required' => true,
+                'default' => 'none',
+                'when' => self::API,
+            ],
+            'auth_name' => [
+                'max' => 100,
+                'rules' => ['regex_match[/\A[A-Za-z0-9\-_]+\z/]'],
+                'help' => 'auth_name_help',
+                'when' => ['auth', ['header']],
+            ],
+            'secret' => [
+                'type' => 'password',
+                'max' => 2000,
+                // It goes in a header of the request.
+                'rules' => ['regex_match[/\A[\x20-\x7E]+\z/]'],
+                'note' => 'secret_help',
+                'when' => ['auth', ['bearer', 'basic', 'header']],
+            ],
+        ];
+    }
+
+    /** The key never leaves the server. */
+    public function rows(array $rows): array
+    {
+        return array_map(static fn (array $row): array => ['secret' => ''] + $row, $rows);
+    }
+
+    protected function compare(array $input): array
+    {
+        $errors = [];
+        $missing = fn (string $name): string => lang('Common.check_field', [$this->text($name)]);
+        if ($input['connection'] !== 'api_json' && !str_contains($input['item_path'], '/')) {
+            $errors['item_path'] = $this->text('two_levels');
+        }
+        if ($input['connection'] === 'file') {
+            return $errors;
+        }
+        foreach (['import', 'export'] as $direction) {
+            if (in_array($input['direction'], ['both', $direction], true) && $input["{$direction}_url"] === '') {
+                $errors["{$direction}_url"] = $missing("{$direction}_url");
+            }
+        }
+        if ($input['auth'] === 'header' && $input['auth_name'] === '') {
+            $errors['auth_name'] = $missing('auth_name');
+        }
+        if ($input['auth'] === 'basic' && $input['secret'] !== '' && !str_contains($input['secret'], ':')) {
+            $errors['secret'] = $missing('secret');
+        }
+
+        return $errors;
+    }
+
+    protected function repeated(array $input, ?int $id, array $parent): array
+    {
+        $errors = parent::repeated($input, $id, $parent);
+        if ($input['auth'] === 'none' || $input['connection'] === 'file' || $input['secret'] !== '') {
+            return $errors;
+        }
+        // An empty key keeps the saved one, but only for the same servers: it cannot be sent somewhere else.
+        $old = $id === null ? null : model(ChannelModel::class, false)->find($id);
+        $hosts = static fn (array $row): array => array_unique(array_filter([
+            parse_url((string) $row['import_url'], PHP_URL_HOST),
+            parse_url((string) $row['export_url'], PHP_URL_HOST),
+        ]));
+        if (empty($old['secret']) || $old['auth'] !== $input['auth'] || array_diff($hosts($input), $hosts($old)) !== []) {
+            $errors['secret'] = $this->text('secret_needed');
+        }
+
+        return $errors;
+    }
+
+    protected function row(array $row, array $input, ?int $id): array
+    {
+        if ($input['connection'] === 'file' || $input['auth'] === 'none') {
+            return ['auth' => 'none', 'auth_name' => null, 'secret' => null] + $row;
+        }
+        if ($input['secret'] === '') {
+            unset($row['secret']);
+
+            return $row;
+        }
+
+        return ['secret' => base64_encode(service('encrypter')->encrypt($input['secret']))] + $row;
+    }
+
+    protected function more(array $row): string
+    {
+        $count = static fn (string $model): int => model($model, false)->where('channel_id', $row['id'])->countAllResults();
+        $manage = auth_can('channels.channels.update') && $row['status'] === 'active';
+
+        return view('Modules\Channels\Views\channel', [
+            'channel' => $row,
+            'counts' => [
+                'names' => $count(NameModel::class),
+                'products' => $count(ProductCodeModel::class),
+                'variants' => $count(VariantCodeModel::class),
+            ],
+            'pending' => model(NameModel::class, false)
+                ->where(['channel_id' => $row['id'], 'option_id' => null, 'category_id' => null])
+                ->countAllResults(),
+            'runs' => model(RunModel::class, false)->where('channel_id', $row['id'])->orderBy('id', 'DESC')->findAll(10),
+            'can' => [
+                'import' => $manage && $row['direction'] !== 'export' && auth_can('catalog.products.create')
+                    && auth_can('catalog.products.update'),
+                'export' => $manage && $row['direction'] !== 'import' && auth_can('catalog.products.view'),
+            ],
+        ], ['saveData' => false]);
+    }
+}
