@@ -44,6 +44,7 @@ return [
         'exported' => 'Exported the data',
     ],
     'entities' => [
+        'backups' => 'Backup',
         'clients' => 'Company',
         'plans' => 'Plan',
         'users' => 'User',

@@ -44,6 +44,7 @@ return [
         'exported' => 'Exportou os dados',
     ],
     'entities' => [
+        'backups' => 'Cópia de segurança',
         'clients' => 'Empresa',
         'plans' => 'Plano',
         'users' => 'Utilizador',

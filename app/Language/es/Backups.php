@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title' => 'Copias de seguridad',
+    'now' => 'Hacer copia ahora',
+    'late' => 'No hay una copia reciente. Compruebe que las tareas automáticas funcionan.',
+    'date' => 'Fecha',
+    'size' => 'Tamaño',
+    'second' => 'Segunda carpeta',
+    'yes' => 'Copiada',
+    'no' => 'Falta',
+    'download' => 'Descargar',
+    'empty' => 'Aún no hay copias.',
+    'state' => '¿Está todo protegido?',
+    'worker_on' => 'Se hace una copia cada día.',
+    'worker_off' => 'Las tareas automáticas están paradas: no hay copias diarias.',
+    'password_on' => 'Las copias tienen contraseña.',
+    'password_off' => 'Las copias no tienen contraseña. Defina backup.password en el .env.',
+    'copy_on' => 'Hay una segunda copia en otra carpeta.',
+    'copy_off' => 'Las copias solo están en este servidor. Defina backup.copyTo en el .env.',
+    'kept' => 'Se guardan las de los últimos {0} días y la primera de cada mes durante {1} meses.',
+    'env_help' => 'Guarde el archivo .env en otro sitio: no va en la copia y sin él los datos cifrados no se abren.',
+    'queued' => 'La copia se está haciendo.',
+    'created' => 'Copia hecha y verificada.',
+    'failed' => 'La copia falló. El motivo está en los registros del servidor.',
+];

@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title' => 'Copie di sicurezza',
+    'now' => 'Esegui copia ora',
+    'late' => 'Non c’è una copia recente. Verifichi che le attività automatiche funzionino.',
+    'date' => 'Data',
+    'size' => 'Dimensione',
+    'second' => 'Seconda cartella',
+    'yes' => 'Copiata',
+    'no' => 'Manca',
+    'download' => 'Scarica',
+    'empty' => 'Nessuna copia.',
+    'state' => 'È tutto protetto?',
+    'worker_on' => 'Viene eseguita una copia ogni giorno.',
+    'worker_off' => 'Le attività automatiche sono ferme: nessuna copia giornaliera.',
+    'password_on' => 'Le copie hanno una password.',
+    'password_off' => 'Le copie non hanno password. Imposti backup.password nel .env.',
+    'copy_on' => 'C’è una seconda copia in un’altra cartella.',
+    'copy_off' => 'Le copie sono solo su questo server. Imposti backup.copyTo nel .env.',
+    'kept' => 'Si conservano gli ultimi {0} giorni e la prima di ogni mese per {1} mesi.',
+    'env_help' => 'Conservi il file .env altrove: non è nella copia e senza di esso i dati cifrati non si aprono.',
+    'queued' => 'La copia è in corso.',
+    'created' => 'Copia eseguita e verificata.',
+    'failed' => 'La copia non è riuscita. Il motivo è nei log del server.',
+];

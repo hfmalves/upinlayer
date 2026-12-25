@@ -2,6 +2,7 @@
 
 namespace Config;
 
+use App\Jobs\BackupData;
 use App\Jobs\CleanData;
 use App\Jobs\NotifyInvoices;
 use App\Jobs\NotifyPlans;
@@ -23,5 +24,5 @@ class Jobs extends BaseConfig
     public string $dailyAt = '07:00';
 
     /** Jobs of the base that run once a day. Those of a module are declared in its Module class. */
-    public array $daily = [NotifyPlans::class, NotifyInvoices::class, CleanData::class];
+    public array $daily = [NotifyPlans::class, NotifyInvoices::class, CleanData::class, BackupData::class];
 }

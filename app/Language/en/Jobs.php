@@ -22,6 +22,7 @@ return [
     'last_seen' => 'Last activity',
     'waiting' => 'Waiting',
     'names' => [
+        'BackupData' => 'Backup',
         'SendEmail' => 'Send email',
         'NotifyPlans' => 'Plan end notices',
         'NotifyInvoices' => 'Late invoice notices',

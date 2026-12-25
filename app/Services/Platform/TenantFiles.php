@@ -15,7 +15,13 @@ final class TenantFiles
 
     public function __construct(?array $roots = null)
     {
-        $this->roots = $roots ?? [
+        $this->roots = $roots ?? self::roots();
+    }
+
+    /** @return array<string, string> Used by the backups too. */
+    public static function roots(): array
+    {
+        return [
             'public' => FCPATH . 'uploads/company',
             'documents' => WRITEPATH . 'uploads',
             'billing' => WRITEPATH . 'billing',

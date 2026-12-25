@@ -44,6 +44,7 @@ return [
         'exported' => '导出了数据',
     ],
     'entities' => [
+        'backups' => '备份',
         'clients' => '公司',
         'plans' => '套餐',
         'users' => '用户',

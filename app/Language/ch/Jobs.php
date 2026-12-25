@@ -22,6 +22,7 @@ return [
     'last_seen' => '最近活动',
     'waiting' => '等待中',
     'names' => [
+        'BackupData' => '备份',
         'SendEmail' => '发送邮件',
         'NotifyPlans' => '套餐到期提醒',
         'NotifyInvoices' => '逾期发票提醒',

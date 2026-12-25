@@ -8,7 +8,7 @@ class AuditService
     private const SECRET = '/password|token|secret|code_hash/i';
     private const IGNORED = ['id', 'uuid', 'client_id', 'created_at', 'updated_at', 'deleted_at', 'overdue_notice_at'];
     /** Records of the platform itself. They never belong to a company. */
-    public const PLATFORM_ENTITIES = ['platform_admins', 'plans'];
+    public const PLATFORM_ENTITIES = ['platform_admins', 'plans', 'backups', 'legal_documents'];
     private const MAX_LENGTH = 300;
 
     private ?array $actor = null;

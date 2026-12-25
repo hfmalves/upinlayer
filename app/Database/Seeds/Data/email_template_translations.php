@@ -3,6 +3,7 @@
 // Each entry contains the subject and HTML body. Placeholders match the Portuguese templates.
 return [
     'en' => [
+        'platform.backup_failed' => ['The backup failed', '<h2>Hello {{user_name}}</h2><p>The backup of today failed: {{error}}</p><p>It will be tried again automatically.</p><p><a href="{{link}}">See backups</a></p>'],
         'supplier.returned' => ['Some answers need correcting: {{title}}', '<h2>Hello</h2><p>{{company_name}} reviewed your answers to <strong>{{title}}</strong>. Please correct:</p>{{items}}<p>The link is the same and everything else is kept.</p><p><a href="{{link}}">Correct</a></p>'],
         'supplier.accepted' => ['Answers accepted: {{title}}', '<h2>Hello</h2><p>{{company_name}} accepted all your answers to <strong>{{title}}</strong>. Thank you, there is nothing else to do.</p><p><a href="{{link}}">See your requests</a></p>'],
         'request.answered' => ['{{supplier_name}} answered: {{title}}', '<h2>Hello {{user_name}}</h2><p>{{supplier_name}} answered the request <strong>{{title}}</strong>. The answers are waiting for your review.</p><p><a href="{{link}}">Review answers</a></p>'],
@@ -34,6 +35,7 @@ return [
         'auth.invite_admin' => ['Invitation to manage the platform', '<h2>Hello {{user_name}}</h2><p>You were invited to manage the platform. The link is valid for {{days}} days.</p><p><a href="{{invite_link}}">Choose password</a></p>'],
     ],
     'es' => [
+        'platform.backup_failed' => ['La copia de seguridad falló', '<h2>Hola {{user_name}}</h2><p>La copia de seguridad de hoy falló: {{error}}</p><p>Se intentará de nuevo automáticamente.</p><p><a href="{{link}}">Ver copias</a></p>'],
         'supplier.returned' => ['Hay respuestas por corregir: {{title}}', '<h2>Hola</h2><p>{{company_name}} revisó sus respuestas a <strong>{{title}}</strong>. Hay que corregir:</p>{{items}}<p>El enlace es el mismo y lo demás queda guardado.</p><p><a href="{{link}}">Corregir</a></p>'],
         'supplier.accepted' => ['Respuestas aceptadas: {{title}}', '<h2>Hola</h2><p>{{company_name}} aceptó todas sus respuestas a <strong>{{title}}</strong>. Gracias, no tiene que hacer nada más.</p><p><a href="{{link}}">Ver sus solicitudes</a></p>'],
         'request.answered' => ['{{supplier_name}} respondió: {{title}}', '<h2>Hola {{user_name}}</h2><p>{{supplier_name}} respondió a la solicitud <strong>{{title}}</strong>. Las respuestas esperan su revisión.</p><p><a href="{{link}}">Revisar respuestas</a></p>'],
@@ -65,6 +67,7 @@ return [
         'auth.invite_admin' => ['Invitación para administrar la plataforma', '<h2>Hola {{user_name}}</h2><p>Ha sido invitado a administrar la plataforma. El enlace es válido durante {{days}} días.</p><p><a href="{{invite_link}}">Definir contraseña</a></p>'],
     ],
     'fr' => [
+        'platform.backup_failed' => ['La sauvegarde a échoué', '<h2>Bonjour {{user_name}}</h2><p>La sauvegarde du jour a échoué : {{error}}</p><p>Une nouvelle tentative sera faite automatiquement.</p><p><a href="{{link}}">Voir les sauvegardes</a></p>'],
         'supplier.returned' => ['Des réponses sont à corriger : {{title}}', '<h2>Bonjour</h2><p>{{company_name}} a vérifié vos réponses à <strong>{{title}}</strong>. À corriger :</p>{{items}}<p>Le lien est le même et le reste est conservé.</p><p><a href="{{link}}">Corriger</a></p>'],
         'supplier.accepted' => ['Réponses acceptées : {{title}}', '<h2>Bonjour</h2><p>{{company_name}} a accepté toutes vos réponses à <strong>{{title}}</strong>. Merci, vous n’avez plus rien à faire.</p><p><a href="{{link}}">Voir vos demandes</a></p>'],
         'request.answered' => ['{{supplier_name}} a répondu : {{title}}', '<h2>Bonjour {{user_name}}</h2><p>{{supplier_name}} a répondu à la demande <strong>{{title}}</strong>. Les réponses attendent votre vérification.</p><p><a href="{{link}}">Vérifier les réponses</a></p>'],
@@ -96,6 +99,7 @@ return [
         'auth.invite_admin' => ['Invitation à administrer la plateforme', '<h2>Bonjour {{user_name}}</h2><p>Vous êtes invité à administrer la plateforme. Le lien est valable {{days}} jours.</p><p><a href="{{invite_link}}">Choisir un mot de passe</a></p>'],
     ],
     'it' => [
+        'platform.backup_failed' => ['La copia di sicurezza non è riuscita', '<h2>Salve {{user_name}}</h2><p>La copia di sicurezza di oggi non è riuscita: {{error}}</p><p>Verrà ritentata automaticamente.</p><p><a href="{{link}}">Vedi le copie</a></p>'],
         'supplier.returned' => ['Alcune risposte da correggere: {{title}}', '<h2>Salve</h2><p>{{company_name}} ha verificato le sue risposte a <strong>{{title}}</strong>. Da correggere:</p>{{items}}<p>Il link è lo stesso e il resto è salvato.</p><p><a href="{{link}}">Correggi</a></p>'],
         'supplier.accepted' => ['Risposte accettate: {{title}}', '<h2>Salve</h2><p>{{company_name}} ha accettato tutte le sue risposte a <strong>{{title}}</strong>. Grazie, non deve fare altro.</p><p><a href="{{link}}">Vedi le sue richieste</a></p>'],
         'request.answered' => ['{{supplier_name}} ha risposto: {{title}}', '<h2>Salve {{user_name}}</h2><p>{{supplier_name}} ha risposto alla richiesta <strong>{{title}}</strong>. Le risposte attendono la sua verifica.</p><p><a href="{{link}}">Verifica le risposte</a></p>'],
@@ -127,6 +131,7 @@ return [
         'auth.invite_admin' => ['Invito ad amministrare la piattaforma', '<h2>Ciao {{user_name}}</h2><p>Sei stato invitato ad amministrare la piattaforma. Il link è valido per {{days}} giorni.</p><p><a href="{{invite_link}}">Scegli la password</a></p>'],
     ],
     'ch' => [
+        'platform.backup_failed' => ['备份失败', '<h2>您好，{{user_name}}</h2><p>今天的备份失败：{{error}}</p><p>系统将自动重试。</p><p><a href="{{link}}">查看备份</a></p>'],
         'supplier.returned' => ['部分答复需要更正：{{title}}', '<h2>您好</h2><p>{{company_name}} 已审核您对 <strong>{{title}}</strong> 的答复，请更正：</p>{{items}}<p>链接不变，其余内容已保存。</p><p><a href="{{link}}">更正</a></p>'],
         'supplier.accepted' => ['答复已接受：{{title}}', '<h2>您好</h2><p>{{company_name}} 已接受您对 <strong>{{title}}</strong> 的全部答复。谢谢，您无需再做任何操作。</p><p><a href="{{link}}">查看您的请求</a></p>'],
         'request.answered' => ['{{supplier_name}} 已答复：{{title}}', '<h2>您好，{{user_name}}</h2><p>{{supplier_name}} 已答复请求 <strong>{{title}}</strong>，等待您审核。</p><p><a href="{{link}}">审核答复</a></p>'],

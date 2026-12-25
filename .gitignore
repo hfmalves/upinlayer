@@ -128,3 +128,4 @@ _modules/*
 /public/uploads/
 
 /writable/imports/*
+/writable/backups/*

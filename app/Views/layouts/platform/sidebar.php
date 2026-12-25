@@ -3,6 +3,7 @@ $path = trim(service('request')->getUri()->getPath(), '/');
 $links = [['admin', 'bi-buildings', lang('Platform.companies'), $path === 'admin' || str_starts_with($path, 'admin/companies')],
     ['admin/plans', 'bi-boxes', lang('Platform.plans'), str_starts_with($path, 'admin/plans')],
     ['admin/admins', 'bi-person-gear', lang('Admins.title'), $path === 'admin/admins'],
+    ['admin/backups', 'bi-cloud-check', lang('Backups.title'), $path === 'admin/backups'],
     ['admin/jobs', 'bi-gear-wide-connected', lang('Jobs.title'), $path === 'admin/jobs'],
     ['admin/audit', 'bi-clock-history', lang('Audit.title'), $path === 'admin/audit']];
 ?>

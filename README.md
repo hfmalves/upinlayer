@@ -137,6 +137,21 @@ php spark key:generate   # uma vez, se o .env ainda não tiver encryption.key
 - Em desenvolvimento, `php spark jobs:work --once` corre o que estiver em espera e termina.
 - Tarefa nova: uma classe que implemente `App\Jobs\Job`, pedida com `service('jobs')->dispatch(MinhaTarefa::class, [...])`. Corre no contexto da empresa que a pediu. Para correr todos os dias, um módulo indica-a em `dailyJobs()`.
 
+## Cópias de segurança
+
+O comando `jobs:work` faz uma cópia por dia, com a base de dados e os documentos de todas as empresas, e verifica-a antes de a guardar. Ficam as dos últimos 14 dias e a primeira de cada mês durante 6 meses. Veem-se em `/admin/backups`; se uma falhar, os administradores da plataforma recebem um email.
+
+```ini
+backup.password = 'uma senha longa'
+backup.copyTo = '/mnt/outro-disco/copias'
+```
+
+- Sem `backup.copyTo`, as cópias perdem-se com o servidor.
+- O `.env` não vai na cópia. Guardá-lo noutro sítio: sem `encryption.key` os dados cifrados não se abrem, e sem `backup.password` a cópia também não.
+- Fazer já: `php spark backup:run`.
+- Experimentar numa base de dados vazia, sem mexer na real: `php spark backup:restore <ficheiro> --try <base de dados>`.
+- Repor tudo: `php spark backup:restore <ficheiro> --confirm <base de dados atual>`. Antes, guarda uma cópia do que existe.
+
 ## Ficheiros
 
 Os documentos das empresas guardam-se sempre com `service('files')`. Ficam fora da pasta pública, em `writable/uploads/{empresa}`, contam para o armazenamento do plano e entram na exportação e eliminação da empresa.

@@ -152,6 +152,9 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Platform'], static func
         $routes->post('account/password', 'AccountController::savePassword', $write);
         $routes->post('companies', 'CompaniesController::store', $write);
         $routes->get('audit', 'AuditController::index');
+        $routes->get('backups', 'BackupsController::index');
+        $routes->post('backups', 'BackupsController::store', $write);
+        $routes->post('backups/([a-z0-9.\-]+)', 'BackupsController::download/$1', $write);
         $routes->get('jobs', 'JobsController::index');
         $routes->post('jobs/(:num)/retry', 'JobsController::retry/$1', $write);
         $routes->post('jobs/(:num)/discard', 'JobsController::discard/$1', $write);

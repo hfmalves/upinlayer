@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title' => 'Sauvegardes',
+    'now' => 'Sauvegarder maintenant',
+    'late' => 'Aucune sauvegarde récente. Vérifiez que les tâches automatiques fonctionnent.',
+    'date' => 'Date',
+    'size' => 'Taille',
+    'second' => 'Second dossier',
+    'yes' => 'Copiée',
+    'no' => 'Manquante',
+    'download' => 'Télécharger',
+    'empty' => 'Aucune sauvegarde.',
+    'state' => 'Tout est-il protégé ?',
+    'worker_on' => 'Une sauvegarde est faite chaque jour.',
+    'worker_off' => 'Les tâches automatiques sont arrêtées : aucune sauvegarde quotidienne.',
+    'password_on' => 'Les sauvegardes ont un mot de passe.',
+    'password_off' => 'Les sauvegardes n’ont pas de mot de passe. Définissez backup.password dans .env.',
+    'copy_on' => 'Une seconde copie existe dans un autre dossier.',
+    'copy_off' => 'Les sauvegardes sont seulement sur ce serveur. Définissez backup.copyTo dans .env.',
+    'kept' => 'Les {0} derniers jours sont conservés, et la première de chaque mois pendant {1} mois.',
+    'env_help' => 'Gardez le fichier .env ailleurs : il n’est pas dans la sauvegarde et les données chiffrées ne s’ouvrent pas sans lui.',
+    'queued' => 'La sauvegarde est en cours.',
+    'created' => 'Sauvegarde faite et vérifiée.',
+    'failed' => 'La sauvegarde a échoué. La raison est dans les journaux du serveur.',
+];

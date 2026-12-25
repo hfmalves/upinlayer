@@ -22,6 +22,7 @@ return [
     'last_seen' => 'Ultima attività',
     'waiting' => 'In attesa',
     'names' => [
+        'BackupData' => 'Copia di sicurezza',
         'SendEmail' => 'Invio email',
         'NotifyPlans' => 'Avvisi di fine piano',
         'NotifyInvoices' => 'Avvisi di fatture scadute',

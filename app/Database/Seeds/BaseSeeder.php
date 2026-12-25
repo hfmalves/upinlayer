@@ -368,6 +368,13 @@ class BaseSeeder extends Seeder
                 ['user_name', 'company_name', 'channel_name', 'created', 'updated', 'failed', 'link'],
             ),
             $this->emailTemplate(
+                'Cópia de segurança falhou',
+                'platform.backup_failed',
+                'A cópia de segurança falhou',
+                '<h2>Olá {{user_name}}</h2><p>A cópia de segurança de hoje falhou: {{error}}</p><p>Vai ser tentada outra vez automaticamente.</p><p><a href="{{link}}">Ver cópias</a></p>',
+                ['user_name', 'error', 'link'],
+            ),
+            $this->emailTemplate(
                 'Convite de Administrador',
                 'auth.invite_admin',
                 'Convite para administrar a plataforma',

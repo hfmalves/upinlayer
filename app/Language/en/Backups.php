@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title' => 'Backups',
+    'now' => 'Back up now',
+    'late' => 'There is no recent backup. Check that the automatic jobs are running.',
+    'date' => 'Date',
+    'size' => 'Size',
+    'second' => 'Second folder',
+    'yes' => 'Copied',
+    'no' => 'Missing',
+    'download' => 'Download',
+    'empty' => 'No backups yet.',
+    'state' => 'Is everything protected?',
+    'worker_on' => 'A backup is made every day.',
+    'worker_off' => 'The automatic jobs are stopped: there are no daily backups.',
+    'password_on' => 'Backups have a password.',
+    'password_off' => 'Backups have no password. Set backup.password in .env.',
+    'copy_on' => 'There is a second copy in another folder.',
+    'copy_off' => 'Backups are only on this server. Set backup.copyTo in .env.',
+    'kept' => 'The last {0} days are kept, and the first of each month for {1} months.',
+    'env_help' => 'Keep the .env file somewhere else: it is not in the backup, and encrypted data cannot be opened without it.',
+    'queued' => 'The backup is being made.',
+    'created' => 'Backup made and checked.',
+    'failed' => 'The backup failed. The reason is in the server logs.',
+];
