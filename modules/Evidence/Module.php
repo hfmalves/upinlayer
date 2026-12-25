@@ -1,0 +1,63 @@
+<?php
+
+namespace Modules\Evidence;
+
+use App\Modules\Module as BaseModule;
+use Modules\Evidence\Jobs\NotifyExpiring;
+
+/** Certificates, declarations and tests that prove what is said about a product. */
+class Module extends BaseModule
+{
+    public function key(): string
+    {
+        return 'evidence';
+    }
+
+    public function name(): string
+    {
+        return lang('Evidence.documents');
+    }
+
+    public function description(): string
+    {
+        return lang('Evidence.module_description');
+    }
+
+    public function icon(): string
+    {
+        return 'bi-patch-check';
+    }
+
+    public function requires(): array
+    {
+        return ['catalog', 'traceability'];
+    }
+
+    /** Whoever uploads a document is not necessarily who approves it. */
+    public function areas(): array
+    {
+        return ['documents' => lang('Evidence.documents'), 'approvals' => lang('Evidence.approvals')];
+    }
+
+    public function menu(): array
+    {
+        return [
+            [
+                'path' => 'evidence/documents',
+                'label' => lang('Evidence.documents'),
+                'permission' => 'evidence.documents.view',
+                'icon' => 'bi-patch-check',
+            ],
+        ];
+    }
+
+    public function dailyJobs(): array
+    {
+        return [NotifyExpiring::class];
+    }
+
+    public function entities(): array
+    {
+        return ['evidence_documents' => lang('Evidence.documents'), 'evidence_links' => lang('Evidence.links')];
+    }
+}
