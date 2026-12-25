@@ -1,0 +1,68 @@
+<?php
+
+namespace Modules\Passports;
+
+use App\Modules\Module as BaseModule;
+use Modules\Passports\Jobs\RefreshScores;
+
+/** Digital product passports: what the law asks, what is missing and what is published. */
+class Module extends BaseModule
+{
+    public function key(): string
+    {
+        return 'passports';
+    }
+
+    public function name(): string
+    {
+        return lang('Passports.module_name');
+    }
+
+    public function description(): string
+    {
+        return lang('Passports.module_description');
+    }
+
+    public function icon(): string
+    {
+        return 'bi-qr-code';
+    }
+
+    public function requires(): array
+    {
+        return ['catalog', 'traceability', 'evidence'];
+    }
+
+    public function areas(): array
+    {
+        return [
+            'readiness' => lang('Passports.readiness'),
+            'schemas' => lang('Passports.schemas'),
+        ];
+    }
+
+    public function menu(): array
+    {
+        $links = [];
+        foreach (['readiness' => 'bi-clipboard-check', 'schemas' => 'bi-list-check'] as $area => $icon) {
+            $links[] = [
+                'path' => 'passports/' . $area,
+                'label' => $this->areas()[$area],
+                'permission' => "passports.{$area}.view",
+                'icon' => $icon,
+            ];
+        }
+
+        return $links;
+    }
+
+    public function dailyJobs(): array
+    {
+        return [RefreshScores::class];
+    }
+
+    public function entities(): array
+    {
+        return ['passport_schemas' => lang('Passports.schemas'), 'passport_schema_fields' => lang('Passports.schema_fields')];
+    }
+}

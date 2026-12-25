@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * Sign-in and the plan of the company are checked automatically, except in the controllers marked as PublicPage.
+ *
+ * @var CodeIgniter\Router\RouteCollection $routes
+ */
+$routes->group('passports', ['namespace' => 'Modules\Passports\Controllers'], static function ($routes) {
+    $can = static fn (string $permission): array => ['filter' => "authpermission:passports.{$permission}"];
+    $change = static fn (string $permission): array => ['filter' => ["authpermission:passports.{$permission}", 'csrf']];
+
+    $routes->get('readiness', 'ReadinessController::index', $can('readiness.view'));
+    $routes->post('readiness/refresh', 'ReadinessController::refresh', $change('readiness.update'));
+    $routes->get('readiness/(:num)', 'ReadinessController::show/$1', $can('readiness.view'));
+    $routes->post('readiness/(:num)/request', 'ReadinessController::request/$1', $change('readiness.update'));
+
+    $routes->get('schemas', 'SchemasController::index', $can('schemas.view'));
+    $routes->post('schemas', 'SchemasController::store', $change('schemas.create'));
+    $routes->get('schemas/(:num)', 'SchemasController::show/$1', $can('schemas.view'));
+    $routes->post('schemas/(:num)', 'SchemasController::update/$1', $change('schemas.update'));
+    $routes->post('schemas/(:num)/delete', 'SchemasController::delete/$1', $change('schemas.delete'));
+    $routes->post('schemas/(:num)/activate', 'SchemasController::activate/$1', $change('schemas.update'));
+    $routes->post('schemas/(:num)/version', 'SchemasController::version/$1', $change('schemas.create'));
+    $routes->post('schemas/(:num)/fields', 'SchemaFieldsController::storeIn/$1', $change('schemas.update'));
+    $routes->post('schemas/(:num)/fields/(:num)', 'SchemaFieldsController::updateIn/$1/$2', $change('schemas.update'));
+    $routes->post('schemas/(:num)/fields/(:num)/delete', 'SchemaFieldsController::deleteIn/$1/$2', $change('schemas.update'));
+});
