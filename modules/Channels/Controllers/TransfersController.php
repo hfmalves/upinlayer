@@ -47,7 +47,7 @@ class TransfersController extends BaseController
             if (($path === null || filesize($path) > self::SMALL) && service('jobs')->isReady()) {
                 $file = $path === null ? null : Runs::keep($path);
                 $run = Runs::start($id, 'import', 'queued');
-                service('jobs')->dispatch(ImportProducts::class, ['run' => $run, 'file' => $file, 'locale' => $this->request->getLocale()]);
+                service('jobs')->dispatch(ImportProducts::class, ['run' => $run, 'file' => $file, 'locale' => $this->request->getLocale(), 'user' => (int) (auth_user()['id'] ?? 0)]);
 
                 return $this->done($page, lang('Channels.in_background'));
             }

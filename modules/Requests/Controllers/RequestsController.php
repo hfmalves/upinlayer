@@ -2,6 +2,7 @@
 
 namespace Modules\Requests\Controllers;
 
+use App\Services\TeamEmails;
 use Config\App;
 use Modules\Catalog\Controllers\RecordsController;
 use Modules\Catalog\Models\SupplierModel;
@@ -151,7 +152,7 @@ class RequestsController extends RecordsController
             // The supplier can answer again with the same link.
             model(RequestModel::class, false)->update($id, ['status' => 'sent']);
 
-            return $this->done($page, lang('Catalog.saved'));
+            return $this->reviewed($page, $request);
         }
         if ($item['product_id'] && $item['field'] && (string) $item['answer'] !== '') {
             if (!auth_can('catalog.products.update')) {
@@ -167,7 +168,26 @@ class RequestsController extends RecordsController
         }
         model(ItemModel::class, false)->update($itemId, ['status' => 'accepted', 'note' => null]);
 
-        return $this->done($page, lang('Catalog.saved'));
+        return $this->reviewed($page, $request);
+    }
+
+    /** The supplier gets one email when the last answer is reviewed, and not one for each answer. */
+    private function reviewed(string $page, array $request)
+    {
+        $items = model(ItemModel::class, false)->where('request_id', $request['id'])->orderBy('id')->findAll();
+        $statuses = array_column($items, 'status');
+        $returned = array_filter($items, static fn (array $item): bool => $item['status'] === 'returned');
+        if (in_array('answered', $statuses, true) || ($returned === [] && array_unique($statuses) !== ['accepted'])) {
+            return $this->done($page, lang('Catalog.saved'));
+        }
+        $sent = $returned === []
+            ? SupplierLink::email($request, 'supplier.accepted')
+            : SupplierLink::email($request, 'supplier.returned', ['items' => TeamEmails::list(array_map(
+                static fn (array $item): string => $item['question'] . ($item['note'] ? ' — ' . $item['note'] : ''),
+                $returned,
+            ))]);
+
+        return $this->done($page, $this->text($sent ? 'supplier_told' : 'supplier_not_told'), !$sent);
     }
 
     /** The document waits for whoever approves the evidence. */

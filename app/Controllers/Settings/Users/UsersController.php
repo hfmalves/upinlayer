@@ -2,6 +2,8 @@
 
 namespace App\Controllers\Settings\Users;
 
+use App\Models\Users\UsersModel;
+use App\Services\Jobs\EmailQueue;
 use App\Controllers\BaseController;
 use App\Models\Settings\Users\UserManagementModel;
 use App\Services\Access\AccessGuard;
@@ -220,7 +222,9 @@ class UsersController extends BaseController
             return $this->invalid(['email' => lang('Admin/UserAdmin.ui.email_used')]);
         }
 
-        return $this->persist(function () use ($id, $input) {
+        $old = $id ? model(UsersModel::class)->where('client_id', current_tenant_id())->find($id) : null;
+
+        return $this->persist(function () use ($id, $input, $old) {
             if ($id) {
                 $this->guard()->manageUser($id);
                 if (!empty($input['group_id'])) {
@@ -233,9 +237,28 @@ class UsersController extends BaseController
                 $input,
                 (int) auth_user()['id'],
             );
+            $this->tellOldEmail($old, trim($input['email']));
 
             return ['id' => $savedId, 'redirect' => !$id ? site_url('settings/users/' . $savedId . '/edit') : null];
         });
+    }
+
+    /** The old address is told, in case the change was not made by its owner. */
+    private function tellOldEmail(?array $old, string $email): void
+    {
+        if (!$old || mb_strtolower($old['email']) === mb_strtolower($email)) {
+            return;
+        }
+        try {
+            (new EmailQueue())->send(
+                $old['email'],
+                'auth.email_changed',
+                ['user_name' => esc($old['name']), 'new_email' => esc($email)],
+                (int) $old['client_id'],
+            );
+        } catch (\Throwable $error) {
+            log_message('error', 'Email change notice failed: {message}', ['message' => $error->getMessage()]);
+        }
     }
 
     public function invite(int $id)

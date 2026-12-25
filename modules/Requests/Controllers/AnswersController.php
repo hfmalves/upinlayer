@@ -2,12 +2,14 @@
 
 namespace Modules\Requests\Controllers;
 
+use App\Services\TeamEmails;
 use App\Controllers\BaseController;
 use App\Modules\ModuleCompanies;
 use App\Modules\PublicPage;
 use App\Services\Files\FileException;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Modules\Catalog\Models\ProductModel;
+use Modules\Catalog\Models\SupplierModel;
 use Modules\Requests\Models\ItemModel;
 use Modules\Requests\Models\RequestModel;
 use Modules\Requests\Services\Questions;
@@ -73,8 +75,14 @@ class AnswersController extends BaseController implements PublicPage
                 return $page->with('success', lang('Requests.draft_saved'));
             }
             model(RequestModel::class, false)->update($request['id'], ['status' => 'submitted', 'submitted_at' => date('Y-m-d H:i:s')]);
+            $users = ModuleCompanies::usersWho('requests.requests.update');
+            $supplier = model(SupplierModel::class, false)->find($request['supplier_id']);
+            TeamEmails::send($users, 'request.answered', [
+                'supplier_name' => esc($supplier['legal_name'] ?? $request['email']),
+                'title' => esc($request['title']),
+            ], 'requests/' . $request['id']);
             service('notifications')->notify(
-                ModuleCompanies::usersWho('requests.requests.update'),
+                $users,
                 'Requests.notice_submitted',
                 [$request['title']],
                 'requests/' . $request['id'],

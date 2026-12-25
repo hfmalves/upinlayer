@@ -135,4 +135,8 @@ return [
     'dash_publish' => '可发布的护照',
     'dash_registry' => '注册提交异常',
     'dash_statuses' => '按状态划分的护照',
+    'notice_approve' => '护照 {0} 已批准。',
+    'notice_reject' => '护照 {0} 已退回修改。',
+    'notice_publish' => '护照 {0} 已发布。',
+    'notice_withdraw' => '护照 {0} 已撤回。',
 ];

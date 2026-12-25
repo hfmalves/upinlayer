@@ -3,6 +3,7 @@
 namespace Modules\Channels\Jobs;
 
 use App\Jobs\Job;
+use App\Services\TeamEmails;
 use Modules\Channels\Models\ChannelModel;
 use Modules\Channels\Models\RunModel;
 use Modules\Channels\Services\ChannelException;
@@ -38,5 +39,22 @@ class ImportProducts implements Job
                 @unlink($path);
             }
         }
+        $this->warn($channel, model(RunModel::class, false)->find($id), (int) ($payload['user'] ?? 0));
+    }
+
+    /** Whoever asked for the import already left the page, so the problems go by email. */
+    private function warn(array $channel, array $run, int $user): void
+    {
+        if ($user === 0 || $run['status'] === 'done') {
+            return;
+        }
+        $page = 'channels/' . $channel['id'];
+        TeamEmails::send([$user], 'channel.failed', [
+            'channel_name' => esc($channel['name']),
+            'created' => (string) $run['created'],
+            'updated' => (string) $run['updated'],
+            'failed' => (string) $run['failed'],
+        ], $page);
+        service('notifications')->notify([$user], 'Channels.notice_failed', [$channel['name']], $page, 'bi-plug');
     }
 }

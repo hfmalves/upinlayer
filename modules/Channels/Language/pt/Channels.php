@@ -97,4 +97,5 @@ return [
     'dash_failed_rows' => 'Falharam',
     'dash_imports' => 'Artigos importados',
     'dash_imports_help' => 'Nos últimos {0} dias.',
+    'notice_failed' => 'A importação do canal {0} teve problemas.',
 ];

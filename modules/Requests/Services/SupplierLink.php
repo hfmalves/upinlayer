@@ -49,14 +49,15 @@ final class SupplierLink
         return $company && service('modules')->isEnabled('requests', (int) $company['id']) ? $request + ['company' => $company['name']] : null;
     }
 
-    public static function email(array $request, string $slug): bool
+    /** @param array<string, string> $more Other values of the template, already escaped. */
+    public static function email(array $request, string $slug, array $more = []): bool
     {
         $company = db_connect()->table('clients')->select('name')->where('id', $request['client_id'])->get()->getRowArray();
-        $data = [
+        $data = $more + [
             'company_name' => esc($company['name']),
             'title' => esc($request['title']),
             'due_date' => $request['due_date'] ? platform_date($request['due_date'], false, $request['locale']) : '—',
-            'link' => $slug === 'supplier.dashboard' ? self::dashboardUrl($request) : self::url($request),
+            'link' => in_array($slug, ['supplier.dashboard', 'supplier.accepted'], true) ? self::dashboardUrl($request) : self::url($request),
         ];
         if ($slug === 'supplier.request') {
             $data['message'] = nl2br(esc((string) $request['message']));

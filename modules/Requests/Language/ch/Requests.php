@@ -85,4 +85,6 @@ return [
     'portal_received' => '已收到请求',
     'portal_sent' => '已发送答复',
     'portal_private' => '此链接仅供您使用，请勿分享：任何拥有该链接的人都可以查看并答复这些请求。',
+    'supplier_told' => '已保存。已通过邮件通知供应商。',
+    'supplier_not_told' => '已保存，但未能向供应商发送邮件。',
 ];

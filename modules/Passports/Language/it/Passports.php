@@ -135,4 +135,8 @@ return [
     'dash_publish' => 'Passaporti pronti da pubblicare',
     'dash_registry' => 'Invii al registro con problemi',
     'dash_statuses' => 'Passaporti per stato',
+    'notice_approve' => 'Il passaporto {0} è stato approvato.',
+    'notice_reject' => 'Il passaporto {0} è stato rimandato per correzioni.',
+    'notice_publish' => 'Il passaporto {0} è stato pubblicato.',
+    'notice_withdraw' => 'Il passaporto {0} è stato ritirato.',
 ];

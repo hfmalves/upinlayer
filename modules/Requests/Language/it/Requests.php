@@ -85,4 +85,6 @@ return [
     'portal_received' => 'Richiesta ricevuta',
     'portal_sent' => 'Risposte inviate',
     'portal_private' => 'Questo link è solo per lei. Non lo condivida: chi lo ha può vedere e rispondere a queste richieste.',
+    'supplier_told' => 'Salvato. Il fornitore è stato avvisato via email.',
+    'supplier_not_told' => 'Salvato, ma l’email al fornitore non è stata inviata.',
 ];

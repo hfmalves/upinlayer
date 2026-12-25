@@ -97,4 +97,5 @@ return [
     'dash_failed_rows' => '失败',
     'dash_imports' => '已导入产品',
     'dash_imports_help' => '最近 {0} 天。',
+    'notice_failed' => '渠道 {0} 的导入出现问题。',
 ];

@@ -85,4 +85,6 @@ return [
     'portal_received' => 'Pedido recebido',
     'portal_sent' => 'Respostas enviadas',
     'portal_private' => 'Este link é só para si. Não o partilhe: quem o tiver pode ver e responder a estes pedidos.',
+    'supplier_told' => 'Guardado. O fornecedor foi avisado por email.',
+    'supplier_not_told' => 'Guardado, mas o email ao fornecedor não foi enviado.',
 ];

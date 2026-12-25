@@ -135,4 +135,8 @@ return [
     'dash_publish' => 'Passports ready to publish',
     'dash_registry' => 'Registry submissions with problems',
     'dash_statuses' => 'Passports by status',
+    'notice_approve' => 'The passport {0} was approved.',
+    'notice_reject' => 'The passport {0} was sent back for corrections.',
+    'notice_publish' => 'The passport {0} was published.',
+    'notice_withdraw' => 'The passport {0} was withdrawn.',
 ];

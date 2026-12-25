@@ -3,6 +3,7 @@
 namespace Modules\Passports\Controllers;
 
 use App\Modules\ModuleCompanies;
+use App\Services\TeamEmails;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Modules\Catalog\Controllers\RecordsController;
 use Modules\Catalog\Models\ProductModel;
@@ -168,8 +169,10 @@ class PassportsController extends RecordsController
             return $this->refuse($page, $problem);
         }
         $this->move($passport, 'review', ['submitted_by' => auth_user()['id'] ?? null]);
+        $users = ModuleCompanies::usersWho('passports.approvals.update');
+        TeamEmails::send($users, 'passport.review', ['passport_name' => esc($passport['name'])], $page);
         service('notifications')->notify(
-            ModuleCompanies::usersWho('passports.approvals.update'),
+            $users,
             'Passports.notice_review',
             [$passport['name']],
             $page,
@@ -200,6 +203,12 @@ class PassportsController extends RecordsController
         if ($problem === null && in_array($step, ['publish', 'withdraw'], true)) {
             // After the publication is safe, so the registry can never stop it.
             (new Submissions())->queue(model(PassportModel::class, false)->find($id));
+        }
+        $author = (int) $passport['submitted_by'];
+        if ($problem === null && $author > 0 && $author !== (int) (auth_user()['id'] ?? 0)) {
+            $message = lang('Passports.notice_' . $step, [$passport['name']], TeamEmails::locale());
+            TeamEmails::send([$author], 'passport.decided', ['message' => esc($message)], $page);
+            service('notifications')->notify([$author], 'Passports.notice_' . $step, [$passport['name']], $page, 'bi-qr-code');
         }
 
         return $problem === null ? $this->done($page, lang('Catalog.saved')) : $this->refuse($page, $problem);
