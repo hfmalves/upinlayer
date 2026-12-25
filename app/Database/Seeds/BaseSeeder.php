@@ -312,6 +312,13 @@ class BaseSeeder extends Seeder
                 ['company_name', 'title', 'due_date', 'link'],
             ),
             $this->emailTemplate(
+                'Painel do fornecedor',
+                'supplier.dashboard',
+                'Os seus pedidos de {{company_name}}',
+                '<h2>Olá</h2><p>Aqui tem todos os pedidos de {{company_name}}: o que falta responder, os prazos e os documentos que já enviou.</p><p>Guarde este email. Não precisa de criar conta, e quem tiver o link pode abrir o painel.</p><p><a href="{{link}}">Abrir o painel</a></p>',
+                ['company_name', 'link'],
+            ),
+            $this->emailTemplate(
                 'Convite de Administrador',
                 'auth.invite_admin',
                 'Convite para administrar a plataforma',

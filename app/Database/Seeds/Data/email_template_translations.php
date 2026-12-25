@@ -3,6 +3,7 @@
 // Each entry contains the subject and HTML body. Placeholders match the Portuguese templates.
 return [
     'en' => [
+        'supplier.dashboard' => ['Your requests from {{company_name}}', '<h2>Hello</h2><p>Here are all the requests from {{company_name}}: what is left to answer, the deadlines and the documents you already sent.</p><p>Keep this email. You do not need an account, and anyone with the link can open the dashboard.</p><p><a href="{{link}}">Open the dashboard</a></p>'],
         'supplier.request' => ['{{company_name}} needs information: {{title}}', '<h2>Hello</h2><p>{{company_name}} needs information about the products you supply: <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Please answer by {{due_date}}. You do not need an account.</p><p><a href="{{link}}">Answer</a></p>'],
         'supplier.reminder' => ['Reminder: {{title}}', '<h2>Hello</h2><p>{{company_name}} is still waiting for your answer to <strong>{{title}}</strong>, due by {{due_date}}.</p><p><a href="{{link}}">Answer</a></p>'],
         'auth.login' => ['New login to your account', '<h2>Hello {{user_name}}</h2><p>Login successful. IP: {{ip}}</p>'],
@@ -26,6 +27,7 @@ return [
         'auth.invite_admin' => ['Invitation to manage the platform', '<h2>Hello {{user_name}}</h2><p>You were invited to manage the platform. The link is valid for {{days}} days.</p><p><a href="{{invite_link}}">Choose password</a></p>'],
     ],
     'es' => [
+        'supplier.dashboard' => ['Sus solicitudes de {{company_name}}', '<h2>Hola</h2><p>Aquí tiene todas las solicitudes de {{company_name}}: lo que falta por responder, los plazos y los documentos que ya envió.</p><p>Guarde este correo. No necesita una cuenta, y quien tenga el enlace puede abrir el panel.</p><p><a href="{{link}}">Abrir el panel</a></p>'],
         'supplier.request' => ['{{company_name}} le pide información: {{title}}', '<h2>Hola</h2><p>{{company_name}} necesita información sobre los productos que suministra: <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Responda antes del {{due_date}}. No necesita crear una cuenta.</p><p><a href="{{link}}">Responder</a></p>'],
         'supplier.reminder' => ['Recordatorio: {{title}}', '<h2>Hola</h2><p>{{company_name}} sigue esperando su respuesta a <strong>{{title}}</strong>, con plazo hasta el {{due_date}}.</p><p><a href="{{link}}">Responder</a></p>'],
         'auth.login' => ['Nuevo inicio de sesión en tu cuenta', '<h2>Hola {{user_name}}</h2><p>Sesión iniciada. IP: {{ip}}</p>'],
@@ -49,6 +51,7 @@ return [
         'auth.invite_admin' => ['Invitación para administrar la plataforma', '<h2>Hola {{user_name}}</h2><p>Ha sido invitado a administrar la plataforma. El enlace es válido durante {{days}} días.</p><p><a href="{{invite_link}}">Definir contraseña</a></p>'],
     ],
     'fr' => [
+        'supplier.dashboard' => ['Vos demandes de {{company_name}}', '<h2>Bonjour</h2><p>Voici toutes les demandes de {{company_name}} : ce qu’il reste à répondre, les délais et les documents déjà envoyés.</p><p>Conservez cet email. Aucun compte n’est nécessaire, et toute personne ayant le lien peut ouvrir le tableau de bord.</p><p><a href="{{link}}">Ouvrir le tableau de bord</a></p>'],
         'supplier.request' => ['{{company_name}} vous demande des informations : {{title}}', '<h2>Bonjour</h2><p>{{company_name}} a besoin d’informations sur les produits que vous fournissez : <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Répondez avant le {{due_date}}. Aucun compte n’est nécessaire.</p><p><a href="{{link}}">Répondre</a></p>'],
         'supplier.reminder' => ['Rappel : {{title}}', '<h2>Bonjour</h2><p>{{company_name}} attend toujours votre réponse à <strong>{{title}}</strong>, avant le {{due_date}}.</p><p><a href="{{link}}">Répondre</a></p>'],
         'auth.login' => ['Nouvelle connexion à votre compte', '<h2>Bonjour {{user_name}}</h2><p>Connexion réussie. IP : {{ip}}</p>'],
@@ -72,6 +75,7 @@ return [
         'auth.invite_admin' => ['Invitation à administrer la plateforme', '<h2>Bonjour {{user_name}}</h2><p>Vous êtes invité à administrer la plateforme. Le lien est valable {{days}} jours.</p><p><a href="{{invite_link}}">Choisir un mot de passe</a></p>'],
     ],
     'it' => [
+        'supplier.dashboard' => ['Le sue richieste da {{company_name}}', '<h2>Salve</h2><p>Qui trova tutte le richieste di {{company_name}}: cosa resta da rispondere, le scadenze e i documenti già inviati.</p><p>Conservi questa email. Non serve un account, e chi ha il link può aprire il pannello.</p><p><a href="{{link}}">Apri il pannello</a></p>'],
         'supplier.request' => ['{{company_name}} le chiede informazioni: {{title}}', '<h2>Salve</h2><p>{{company_name}} ha bisogno di informazioni sui prodotti che fornisce: <strong>{{title}}</strong>.</p><p>{{message}}</p><p>Risponda entro il {{due_date}}. Non serve un account.</p><p><a href="{{link}}">Rispondi</a></p>'],
         'supplier.reminder' => ['Promemoria: {{title}}', '<h2>Salve</h2><p>{{company_name}} attende ancora la sua risposta a <strong>{{title}}</strong>, entro il {{due_date}}.</p><p><a href="{{link}}">Rispondi</a></p>'],
         'auth.login' => ['Nuovo accesso al tuo account', '<h2>Ciao {{user_name}}</h2><p>Accesso effettuato. IP: {{ip}}</p>'],
@@ -95,6 +99,7 @@ return [
         'auth.invite_admin' => ['Invito ad amministrare la piattaforma', '<h2>Ciao {{user_name}}</h2><p>Sei stato invitato ad amministrare la piattaforma. Il link è valido per {{days}} giorni.</p><p><a href="{{invite_link}}">Scegli la password</a></p>'],
     ],
     'ch' => [
+        'supplier.dashboard' => ['{{company_name}} 向您提出的请求', '<h2>您好</h2><p>这里列出了 {{company_name}} 的所有请求：待答复的内容、截止日期以及您已发送的文件。</p><p>请保存此邮件。无需创建账户，任何拥有该链接的人都可以打开此面板。</p><p><a href="{{link}}">打开面板</a></p>'],
         'supplier.request' => ['{{company_name}} 需要您提供信息：{{title}}', '<h2>您好</h2><p>{{company_name}} 需要您所供应产品的信息：<strong>{{title}}</strong>。</p><p>{{message}}</p><p>请在 {{due_date}} 前回复，无需注册账户。</p><p><a href="{{link}}">回复</a></p>'],
         'supplier.reminder' => ['提醒：{{title}}', '<h2>您好</h2><p>{{company_name}} 仍在等待您对 <strong>{{title}}</strong> 的回复，截止日期为 {{due_date}}。</p><p><a href="{{link}}">回复</a></p>'],
         'auth.login' => ['您的账户有新的登录', '<h2>您好，{{user_name}}</h2><p>登录成功。IP：{{ip}}</p>'],

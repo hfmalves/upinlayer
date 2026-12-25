@@ -76,6 +76,9 @@ class RequestsController extends RecordsController
         if ($can && $items !== []) {
             $actions[] = [$url . '/send', $this->text($row['sent_at'] ? 'send_again' : 'send'), 'primary', 'bi-send'];
         }
+        if ($can && $row['status'] !== 'draft') {
+            $actions[] = [$url . '/dashboard', $this->text('send_dashboard'), 'outline-primary', 'bi-speedometer2'];
+        }
         if ($can && $row['status'] !== 'closed' && $row['sent_at']) {
             $actions[] = [$url . '/close', $this->text('close'), 'outline-secondary', 'bi-lock'];
         }
@@ -84,6 +87,7 @@ class RequestsController extends RecordsController
             'url' => $url,
             'request' => $row,
             'link' => $can && in_array($row['status'], ['sent', 'submitted'], true) ? SupplierLink::url($row) : null,
+            'dashboard' => $can && $row['status'] !== 'draft' ? SupplierLink::dashboardUrl($row) : null,
             'answers' => array_filter($items, static fn (array $item): bool => $item['answer'] !== null || $item['file_uuid'] !== null),
             'questions' => new Questions(),
             'actions' => $actions,
@@ -103,6 +107,20 @@ class RequestsController extends RecordsController
 
         return SupplierLink::email($request, 'supplier.request')
             ? $this->done($page, $this->text('sent'))
+            : $this->done($page, $this->text('not_sent'), true);
+    }
+
+    /** Sends the supplier the address with all its requests. */
+    public function dashboard(int $id)
+    {
+        $page = 'requests/' . $id;
+        $request = model(RequestModel::class, false)->find($id);
+        if (!$request || $request['status'] === 'draft') {
+            return $this->refuse($page, $this->text('send_first'));
+        }
+
+        return SupplierLink::email($request, 'supplier.dashboard')
+            ? $this->done($page, $this->text('dashboard_sent'))
             : $this->done($page, $this->text('not_sent'), true);
     }
 

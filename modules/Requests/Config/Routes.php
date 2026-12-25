@@ -14,6 +14,7 @@ $routes->group('requests', ['namespace' => 'Modules\Requests\Controllers'], stat
     $routes->post('(:num)', 'RequestsController::update/$1', $change('update'));
     $routes->post('(:num)/delete', 'RequestsController::delete/$1', $change('delete'));
     $routes->post('(:num)/send', 'RequestsController::send/$1', $change('update'));
+    $routes->post('(:num)/dashboard', 'RequestsController::dashboard/$1', $change('update'));
     $routes->post('(:num)/close', 'RequestsController::close/$1', $change('update'));
     $routes->post('(:num)/items', 'ItemsController::storeIn/$1', $change('update'));
     $routes->post('(:num)/items/(:num)', 'ItemsController::updateIn/$1/$2', $change('update'));
@@ -22,6 +23,7 @@ $routes->group('requests', ['namespace' => 'Modules\Requests\Controllers'], stat
 });
 // The supplier has no account: the signature of the address is what opens it.
 $routes->group('supplier', ['namespace' => 'Modules\Requests\Controllers'], static function ($routes) {
+    $routes->get('dashboard/([a-f0-9]{32})/([a-f0-9]{64})', 'SupplierDashboardController::show/$1/$2');
     $routes->get('([a-f0-9]{32})/([a-f0-9]{64})', 'AnswersController::show/$1/$2');
     $routes->post('([a-f0-9]{32})/([a-f0-9]{64})', 'AnswersController::save/$1/$2', ['filter' => 'csrf']);
 });

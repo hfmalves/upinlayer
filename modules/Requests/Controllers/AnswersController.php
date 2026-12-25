@@ -7,7 +7,6 @@ use App\Modules\ModuleCompanies;
 use App\Modules\PublicPage;
 use App\Services\Files\FileException;
 use CodeIgniter\Exceptions\PageNotFoundException;
-use Config\App;
 use Modules\Catalog\Models\ProductModel;
 use Modules\Requests\Models\ItemModel;
 use Modules\Requests\Models\RequestModel;
@@ -17,6 +16,8 @@ use Modules\Requests\Services\SupplierLink;
 /** Page where a supplier answers without an account. It only reaches the request of the address. */
 class AnswersController extends BaseController implements PublicPage
 {
+    use OpensByLink;
+
     private const MAX_ANSWER = 2000;
 
     public function show(string $publicId, string $signature)
@@ -24,7 +25,7 @@ class AnswersController extends BaseController implements PublicPage
         $request = $this->open($publicId, $signature);
 
         return $this->inCompany($request, function () use ($request): string {
-            $this->response->setHeader('Cache-Control', 'private, no-store')->setHeader('Referrer-Policy', 'no-referrer');
+            $this->keepPrivate();
             $items = $this->items($request);
             $products = array_filter(array_column($items, 'product_id'));
             $products = $products === [] ? [] : model(ProductModel::class, false)->select('id, name, sku')->whereIn('id', $products)->findAll();
@@ -125,19 +126,5 @@ class AnswersController extends BaseController implements PublicPage
     private function items(array $request): array
     {
         return model(ItemModel::class, false)->where('request_id', $request['id'])->orderBy('id')->findAll();
-    }
-
-    private function inCompany(array $request, callable $task): mixed
-    {
-        $locale = $this->request->getGet('lang');
-        if (!in_array($locale, config(App::class)->supportedLocales, true)) {
-            $locale = session('locale') ?? $request['locale'];
-        } else {
-            session()->set('locale', $locale);
-        }
-        $this->request->setLocale($locale);
-        service('language')->setLocale($locale);
-
-        return service('tenantContext')->run((int) $request['client_id'], $task);
     }
 }

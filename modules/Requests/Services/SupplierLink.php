@@ -20,11 +20,28 @@ final class SupplierLink
     /** The request of an address, or null when the signature is wrong or it is not open. */
     public static function find(string $publicId, string $signature): ?array
     {
-        if (!hash_equals(self::signature($publicId), $signature)) {
-            return null;
-        }
+        return hash_equals(self::signature($publicId), $signature) ? self::open($publicId, ['draft', 'closed']) : null;
+    }
+
+    /** Private address with all the requests of a supplier. It stops working when the email of this request changes. */
+    public static function dashboardUrl(array $request): string
+    {
+        $path = "supplier/dashboard/{$request['public_id']}/" . self::signature($request['public_id'], 'supplier-dashboard');
+
+        return service('domains')->url($path, (int) $request['client_id']);
+    }
+
+    /** The link of one request does not open the dashboard: they have different signatures. */
+    public static function findDashboard(string $publicId, string $signature): ?array
+    {
+        return hash_equals(self::signature($publicId, 'supplier-dashboard'), $signature) ? self::open($publicId, ['draft']) : null;
+    }
+
+    /** @param list<string> $closed Situations in which it does not open. */
+    private static function open(string $publicId, array $closed): ?array
+    {
         $request = model(RequestModel::class, false)->acrossTenants()->where('public_id', $publicId)->first();
-        if (!$request || in_array($request['status'], ['draft', 'closed'], true)) {
+        if (!$request || in_array($request['status'], $closed, true)) {
             return null;
         }
         $company = db_connect()->table('clients')->where(['id' => $request['client_id'], 'status' => 1, 'deleted_at' => null])->get()->getRowArray();
@@ -39,7 +56,7 @@ final class SupplierLink
             'company_name' => esc($company['name']),
             'title' => esc($request['title']),
             'due_date' => $request['due_date'] ? platform_date($request['due_date'], false, $request['locale']) : '—',
-            'link' => self::url($request),
+            'link' => $slug === 'supplier.dashboard' ? self::dashboardUrl($request) : self::url($request),
         ];
         if ($slug === 'supplier.request') {
             $data['message'] = nl2br(esc((string) $request['message']));
@@ -53,13 +70,13 @@ final class SupplierLink
         }
     }
 
-    private static function signature(string $publicId): string
+    private static function signature(string $publicId, string $use = 'supplier-request'): string
     {
         $key = config(Encryption::class)->key;
         if ($key === '') {
             throw new RuntimeException('Set encryption.key with "php spark key:generate".');
         }
 
-        return hash_hmac('sha256', 'supplier-request:' . $publicId, $key);
+        return hash_hmac('sha256', $use . ':' . $publicId, $key);
     }
 }

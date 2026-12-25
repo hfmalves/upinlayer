@@ -1,4 +1,4 @@
-<?php /** @var string $url @var array $request @var string|null $link @var array $answers @var Modules\Requests\Services\Questions $questions @var array $actions @var bool $can */ ?>
+<?php /** @var string $url @var array $request @var string|null $link @var string|null $dashboard @var array $answers @var Modules\Requests\Services\Questions $questions @var array $actions @var bool $can */ ?>
 <?= view('Modules\Catalog\Views\actions', ['actions' => $actions], ['saveData' => false]) ?>
 <?php if ($link): ?>
     <div class="card ah-card w-100 mb-3">
@@ -7,6 +7,18 @@
             <input class="form-control" readonly value="<?= esc($link, 'attr') ?>" onclick="this.select()">
             <span class="small ah-muted"><?= esc(lang('Requests.link_help')) ?></span>
         </label>
+    </div>
+<?php endif ?>
+<?php if ($dashboard): ?>
+    <div class="card ah-card w-100 mb-3">
+        <div class="card-body">
+            <label class="ah-field w-100">
+                <span><?= esc(lang('Requests.supplier_dashboard')) ?></span>
+                <input class="form-control" readonly value="<?= esc($dashboard, 'attr') ?>" onclick="this.select()">
+            </label>
+            <p class="small ah-muted mt-1 mb-2"><?= esc(lang('Requests.dashboard_help')) ?></p>
+            <a class="btn btn-sm btn-outline-secondary" href="<?= esc($dashboard, 'attr') ?>" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> <?= esc(lang('Requests.open_dashboard')) ?></a>
+        </div>
     </div>
 <?php endif ?>
 <?php if ($answers): ?>
