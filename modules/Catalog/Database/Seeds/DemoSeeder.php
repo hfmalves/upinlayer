@@ -5,6 +5,8 @@ namespace Modules\Catalog\Database\Seeds;
 use App\Database\Seeds\DemoData;
 use Modules\Catalog\Controllers;
 use Modules\Catalog\Models;
+use Modules\Catalog\Services\Photos;
+use Modules\Catalog\Services\Translations;
 
 /** Two companies of different sectors, each with its own categories, groups and attributes. All data is invented. */
 class DemoSeeder extends DemoData
@@ -17,12 +19,15 @@ class DemoSeeder extends DemoData
     /** @var array<string, array<string, int>> */
     private array $options = [];
     private int $serial = 0;
+    private const PHOTOS = 6;
 
     protected function company(int $id, string $slug): void
     {
         $this->attributes = $this->options = [];
         $this->serial = $id * 100000;
         $data = $slug === 'demo-lisboa' ? $this->clothing() : $this->drinks();
+        $this->languages();
+        $this->statuses();
         $operators = $this->operators($data['suppliers']);
         foreach ($data['attributes'] as $position => $attribute) {
             $this->attribute($attribute, $position);
@@ -38,6 +43,101 @@ class DemoSeeder extends DemoData
         }
         foreach ($data['products'] as $position => $product) {
             $this->product($product, $position, $data, $categories, $groups, $operators);
+        }
+        $this->translate();
+    }
+
+    /** All the languages, with Portuguese as the main one. A company that already chose keeps its choice. */
+    private function languages(): void
+    {
+        if (model(Models\LanguageModel::class, false)->countAllResults() > 0) {
+            return;
+        }
+        foreach (Translations::languages() as $order => $locale) {
+            $this->record(Controllers\LanguagesController::class, Models\LanguageModel::class, ['locale' => $locale], ['is_main' => $order === 0 ? 1 : 0]);
+        }
+    }
+
+    private function statuses(): void
+    {
+        $statuses = [
+            'Protótipo' => ['draft', 'secondary'],
+            'Compras' => ['draft', 'info'],
+            'Vendas' => ['active', 'success'],
+            'Fora de stock' => ['active', 'warning'],
+            'Descontinuado' => ['archived', 'danger'],
+        ];
+        foreach (array_keys($statuses) as $position => $name) {
+            [$stage, $color] = $statuses[$name];
+            $this->record(Controllers\StatusesController::class, Models\StatusModel::class, ['name' => $name], [
+                'stage' => $stage,
+                'color' => $color,
+                'position' => $position,
+            ]);
+        }
+    }
+
+    /** One of the statuses with this meaning; the products take turns. */
+    private function step(string $stage, int $position): int
+    {
+        $steps = model(Models\StatusModel::class, false)->where('stage', $stage)->orderBy('position')->orderBy('id')->findAll();
+
+        return (int) $steps[intdiv($position, 8) % count($steps)]['id'];
+    }
+
+    /** Names in the other languages, only for records without any translation. */
+    private function translate(): void
+    {
+        foreach (Translations::TYPES as $model => $type) {
+            if ($model === Models\VariantModel::class) {
+                continue;
+            }
+            $rows = model($model, false)->findAll();
+            $done = Translations::load($type, array_column($rows, 'id'));
+            foreach ($rows as $row) {
+                if (!isset($done[(int) $row['id']])) {
+                    Translations::save($type, (int) $row['id'], DemoTexts::of($row['name'], $type === 'product'));
+                }
+            }
+        }
+    }
+
+    /** What products created by an older version of these samples do not have yet. */
+    private function complete(array $product, int $position): void
+    {
+        $missing = [];
+        if ($product['price'] === null && $product['cost_price'] === null) {
+            $price = 9.95 + $position % 6 * 10;
+            $missing = ['price' => $price, 'cost_price' => round($price * 0.4, 2), 'currency' => $product['currency'] ?? 'EUR'];
+        }
+        if ($product['status_id'] === null) {
+            $missing['status_id'] = $this->step($product['status'], $position);
+        }
+        if ($missing !== []) {
+            model(Models\ProductModel::class, false)->update($product['id'], $missing);
+        }
+        if ($position < self::PHOTOS && model(Models\PhotoModel::class, false)->where('product_id', $product['id'])->countAllResults() === 0) {
+            $this->photos($product, $position);
+        }
+    }
+
+    private function photos(array $product, int $position): void
+    {
+        $colours = [[74, 103, 65], [178, 58, 72], [38, 70, 120], [214, 158, 46], [96, 72, 130], [60, 140, 140]];
+        $source = tempnam(sys_get_temp_dir(), 'demo');
+        try {
+            foreach ([1, 2] as $order) {
+                file_put_contents($source, SamplePhoto::png(...$colours[($position + $order - 1) % count($colours)]));
+                $file = service('files')->store($source, strtolower($product['sku']) . "-{$order}.png", Photos::ENTITY, (int) $product['id'], 'catalog.products.view');
+                model(Models\PhotoModel::class, false)->insert([
+                    'product_id' => $product['id'],
+                    'file_id' => $file['id'],
+                    'file_uuid' => $file['uuid'],
+                    'position' => $order,
+                ]);
+            }
+        } finally {
+            unlink($source);
         }
     }
 
@@ -138,11 +238,11 @@ class DemoSeeder extends DemoData
             'cn_code' => $cn,
             'taric_code' => $cn === '' ? '' : $cn . '00',
             // Every state appears: most active, some drafts and archived.
-            'status' => match ($position % 8) {
+            'status' => $this->step(match ($position % 8) {
                 5 => 'draft',
                 7 => 'archived',
                 default => 'active',
-            },
+            }, $position),
             'description' => $name . '. Artigo de demonstração.',
             'groups' => array_map(static fn (string $group): int => $groups[$group], $own),
         ] + $this->values($values));
@@ -154,6 +254,7 @@ class DemoSeeder extends DemoData
             ], [], ['product_id' => ['id' => $id]]);
         }
         $row = model(Models\ProductModel::class, false)->find($id);
+        $this->complete($row, $position);
         foreach ($data['variants']($position) as $suffix => [$weight, $chosen]) {
             $this->record(Controllers\VariantsController::class, Models\VariantModel::class, ['sku' => "{$sku}-{$suffix}"], [
                 'gtin' => $this->gs1('5609' . sprintf('%08d', ++$this->serial)),

@@ -11,7 +11,8 @@ use Modules\Channels\Services\Feed;
 use Modules\Channels\Services\ProductExport;
 use Modules\Channels\Services\ProductImport;
 
-foreach (['Modules\Catalog', 'Modules\Channels'] as $namespace) {
+$modules = ['catalog', 'channels', 'evidence', 'passports', 'requests', 'traceability'];
+foreach (array_map(static fn (string $key): string => 'Modules\\' . ucfirst($key), ['catalog', 'channels', 'traceability', 'evidence', 'requests', 'passports']) as $namespace) {
     $runner = new CodeIgniter\Database\MigrationRunner(config(Config\Migrations::class), $db);
     $runner->setNamespace($namespace);
     check($runner->latest(), 'Migration failed: ' . $namespace);
@@ -55,13 +56,16 @@ check($empty === [], 'Tables without records: ' . implode(', ', $empty));
 $changed = array_keys(array_diff_assoc($counts(['client_id' => $real['client_id']], $owned), $before));
 // SettingsSeeder completes the default emails of every company; they are not sample records.
 check(array_diff($changed, ['settings_email_templates']) === [], 'A real company received sample records: ' . implode(', ', $changed));
+$ours = '/^(catalog|channel|trace|evidence|supplier|passport|registry)/';
 $companies = array_column($db->table('clients')->like('slug', 'demo-', 'after')->get()->getResultArray(), 'id', 'slug');
-check(count($companies) === 2 && count(preg_grep('/^(catalog|channel)/', $owned)) === 21, 'Unexpected companies or tables.');
+check(count($companies) === 2 && count(preg_grep($ours, $owned)) > 21, 'Unexpected companies or tables.');
 foreach ($companies as $slug => $id) {
-    foreach ($counts(['client_id' => $id], array_filter($owned, static fn (string $table): bool => (bool) preg_match('/^(catalog|channel)/', $table))) as $table => $total) {
+    foreach ($counts(['client_id' => $id], array_filter($owned, fn (string $table): bool => (bool) preg_match($ours, $table))) as $table => $total) {
         check($total > 0, "{$slug} has nothing in {$table}.");
     }
-    check(service('modules')->enabledFor((int) $id) === ['catalog', 'channels'], 'Modules closed in ' . $slug);
+    $enabled = service('modules')->enabledFor((int) $id);
+    sort($enabled);
+    check($enabled === $modules, 'Modules closed in ' . $slug);
 }
 
 // Changes made by hand are kept, and nothing repeats.

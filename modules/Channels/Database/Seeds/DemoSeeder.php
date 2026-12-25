@@ -77,6 +77,7 @@ class DemoSeeder extends DemoData
             'item_path' => 'products',
             'variant_path' => 'variants',
             'export_url' => 'https://loja.example/api/products',
+            'locale' => 'en',
         ], [
             'product.code' => 'id',
             'product.sku' => 'sku',
@@ -85,6 +86,8 @@ class DemoSeeder extends DemoData
             $field => "options/{$path}",
         ]);
         $this->codes($shop, 'WEB-');
+        $this->prices($supplier, 0.8);
+        $this->prices($shop, 1.2);
         $this->runs($shop, [['export', 'failed', 0, 0, 0, 0, ['O canal não respondeu.']]]);
     }
 
@@ -135,6 +138,27 @@ class DemoSeeder extends DemoData
             foreach (model(VariantModel::class, false)->where('product_id', $product['id'])->findAll() as $variant) {
                 $code = ['code' => $prefix . $variant['sku']];
                 $this->record(Controllers\VariantCodesController::class, Models\VariantCodeModel::class, $code, ['sku' => $variant['sku']], $owner);
+            }
+        }
+    }
+
+    /** Own price of the first products in this channel, and of one variant. */
+    private function prices(array $channel, float $factor): void
+    {
+        foreach (model(ProductModel::class, false)->where('price IS NOT NULL')->orderBy('id')->findAll(self::CODES) as $order => $product) {
+            if (model(Models\PriceModel::class, false)->where(['channel_id' => $channel['id'], 'product_id' => $product['id']])->countAllResults() > 0) {
+                continue;
+            }
+            $price = round((float) $product['price'] * $factor, 2);
+            $variant = $order === 0 ? model(VariantModel::class, false)->where('product_id', $product['id'])->orderBy('id')->first() : null;
+            foreach ($variant ? ['' => $price, $variant['id'] => $price + 1] : ['' => $price] as $id => $value) {
+                $this->record(
+                    Controllers\PricesController::class,
+                    Models\PriceModel::class,
+                    ['channel_id' => $channel['id'], 'variant_id' => $id === '' ? null : $id],
+                    ['price' => $value],
+                    ['product_id' => $product],
+                );
             }
         }
     }
