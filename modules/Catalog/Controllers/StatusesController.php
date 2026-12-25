@@ -23,6 +23,7 @@ class StatusesController extends RecordsController
                 'required' => true,
                 'default' => 'draft',
                 'list' => true,
+                'note' => 'stage_help',
             ],
             'color' => [
                 'type' => 'select',
