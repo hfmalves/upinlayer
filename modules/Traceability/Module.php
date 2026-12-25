@@ -3,6 +3,8 @@
 namespace Modules\Traceability;
 
 use App\Modules\Module as BaseModule;
+use Modules\Traceability\Models\BatchModel;
+use Modules\Traceability\Models\ItemModel;
 use Modules\Traceability\Models\MaterialModel;
 use Modules\Traceability\Controllers\ComponentsController;
 use Modules\Traceability\Services\Dashboard;
@@ -35,6 +37,41 @@ class Module extends BaseModule
         return [
             $this->setupStep('materials', 'traceability/materials', 'traceability.materials.create', 'bi-layers', 65, MaterialModel::class),
         ];
+    }
+
+    public function search(): array
+    {
+        return [
+            [
+                'name' => lang('Traceability.batches'),
+                'icon' => 'bi-boxes',
+                'permission' => 'traceability.batches.view',
+                'model' => BatchModel::class,
+                'columns' => ['code'],
+                'url' => static fn (array $row): string => 'traceability/batches/' . $row['id'],
+            ],
+            [
+                'name' => lang('Traceability.items'),
+                'icon' => 'bi-upc-scan',
+                'permission' => 'traceability.batches.view',
+                'model' => ItemModel::class,
+                'columns' => ['serial', 'rfid'],
+                'url' => static fn (array $row): string => 'traceability/batches/' . $row['batch_id'] . '/items?q=' . rawurlencode($row['serial']),
+            ],
+            [
+                'name' => lang('Traceability.materials'),
+                'icon' => 'bi-layers',
+                'permission' => 'traceability.materials.view',
+                'model' => MaterialModel::class,
+                'columns' => ['name', 'code'],
+                'url' => static fn (array $row): string => 'traceability/materials?q=' . rawurlencode($row['name']),
+            ],
+        ];
+    }
+
+    public function position(): int
+    {
+        return 30;
     }
 
     public function icon(): string

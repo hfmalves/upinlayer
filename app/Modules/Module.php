@@ -67,6 +67,26 @@ abstract class Module
         return [];
     }
 
+    /**
+     * What the search at the top finds (see App\Services\Search). The first column is the title and the second its detail.
+     *
+     * @return list<array{name: string, icon: string, permission: string, model: class-string<\App\Models\TenantModel>, columns: list<string>, url: callable(array): string}>
+     */
+    public function search(): array
+    {
+        return [];
+    }
+
+    /**
+     * Records that each plan can limit (see App\Services\Plans\PlanLimits).
+     *
+     * @return array<string, array{name: string, icon: string, model: class-string<\App\Models\TenantModel>}>
+     */
+    public function limits(): array
+    {
+        return [];
+    }
+
     /** A step that is done when there is a record. @param class-string<\App\Models\TenantModel> $model */
     protected function setupStep(string $key, string $path, string $permission, string $icon, int $order, string $model, array $where = []): array
     {
@@ -88,6 +108,12 @@ abstract class Module
     public function dashboard(): ?string
     {
         return null;
+    }
+
+    /** Place in the menus: the lowest first. */
+    public function position(): int
+    {
+        return 100;
     }
 
     public function icon(): string

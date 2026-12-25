@@ -37,6 +37,25 @@ class Module extends BaseModule
         ];
     }
 
+    public function search(): array
+    {
+        return [
+            [
+                'name' => lang('Evidence.documents'),
+                'icon' => 'bi-patch-check',
+                'permission' => 'evidence.documents.view',
+                'model' => DocumentModel::class,
+                'columns' => ['name', 'number', 'issuer'],
+                'url' => static fn (array $row): string => 'evidence/documents/' . $row['id'],
+            ],
+        ];
+    }
+
+    public function position(): int
+    {
+        return 40;
+    }
+
     public function icon(): string
     {
         return 'bi-patch-check';

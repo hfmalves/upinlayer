@@ -126,7 +126,8 @@ class LabelsController extends RecordsController
         ['q' => $search, 'status' => $status] = $this->filters();
         $records = model(PassportModel::class, false)->where('status !=', 'withdrawn');
         if ($search !== '') {
-            $records->like('name', $search);
+            // like() does not escape % and _ by itself.
+            $records->like('name', db_connect()->escapeLikeString($search));
         }
 
         return $status === '' ? $records : $records->where('status', $status);

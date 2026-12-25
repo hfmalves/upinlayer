@@ -37,6 +37,25 @@ class Module extends BaseModule
         ];
     }
 
+    public function search(): array
+    {
+        return [
+            [
+                'name' => lang('Requests.requests'),
+                'icon' => 'bi-send',
+                'permission' => 'requests.requests.view',
+                'model' => RequestModel::class,
+                'columns' => ['title', 'email'],
+                'url' => static fn (array $row): string => 'requests/' . $row['id'],
+            ],
+        ];
+    }
+
+    public function position(): int
+    {
+        return 50;
+    }
+
     public function icon(): string
     {
         return 'bi-send';

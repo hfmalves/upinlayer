@@ -50,7 +50,20 @@ $homeUrl = site_url($isPlatform ? 'admin' : 'dashboard');
                 id="header-apps"
             >
                 <h2 class="ah-header-menu-title"><span><?= esc(lang('Shell.applications')) ?></span></h2>
-                <ul class="ah-app-launcher list-unstyled mb-0"></ul>
+                <ul class="ah-app-launcher list-unstyled mb-0">
+                    <?php
+                    $tones = ['blue', 'green', 'orange', 'purple', 'teal', 'pink'];
+                    $apps = array_map(static fn (array $module): array => [$module['links'][0]['path'], $module['icon'], $module['name']], array_values($vanillaModules ?? []));
+                    if (in_array('general', array_column($vanillaLinks ?? [], 'key'), true)) {
+                        $apps[] = ['settings', 'bi-gear', lang('Admin/SettingsNavigation.title')];
+                    }
+                    ?>
+                    <?php foreach ($apps as $i => [$path, $icon, $name]): ?>
+                        <li>
+                            <a class="dropdown-item ah-dashboard-<?= $tones[$i % count($tones)] ?>" href="<?= site_url($path) ?>"><span aria-hidden="true" class="ah-dashboard-kpi-icon"><i class="bi <?= esc($icon, 'attr') ?>"></i></span><span><?= esc($name) ?></span></a>
+                        </li>
+                    <?php endforeach ?>
+                </ul>
             </div>
         </div>
         <div class="dropdown<?= $isPlatform ? ' d-none' : '' ?>">

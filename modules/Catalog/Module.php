@@ -3,6 +3,8 @@
 namespace Modules\Catalog;
 
 use App\Modules\Module as BaseModule;
+use Modules\Catalog\Models\PhotoModel;
+use Modules\Catalog\Models\VariantModel;
 use Modules\Catalog\Models\LanguageModel;
 use Modules\Catalog\Models\CategoryModel;
 use Modules\Catalog\Models\AttributeModel;
@@ -41,6 +43,50 @@ class Module extends BaseModule
             $this->setupStep('products', 'catalog/products', 'catalog.products.create', 'bi-tag', 50, ProductModel::class),
             $this->setupStep('suppliers', 'catalog/suppliers', 'catalog.suppliers.create', 'bi-truck', 60, SupplierModel::class),
         ];
+    }
+
+    public function search(): array
+    {
+        return [
+            [
+                'name' => lang('Catalog.products'),
+                'icon' => 'bi-tag',
+                'permission' => 'catalog.products.view',
+                'model' => ProductModel::class,
+                'columns' => ['name', 'sku', 'model_identifier', 'rfid'],
+                'url' => static fn (array $row): string => 'catalog/products/' . $row['id'],
+            ],
+            [
+                'name' => lang('Catalog.variants'),
+                'icon' => 'bi-tags',
+                'permission' => 'catalog.products.view',
+                'model' => VariantModel::class,
+                'columns' => ['sku', 'gtin', 'rfid'],
+                'url' => static fn (array $row): string => 'catalog/products/' . $row['product_id'],
+            ],
+            [
+                'name' => lang('Catalog.suppliers'),
+                'icon' => 'bi-truck',
+                'permission' => 'catalog.suppliers.view',
+                'model' => SupplierModel::class,
+                'columns' => ['legal_name', 'code', 'tax_id', 'email'],
+                'url' => static fn (array $row): string => 'catalog/suppliers?q=' . rawurlencode($row['legal_name']),
+            ],
+        ];
+    }
+
+    public function limits(): array
+    {
+        return [
+            'products' => ['name' => lang('Catalog.products'), 'icon' => 'bi-tag', 'model' => ProductModel::class],
+            'photos' => ['name' => lang('Catalog.photos'), 'icon' => 'bi-image', 'model' => PhotoModel::class],
+            'suppliers' => ['name' => lang('Catalog.suppliers'), 'icon' => 'bi-truck', 'model' => SupplierModel::class],
+        ];
+    }
+
+    public function position(): int
+    {
+        return 10;
     }
 
     public function icon(): string

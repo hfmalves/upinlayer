@@ -40,6 +40,32 @@ class Module extends BaseModule
         ];
     }
 
+    public function search(): array
+    {
+        return [
+            [
+                'name' => lang('Passports.passports'),
+                'icon' => 'bi-qr-code',
+                'permission' => 'passports.passports.view',
+                'model' => PassportModel::class,
+                'columns' => ['name', 'uid'],
+                'url' => static fn (array $row): string => 'passports/passports/' . $row['id'],
+            ],
+        ];
+    }
+
+    public function limits(): array
+    {
+        return [
+            'passports' => ['name' => lang('Passports.limit_passports'), 'icon' => 'bi-qr-code', 'model' => PassportModel::class],
+        ];
+    }
+
+    public function position(): int
+    {
+        return 60;
+    }
+
     public function icon(): string
     {
         return 'bi-qr-code';

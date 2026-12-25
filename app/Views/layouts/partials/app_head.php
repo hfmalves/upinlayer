@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="<?= base_url('vendor/dm-sans/index.css') ?>">
 <link rel="stylesheet" href="<?= base_url('vendor/overlayscrollbars/overlayscrollbars.min.css') ?>">
 <link rel="stylesheet" href="<?= base_url('dist/css/admin.css') ?>">
-<link rel="stylesheet" href="<?= base_url('assets/base/css/app.css') ?>?v=1">
+<link rel="stylesheet" href="<?= base_url('assets/base/css/app.css') ?>?v=2">
 <link rel="stylesheet" href="<?= base_url('vendor/flag-icons/css/flag-icons.min.css') ?>">
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
 <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">

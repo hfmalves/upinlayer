@@ -43,6 +43,32 @@ class Module extends BaseModule
         ];
     }
 
+    public function search(): array
+    {
+        return [
+            [
+                'name' => lang('Channels.channels'),
+                'icon' => 'bi-arrow-left-right',
+                'permission' => 'channels.channels.view',
+                'model' => ChannelModel::class,
+                'columns' => ['name'],
+                'url' => static fn (array $row): string => 'channels/' . $row['id'],
+            ],
+        ];
+    }
+
+    public function limits(): array
+    {
+        return [
+            'channels' => ['name' => lang('Channels.channels'), 'icon' => 'bi-arrow-left-right', 'model' => ChannelModel::class],
+        ];
+    }
+
+    public function position(): int
+    {
+        return 20;
+    }
+
     public function icon(): string
     {
         return 'bi-arrow-left-right';

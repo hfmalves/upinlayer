@@ -1,3 +1,16 @@
+<?php
+/** Pages of the side menu; the records of the modules come from SearchController. */ $isPlatform ??= false;
+$pages = array_map(static fn (array $link): array => [$link['path'], $link['icon'], $link['label'], ''], $vanillaLinks ?? []);
+foreach ($vanillaModules ?? [] as $module) {
+    foreach ($module['links'] as $link) {
+        $pages[] = [$link['path'], $link['icon'] ?? $module['icon'], $link['label'], $link['label'] === $module['name'] ? '' : $module['name']];
+    }
+}
+if ($isPlatform) {
+    $pages = array_map(static fn (array $link): array => [$link[0], $link[1], $link[2], ''], platform_links());
+}
+$hint = lang($isPlatform ? 'Shell.search_pages' : 'Shell.search_everything');
+?>
 <div aria-hidden="true" aria-labelledby="site-search-title" class="modal fade" id="site-search" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -15,13 +28,21 @@
             </div>
             <div class="modal-body">
                 <input
-                    aria-label="<?= esc(lang('Shell.search_pages'), 'attr') ?>"
+                    aria-label="<?= esc($hint, 'attr') ?>"
                     class="form-control"
                     id="route-search"
-                    placeholder="<?= esc(lang('Shell.search_pages'), 'attr') ?>"
-                    type="search"/
+                    placeholder="<?= esc($hint, 'attr') ?>"
+                    type="search"
+                    maxlength="100"
+                    autocomplete="off"
                 >
-                <div class="ah-search-results" data-search-results=""></div>
+                <div class="ah-search-results" data-search-results="">
+                    <?php foreach ($pages as [$path, $icon, $label, $group]): ?>
+                        <a class="dropdown-item d-flex align-items-center gap-2 rounded py-2" data-search-item href="<?= site_url($path) ?>">
+                            <i class="bi <?= esc($icon, 'attr') ?>" aria-hidden="true"></i><span><?= esc($label) ?></span><small class="ah-muted ms-auto"><?= esc($group) ?></small>
+                        </a>
+                    <?php endforeach ?>
+                </div>
                 <p class="mt-3 mb-0" data-search-empty="" hidden="" role="status">
                     <span><?= esc(lang('Shell.no_pages_match_your_search')) ?></span>
                 </p>
@@ -37,6 +58,9 @@
                         </button>
                     </nav>
                 </div>
+                <?php if (!$isPlatform): ?>
+                    <div data-search-records="<?= site_url('search') ?>" aria-live="polite"></div>
+                <?php endif ?>
             </div>
         </div>
     </div>

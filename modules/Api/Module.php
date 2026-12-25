@@ -22,6 +22,12 @@ class Module extends BaseModule
         return lang('Api.module_description');
     }
 
+    public function position(): int
+    {
+        // Always the last one, right before the settings.
+        return 900;
+    }
+
     public function icon(): string
     {
         return 'bi-braces';

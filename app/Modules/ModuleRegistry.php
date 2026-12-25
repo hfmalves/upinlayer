@@ -31,7 +31,7 @@ class ModuleRegistry
             }
             $modules[$module->key()] = $module;
         }
-        ksort($modules);
+        uasort($modules, static fn (Module $a, Module $b): int => [$a->position(), $a->key()] <=> [$b->position(), $b->key()]);
 
         return $this->modules = $modules;
     }

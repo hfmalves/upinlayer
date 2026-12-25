@@ -32,6 +32,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Dashboard', 'filter' => 'aut
     $routes->get('dashboard', 'DashboardController::index');
 });
 
+$routes->get('search', '\App\Controllers\Search\SearchController::index', ['filter' => 'auth']);
 $routes->group('setup', ['namespace' => 'App\Controllers\Setup'], static function ($routes) {
     $can = 'authpermission:settings.company.update';
     $routes->get('/', 'SetupController::index', ['filter' => ['auth', $can]]);

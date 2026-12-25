@@ -43,3 +43,30 @@
   border-color: var(--ah-brand);
   box-shadow: 0 6px 20px -12px rgba(24, 43, 83, 0.35);
 }
+
+/* Applications of the top bar: big icon with the whole name below */
+.ah-app-menu {
+  inline-size: min(27rem, 100vw - 1rem);
+}
+
+.ah-app-launcher {
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.ah-app-launcher .dropdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding: 0.85rem 0.5rem;
+  text-align: center;
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.ah-app-launcher .dropdown-item .bi {
+  margin: 0;
+  font-size: 1.35rem;
+}
